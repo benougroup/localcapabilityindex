@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ninja Kitties live authored kitty move",
+  "type": "object",
+  "required": [
+    "label",
+    "damage",
+    "normal",
+    "delivery",
+    "school",
+    "requiresMagic",
+    "effect",
+    "target"
+  ],
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "damage": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "normal": {
+      "type": "boolean"
+    },
+    "delivery": {
+      "enum": [
+        "melee",
+        "ranged",
+        "support"
+      ]
+    },
+    "school": {
+      "enum": [
+        "physical",
+        "fire",
+        "ice",
+        "lightning"
+      ]
+    },
+    "requiresMagic": {
+      "type": "boolean"
+    },
+    "effect": {
+      "type": "string"
+    },
+    "target": {
+      "enum": [
+        "enemy",
+        "self",
+        "ally"
+      ]
+    },
+    "style": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

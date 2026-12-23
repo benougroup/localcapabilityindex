@@ -1,0 +1,302 @@
+[
+  {
+    "identity": {
+      "group_id": "t2p_grp_t1_sec_h",
+      "item_id": "t2p_t1_gs_h5_dolphin_mammal",
+      "tier": 2,
+      "parent_tier1_ref": "t1_gs_h5_dolphin_mammal",
+      "provenance": {
+        "content_topic": "do-you-know",
+        "source_doc": "Retired school-fact variant"
+      },
+      "subject": "science",
+      "term": "term-1"
+    },
+    "engine_binding": {
+      "monster_hp_coupling": {
+        "mode": "STATIC_ENCOUNTER_HP",
+        "hp_value": 3
+      },
+      "sequence": {
+        "is_sequential": false,
+        "order_index": 1,
+        "total_items": 1,
+        "mode": "STANDALONE"
+      },
+      "penalty_hook": {
+        "action": "ENEMY_COUNTER_ATTACK",
+        "damage_to_hero": 1,
+        "hero_turn_skip": false,
+        "daddy_fart_vfx": true,
+        "events": {
+          "wrong_answer": {
+            "action": "ENEMY_COUNTER_ATTACK",
+            "damage_to_hero": 1,
+            "hero_turn_skip": false,
+            "daddy_fart_vfx": true
+          },
+          "timeout": {
+            "action": "ENEMY_COUNTER_ATTACK",
+            "damage_to_hero": 1,
+            "hero_turn_skip": false,
+            "daddy_fart_vfx": false
+          }
+        }
+      },
+      "pacing": {
+        "timer_mode": "COUNTDOWN_BAR",
+        "duration_seconds": 20
+      },
+      "complexity": "SIMPLE"
+    },
+    "presentation": {
+      "layout_template": "SINGLE_PROMPT_MC",
+      "media": {
+        "media_type": "NONE",
+        "asset_key": null
+      },
+      "context": {
+        "story_title": null,
+        "context_before": null,
+        "context_after": null
+      }
+    },
+    "interaction": {
+      "input_mechanism": "OPTION_BUTTONS",
+      "selection_constraints": {
+        "max_selections": 1,
+        "allow_backspace": false,
+        "allow_clear": false,
+        "require_submit_button": false
+      },
+      "answer_format": "SINGLE_CHOICE",
+      "option_count": 4,
+      "correction_option_count": 0
+    },
+    "assessment": {
+      "prompt_text": "A dolphin is an animal that feeds its baby milk. Which group does it belong to?",
+      "target_answer": "Mammals",
+      "why_it_is_right": "Dolphins are mammals, even though they live in water.",
+      "wrong_answers": [
+        {
+          "answer": "Fish",
+          "why_it_is_wrong": "Dolphins are mammals, even though they live in water. This choice does not fit this question."
+        },
+        {
+          "answer": "Birds",
+          "why_it_is_wrong": "Dolphins are mammals, even though they live in water. This choice does not fit this question."
+        },
+        {
+          "answer": "Insects",
+          "why_it_is_wrong": "Dolphins are mammals, even though they live in water. This choice does not fit this question."
+        }
+      ],
+      "pedagogy": {
+        "topic_tag": "Animal Classification",
+        "rule_explanation": "Dolphins are mammals, even though they live in water."
+      },
+      "comparison": "NORMALIZED",
+      "accepted_answers": []
+    }
+  },
+  {
+    "identity": {
+      "group_id": "t2p_grp_t1_sec_h",
+      "item_id": "t2p_t1_gs_h6_tuen_ma_line",
+      "tier": 2,
+      "parent_tier1_ref": "t1_gs_h6_tuen_ma_line",
+      "provenance": {
+        "content_topic": "do-you-know",
+        "source_doc": "Retired school-fact variant"
+      },
+      "subject": "humanities",
+      "term": "term-1"
+    },
+    "engine_binding": {
+      "monster_hp_coupling": {
+        "mode": "STATIC_ENCOUNTER_HP",
+        "hp_value": 3
+      },
+      "sequence": {
+        "is_sequential": false,
+        "order_index": 1,
+        "total_items": 1,
+        "mode": "STANDALONE"
+      },
+      "penalty_hook": {
+        "action": "ENEMY_COUNTER_ATTACK",
+        "damage_to_hero": 1,
+        "hero_turn_skip": false,
+        "daddy_fart_vfx": true,
+        "events": {
+          "wrong_answer": {
+            "action": "ENEMY_COUNTER_ATTACK",
+            "damage_to_hero": 1,
+            "hero_turn_skip": false,
+            "daddy_fart_vfx": true
+          },
+          "timeout": {
+            "action": "ENEMY_COUNTER_ATTACK",
+            "damage_to_hero": 1,
+            "hero_turn_skip": false,
+            "daddy_fart_vfx": false
+          }
+        }
+      },
+      "pacing": {
+        "timer_mode": "COUNTDOWN_BAR",
+        "duration_seconds": 20
+      },
+      "complexity": "SIMPLE"
+    },
+    "presentation": {
+      "layout_template": "SINGLE_PROMPT_MC",
+      "media": {
+        "media_type": "NONE",
+        "asset_key": null
+      },
+      "context": {
+        "story_title": null,
+        "context_before": null,
+        "context_after": null
+      }
+    },
+    "interaction": {
+      "input_mechanism": "OPTION_BUTTONS",
+      "selection_constraints": {
+        "max_selections": 1,
+        "allow_backspace": false,
+        "allow_clear": false,
+        "require_submit_button": false
+      },
+      "answer_format": "SINGLE_CHOICE",
+      "option_count": 4,
+      "correction_option_count": 0
+    },
+    "assessment": {
+      "prompt_text": "According to the Tier 1 class quiz, which MTR line is the longest?",
+      "target_answer": "Tuen Ma Line",
+      "why_it_is_right": "This asks for the answer in the dated class quiz, not a live transport update.",
+      "wrong_answers": [
+        {
+          "answer": "Island Line",
+          "why_it_is_wrong": "This asks for the answer in the dated class quiz, not a live transport update. This choice does not fit this question."
+        },
+        {
+          "answer": "Disneyland Resort Line",
+          "why_it_is_wrong": "This asks for the answer in the dated class quiz, not a live transport update. This choice does not fit this question."
+        },
+        {
+          "answer": "South Island Line",
+          "why_it_is_wrong": "This asks for the answer in the dated class quiz, not a live transport update. This choice does not fit this question."
+        }
+      ],
+      "pedagogy": {
+        "topic_tag": "Hong Kong Infrastructure",
+        "rule_explanation": "This asks for the answer in the dated class quiz, not a live transport update."
+      },
+      "comparison": "NORMALIZED",
+      "accepted_answers": []
+    }
+  },
+  {
+    "identity": {
+      "group_id": "t2p_grp_t1_sec_h",
+      "item_id": "t2p_t1_gs_h9_octopus_brains",
+      "tier": 2,
+      "parent_tier1_ref": "t1_gs_h9_octopus_brains",
+      "provenance": {
+        "content_topic": "do-you-know",
+        "source_doc": "Retired school-fact variant"
+      },
+      "subject": "science",
+      "term": "term-1"
+    },
+    "engine_binding": {
+      "monster_hp_coupling": {
+        "mode": "STATIC_ENCOUNTER_HP",
+        "hp_value": 3
+      },
+      "sequence": {
+        "is_sequential": false,
+        "order_index": 1,
+        "total_items": 1,
+        "mode": "STANDALONE"
+      },
+      "penalty_hook": {
+        "action": "ENEMY_COUNTER_ATTACK",
+        "damage_to_hero": 1,
+        "hero_turn_skip": false,
+        "daddy_fart_vfx": true,
+        "events": {
+          "wrong_answer": {
+            "action": "ENEMY_COUNTER_ATTACK",
+            "damage_to_hero": 1,
+            "hero_turn_skip": false,
+            "daddy_fart_vfx": true
+          },
+          "timeout": {
+            "action": "ENEMY_COUNTER_ATTACK",
+            "damage_to_hero": 1,
+            "hero_turn_skip": false,
+            "daddy_fart_vfx": false
+          }
+        }
+      },
+      "pacing": {
+        "timer_mode": "COUNTDOWN_BAR",
+        "duration_seconds": 20
+      },
+      "complexity": "SIMPLE"
+    },
+    "presentation": {
+      "layout_template": "SINGLE_PROMPT_MC",
+      "media": {
+        "media_type": "NONE",
+        "asset_key": null
+      },
+      "context": {
+        "story_title": null,
+        "context_before": null,
+        "context_after": null
+      }
+    },
+    "interaction": {
+      "input_mechanism": "OPTION_BUTTONS",
+      "selection_constraints": {
+        "max_selections": 1,
+        "allow_backspace": false,
+        "allow_clear": false,
+        "require_submit_button": false
+      },
+      "answer_format": "SINGLE_CHOICE",
+      "option_count": 4,
+      "correction_option_count": 0
+    },
+    "assessment": {
+      "prompt_text": "How many brains does the Tier 1 class quiz say an octopus has?",
+      "target_answer": "Nine",
+      "why_it_is_right": "The class quiz uses nine: one central brain and nerve centres in the eight arms.",
+      "wrong_answers": [
+        {
+          "answer": "One",
+          "why_it_is_wrong": "The class quiz uses nine: one central brain and nerve centres in the eight arms. This choice does not fit this question."
+        },
+        {
+          "answer": "Two",
+          "why_it_is_wrong": "The class quiz uses nine: one central brain and nerve centres in the eight arms. This choice does not fit this question."
+        },
+        {
+          "answer": "Six",
+          "why_it_is_wrong": "The class quiz uses nine: one central brain and nerve centres in the eight arms. This choice does not fit this question."
+        }
+      ],
+      "pedagogy": {
+        "topic_tag": "Animal Biology",
+        "rule_explanation": "The class quiz uses nine: one central brain and nerve centres in the eight arms."
+      },
+      "comparison": "NORMALIZED",
+      "accepted_answers": []
+    }
+  }
+]

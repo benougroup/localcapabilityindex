@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "blocked_item_ids": [
+    "t2p_t1_gs_h5_dolphin_mammal",
+    "t2p_t1_gs_h6_tuen_ma_line",
+    "t2p_t1_gs_h9_octopus_brains",
+    "t2p_t1_gs_h1_bell_telephone",
+    "t2p_t1_gs_h3_fish_gills",
+    "t1_gs_d2_yu_lan_activities",
+    "t1_gs_d4_fireworks_patterns"
+  ],
+  "tier1_only_topics": [
+    {
+      "id": "do-you-know",
+      "original_item_ids": [
+        "t1_gs_h9_octopus_brains",
+        "t1_gs_dyk_parrot_toes",
+        "t1_gs_h5_dolphin_mammal",
+        "t1_gs_h6_tuen_ma_line",
+        "t1_gs_h1_bell_telephone",
+        "t1_gs_h3_fish_gills",
+        "t1_gs_dyk_adult_bones"
+      ],
+      "school_topics": [
+        "Parrot toes",
+        "Octopus brains",
+        "Dolphins: fish or mammals",
+        "Longest MTR line",
+        "Telephone inventor",
+        "Fish breathing",
+        "Adult human bones"
+      ],
+      "missing_original_topics": [],
+      "reason": "Only the seven parent-confirmed Tier 1, Term 1 school questions; no Tier 2/3 variants or extensions."
+    }
+  ]
+}

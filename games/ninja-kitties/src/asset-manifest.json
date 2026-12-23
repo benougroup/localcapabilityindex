@@ -1,0 +1,1877 @@
+{
+  "style": "Original child-friendly watercolor/cel-shaded storybook JRPG, warm pastel palette, consistent proportions and lighting; no pixel art, brand characters, horror, neon or programmer-drawn SVG graphics.",
+  "assets": [
+    {
+      "key": "furry",
+      "path": "assets/images/characters/furry.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "fluffy",
+      "path": "assets/images/characters/fluffy.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "fuzzy",
+      "path": "assets/images/characters/fuzzy.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "fat_daddy",
+      "path": "assets/images/characters/fat_daddy.png",
+      "width": 768,
+      "height": 1024,
+      "transparent": true
+    },
+    {
+      "key": "shadow_beast",
+      "path": "assets/images/characters/shadow_beast.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "dark_wizard",
+      "path": "assets/images/characters/dark_wizard.png",
+      "width": 768,
+      "height": 1024,
+      "transparent": true
+    },
+    {
+      "key": "treasure_chest",
+      "path": "assets/images/items/treasure_chest.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "golden_key",
+      "path": "assets/images/items/golden_key.png",
+      "width": 256,
+      "height": 256,
+      "transparent": true
+    },
+    {
+      "key": "gate_golden",
+      "path": "assets/images/items/gate_golden.png",
+      "width": 768,
+      "height": 1024,
+      "transparent": true
+    },
+    {
+      "key": "shadow_essence",
+      "path": "assets/images/items/shadow_essence.png",
+      "width": 256,
+      "height": 256,
+      "transparent": true
+    },
+    {
+      "key": "trophy",
+      "path": "assets/images/items/trophy.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "vfx_slash",
+      "path": "assets/images/effects/vfx_slash.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "vfx_puff",
+      "path": "assets/images/effects/vfx_puff.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "vfx_magic_column",
+      "path": "assets/images/effects/vfx_magic_column.png",
+      "width": 512,
+      "height": 768,
+      "transparent": true
+    },
+    {
+      "key": "vfx_lightning",
+      "path": "assets/images/effects/vfx_lightning.png",
+      "width": 512,
+      "height": 768,
+      "transparent": true
+    },
+    {
+      "key": "vfx_heal",
+      "path": "assets/images/effects/vfx_heal.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "vfx_booger",
+      "path": "assets/images/effects/vfx_booger.png",
+      "width": 256,
+      "height": 256,
+      "transparent": true
+    },
+    {
+      "key": "vfx_star",
+      "path": "assets/images/effects/vfx_star.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true
+    },
+    {
+      "key": "bg_castle",
+      "path": "assets/images/backgrounds/bg_castle.png",
+      "width": 2560,
+      "height": 1360,
+      "transparent": false
+    },
+    {
+      "key": "bg_dungeon",
+      "path": "assets/images/backgrounds/bg_dungeon.png",
+      "width": 1920,
+      "height": 1020,
+      "transparent": false
+    },
+    {
+      "key": "bg_cosmic",
+      "path": "assets/images/backgrounds/bg_cosmic.png",
+      "width": 1920,
+      "height": 1020,
+      "transparent": false
+    },
+    {
+      "key": "tile_castle",
+      "path": "assets/images/tiles/tile_castle.png",
+      "width": 512,
+      "height": 512,
+      "transparent": false
+    },
+    {
+      "key": "wall_castle",
+      "path": "assets/images/tiles/wall_castle.png",
+      "width": 512,
+      "height": 512,
+      "transparent": false
+    },
+    {
+      "key": "tile_grotto",
+      "path": "assets/images/tiles/tile_grotto.png",
+      "width": 512,
+      "height": 512,
+      "transparent": false
+    },
+    {
+      "key": "wall_grotto",
+      "path": "assets/images/tiles/wall_grotto.png",
+      "width": 512,
+      "height": 512,
+      "transparent": false
+    },
+    {
+      "key": "tile_demon",
+      "path": "assets/images/tiles/tile_demon.png",
+      "width": 512,
+      "height": 512,
+      "transparent": false
+    },
+    {
+      "key": "wall_demon",
+      "path": "assets/images/tiles/wall_demon.png",
+      "width": 512,
+      "height": 512,
+      "transparent": false
+    },
+    {
+      "key": "kitchen_cooking",
+      "path": "assets/images/scenes/kitchen_cooking.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "washing_dog",
+      "path": "assets/images/scenes/washing_dog.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "children_park",
+      "path": "assets/images/scenes/children_park.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "reading_library",
+      "path": "assets/images/scenes/reading_library.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "img_caption_s2_t2_1",
+      "path": "assets/images/scenes/img_caption_s2_t2_1.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "img_caption_s2_t2_2",
+      "path": "assets/images/scenes/img_caption_s2_t2_2.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "img_caption_s2_t2_3",
+      "path": "assets/images/scenes/img_caption_s2_t2_3.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "img_caption_s2_t2_4",
+      "path": "assets/images/scenes/img_caption_s2_t2_4.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "img_caption_s2_t3_1",
+      "path": "assets/images/scenes/img_caption_s2_t3_1.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "img_caption_s2_t3_2",
+      "path": "assets/images/scenes/img_caption_s2_t3_2.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "img_caption_s2_t3_3",
+      "path": "assets/images/scenes/img_caption_s2_t3_3.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "img_caption_s2_t3_4",
+      "path": "assets/images/scenes/img_caption_s2_t3_4.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": false
+    },
+    {
+      "key": "vfx_ice",
+      "path": "assets/images/effects/vfx_ice.png",
+      "width": 512,
+      "height": 768,
+      "transparent": true
+    },
+    {
+      "key": "furry_walk",
+      "path": "assets/images/characters/furry_walk.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": true,
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 3,
+        "frame_width": 256,
+        "frame_height": 256,
+        "fps": 6,
+        "directions": {
+          "down": 0,
+          "right": 1,
+          "up": 2
+        },
+        "left": "mirror_right"
+      }
+    },
+    {
+      "key": "fluffy_walk",
+      "path": "assets/images/characters/fluffy_walk.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": true,
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 3,
+        "frame_width": 256,
+        "frame_height": 256,
+        "fps": 6,
+        "directions": {
+          "down": 0,
+          "right": 1,
+          "up": 2
+        },
+        "left": "mirror_right"
+      }
+    },
+    {
+      "key": "fuzzy_walk",
+      "path": "assets/images/characters/fuzzy_walk.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": true,
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 3,
+        "frame_width": 256,
+        "frame_height": 256,
+        "fps": 6,
+        "directions": {
+          "down": 0,
+          "right": 1,
+          "up": 2
+        },
+        "left": "mirror_right"
+      }
+    },
+    {
+      "key": "fat_daddy_walk",
+      "path": "assets/images/characters/fat_daddy_walk.png",
+      "width": 1024,
+      "height": 960,
+      "transparent": true,
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 3,
+        "frame_width": 256,
+        "frame_height": 320,
+        "fps": 6,
+        "directions": {
+          "down": 0,
+          "right": 1,
+          "up": 2
+        },
+        "left": "mirror_right"
+      }
+    },
+    {
+      "key": "shadow_beast_walk",
+      "path": "assets/images/characters/shadow_beast_walk.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": true,
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 3,
+        "frame_width": 256,
+        "frame_height": 256,
+        "fps": 6,
+        "directions": {
+          "down": 0,
+          "right": 1,
+          "up": 2
+        },
+        "left": "mirror_right"
+      }
+    },
+    {
+      "key": "bg_castle_battle",
+      "path": "assets/images/backgrounds/bg_castle_battle.png",
+      "width": 2560,
+      "height": 1360,
+      "transparent": false
+    },
+    {
+      "key": "furry_attack",
+      "path": "assets/images/characters/furry_attack.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "fluffy_attack",
+      "path": "assets/images/characters/fluffy_attack.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "fuzzy_attack",
+      "path": "assets/images/characters/fuzzy_attack.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "dark_wizard_cast",
+      "path": "assets/images/characters/dark_wizard_cast.png",
+      "width": 768,
+      "height": 1024,
+      "transparent": true
+    },
+    {
+      "key": "fat_daddy_sit",
+      "path": "assets/images/characters/fat_daddy_sit.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "fat_daddy_eat",
+      "path": "assets/images/characters/fat_daddy_eat.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "shadow_centipede",
+      "path": "assets/images/characters/shadow_centipede.png",
+      "width": 256,
+      "height": 256,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "shadow_centipede_walk",
+      "path": "assets/images/characters/shadow_centipede_walk.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 3,
+        "frame_width": 256,
+        "frame_height": 256,
+        "fps": 6,
+        "directions": {
+          "down": 0,
+          "right": 1,
+          "up": 2
+        }
+      }
+    },
+    {
+      "key": "shadow_centipede_attack",
+      "path": "assets/images/characters/shadow_centipede_attack.png",
+      "width": 1152,
+      "height": 384,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "sprite_sheet": {
+        "columns": 3,
+        "rows": 1,
+        "frame_width": 384,
+        "frame_height": 384,
+        "fps": 5,
+        "states": {
+          "windup": 0,
+          "charge": 1,
+          "strike": 2
+        }
+      }
+    },
+    {
+      "key": "furry_faint",
+      "path": "assets/images/characters/furry_faint.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "fluffy_faint",
+      "path": "assets/images/characters/fluffy_faint.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "fuzzy_faint",
+      "path": "assets/images/characters/fuzzy_faint.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "furry_power",
+      "path": "assets/images/characters/furry_power.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "fluffy_power",
+      "path": "assets/images/characters/fluffy_power.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "fuzzy_power",
+      "path": "assets/images/characters/fuzzy_power.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "fat_daddy_carrot_find",
+      "path": "assets/images/characters/fat_daddy_carrot_find.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "fat_daddy_carrot_disgust",
+      "path": "assets/images/characters/fat_daddy_carrot_disgust.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "fat_daddy_carrot_throw",
+      "path": "assets/images/characters/fat_daddy_carrot_throw.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "carrot",
+      "path": "assets/images/characters/carrot.png",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "dark_wizard_rush",
+      "path": "assets/images/characters/dark_wizard_rush.png",
+      "width": 768,
+      "height": 1024,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "fat_daddy_booger_rush",
+      "path": "assets/images/characters/fat_daddy_booger_rush.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "fat_daddy_booger_trip",
+      "path": "assets/images/characters/fat_daddy_booger_trip.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "fat_daddy_booger_hooray",
+      "path": "assets/images/characters/fat_daddy_booger_hooray.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "shadow_spider",
+      "path": "assets/images/characters/shadow_spider.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_maze",
+      "edit_prompts": [
+        "Use case: precise-object-edit. Edit ONLY THE EYES on the four shadow spider frames in this transparent sprite sheet. Each spider currently has EIGHT orange eyes, which is wrong. Change EVERY head to EXACTLY SIX orange eyes: THREE across the upper row and THREE across the lower row. In each frame PAINT OUT the tiny outermost LEFT eye in the upper row and the tiny outermost LEFT eye in the lower row with matching purple-black head texture; keep the remaining six eyes. There must be precisely SIX eye spots total per spider, not eight, not seven. Do NOT add new eyes. Keep body, hairy thin legs, facing-left direction, the four poses, white silk shot, transparency, all edges and composition completely unchanged. Transparent alpha background must remain. No text, labels, borders or checkerboard.",
+        "Precise tiny eye edit ONLY. Each spider in this four-frame sheet now has FIVE eyes: two on top and three underneath. ADD EXACTLY ONE small glowing orange eye to the RIGHT of the two existing TOP-row eyes on EVERY head. Keep ALL five existing eyes unchanged. Result: TOP ROW THREE EYES, BOTTOM ROW THREE EYES, SIX TOTAL. Do not remove, move, repaint or cover any existing eye. Do not add more than one eye per head. Preserve the entire rest of each frame pixel-for-pixel in appearance, especially body, hairy legs, web shot, transparent background and layout. Only this one added top-row eye per spider is needed."
+      ]
+    },
+    {
+      "key": "shadow_spider_sheet",
+      "path": "assets/images/characters/shadow_spider_sheet.png",
+      "width": 2048,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_maze",
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 512,
+        "frame_height": 512,
+        "fps": 4,
+        "facing": "left",
+        "states": {
+          "idle": [
+            0,
+            1
+          ],
+          "attack": [
+            2,
+            3
+          ]
+        }
+      },
+      "edit_prompts": [
+        "Use case: precise-object-edit. Edit ONLY THE EYES on the four shadow spider frames in this transparent sprite sheet. Each spider currently has EIGHT orange eyes, which is wrong. Change EVERY head to EXACTLY SIX orange eyes: THREE across the upper row and THREE across the lower row. In each frame PAINT OUT the tiny outermost LEFT eye in the upper row and the tiny outermost LEFT eye in the lower row with matching purple-black head texture; keep the remaining six eyes. There must be precisely SIX eye spots total per spider, not eight, not seven. Do NOT add new eyes. Keep body, hairy thin legs, facing-left direction, the four poses, white silk shot, transparency, all edges and composition completely unchanged. Transparent alpha background must remain. No text, labels, borders or checkerboard.",
+        "Precise tiny eye edit ONLY. Each spider in this four-frame sheet now has FIVE eyes: two on top and three underneath. ADD EXACTLY ONE small glowing orange eye to the RIGHT of the two existing TOP-row eyes on EVERY head. Keep ALL five existing eyes unchanged. Result: TOP ROW THREE EYES, BOTTOM ROW THREE EYES, SIX TOTAL. Do not remove, move, repaint or cover any existing eye. Do not add more than one eye per head. Preserve the entire rest of each frame pixel-for-pixel in appearance, especially body, hairy legs, web shot, transparent background and layout. Only this one added top-row eye per spider is needed."
+      ]
+    },
+    {
+      "key": "shadow_bull",
+      "path": "assets/images/characters/shadow_bull.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_maze"
+    },
+    {
+      "key": "shadow_bull_sheet",
+      "path": "assets/images/characters/shadow_bull_sheet.png",
+      "width": 2048,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_maze",
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 512,
+        "frame_height": 512,
+        "fps": 4,
+        "facing": "left",
+        "states": {
+          "idle": [
+            0,
+            1
+          ],
+          "attack": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "nightmare_horse",
+      "path": "assets/images/characters/nightmare_horse.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_maze"
+    },
+    {
+      "key": "nightmare_horse_sheet",
+      "path": "assets/images/characters/nightmare_horse_sheet.png",
+      "width": 2048,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_maze",
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 512,
+        "frame_height": 512,
+        "fps": 4,
+        "facing": "left",
+        "states": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "hollow",
+      "path": "assets/images/characters/hollow.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_maze"
+    },
+    {
+      "key": "hollow_sheet",
+      "path": "assets/images/characters/hollow_sheet.png",
+      "width": 2048,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_maze",
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 512,
+        "frame_height": 512,
+        "fps": 4,
+        "facing": "left",
+        "states": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "vfx_fireball",
+      "path": "assets/images/effects/vfx_fireball.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "flame_red",
+      "path": "assets/images/effects/flame_red.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "flame_yellow",
+      "path": "assets/images/effects/flame_yellow.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "flame_light_blue",
+      "path": "assets/images/effects/flame_light_blue.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "flame_dark_purple",
+      "path": "assets/images/effects/flame_dark_purple.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "vfx_web",
+      "path": "assets/images/effects/vfx_web.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "vfx_black_hole",
+      "path": "assets/images/effects/vfx_black_hole.png",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true
+    },
+    {
+      "key": "living_spellbook_sheet",
+      "path": "assets/images/characters/living_spellbook_sheet.png",
+      "width": 2172,
+      "height": 724,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_maze_and_wizard_summon",
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "fps": 3,
+        "facing": "left",
+        "states": {
+          "idle": [
+            0,
+            1
+          ],
+          "attack": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "shadow_marionette_sheet",
+      "path": "assets/images/characters/shadow_marionette_sheet.png",
+      "width": 2172,
+      "height": 724,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_maze_and_wizard_summon",
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "fps": 3,
+        "facing": "left",
+        "states": {
+          "idle": [
+            0,
+            1
+          ],
+          "attack": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "shadow_bat_sheet",
+      "path": "assets/images/characters/shadow_bat_sheet.png",
+      "width": 2172,
+      "height": 724,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_campaign_and_summon",
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "fps": 3,
+        "facing": "left",
+        "states": {
+          "idle": [
+            0,
+            1
+          ],
+          "attack": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "hog_warrior_sheet",
+      "path": "assets/images/characters/hog_warrior_sheet.png",
+      "width": 2172,
+      "height": 724,
+      "transparent": true,
+      "anchor_y": 0.9,
+      "activation": "active_campaign_and_summon",
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "fps": 3,
+        "facing": "left",
+        "states": {
+          "idle": [
+            0,
+            1
+          ],
+          "attack": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "height": 2262,
+      "key": "paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p3_6471b342",
+      "path": "assets/images/school/paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p3_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv",
+      "source_page": 3,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p4_6471b342",
+      "path": "assets/images/school/paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p4_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv",
+      "source_page": 4,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p6_6471b342",
+      "path": "assets/images/school/paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p6_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv",
+      "source_page": 6,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 1064,
+      "key": "paper_1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt_p2_da91dae4",
+      "path": "assets/images/school/paper_1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt_p2_da91dae4.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.12,
+        0.04,
+        0.73,
+        0.47
+      ],
+      "source_file_id": "1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt",
+      "source_page": 2,
+      "transparent": false,
+      "width": 1169
+    },
+    {
+      "height": 906,
+      "key": "paper_1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt_p2_c10a02f6",
+      "path": "assets/images/school/paper_1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt_p2_c10a02f6.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.12,
+        0.51,
+        0.73,
+        0.4
+      ],
+      "source_file_id": "1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt",
+      "source_page": 2,
+      "transparent": false,
+      "width": 1169
+    },
+    {
+      "height": 702,
+      "key": "paper_1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt_p5_cdf235b7",
+      "path": "assets/images/school/paper_1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt_p5_cdf235b7.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.12,
+        0.57,
+        0.74,
+        0.31
+      ],
+      "source_file_id": "1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt",
+      "source_page": 5,
+      "transparent": false,
+      "width": 1185
+    },
+    {
+      "height": 611,
+      "key": "paper_1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt_p6_1db14efa",
+      "path": "assets/images/school/paper_1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt_p6_1db14efa.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.12,
+        0.05,
+        0.72,
+        0.27
+      ],
+      "source_file_id": "1P7lD0wKb3d6BYeGzPzSr_1ZmURxOlQtt",
+      "source_page": 6,
+      "transparent": false,
+      "width": 1153
+    },
+    {
+      "height": 2262,
+      "key": "paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p2_6471b342",
+      "path": "assets/images/school/paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p2_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV",
+      "source_page": 2,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p3_6471b342",
+      "path": "assets/images/school/paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p3_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV",
+      "source_page": 3,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p4_6471b342",
+      "path": "assets/images/school/paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p4_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV",
+      "source_page": 4,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p5_6471b342",
+      "path": "assets/images/school/paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p5_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV",
+      "source_page": 5,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p6_6471b342",
+      "path": "assets/images/school/paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p6_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV",
+      "source_page": 6,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p7_6471b342",
+      "path": "assets/images/school/paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p7_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV",
+      "source_page": 7,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p8_6471b342",
+      "path": "assets/images/school/paper_1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV_p8_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1PrIj6qQMq-Ms_8XaKgwod_Umb4luNCxV",
+      "source_page": 8,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p5_6471b342",
+      "path": "assets/images/school/paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p5_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv",
+      "source_page": 5,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p7_6471b342",
+      "path": "assets/images/school/paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p7_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv",
+      "source_page": 7,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p8_6471b342",
+      "path": "assets/images/school/paper_1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv_p8_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1LESDCOIRuoomvFjQdY0KDSdhfg77UOEv",
+      "source_page": 8,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 2262,
+      "key": "paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p1_6471b342",
+      "path": "assets/images/school/paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p1_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg",
+      "source_page": 1,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 363,
+      "key": "paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p2_81937733",
+      "path": "assets/images/school/paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p2_81937733.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.24,
+        0.17,
+        0.4,
+        0.16
+      ],
+      "source_file_id": "1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg",
+      "source_page": 2,
+      "transparent": false,
+      "width": 641
+    },
+    {
+      "height": 363,
+      "key": "paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p2_fca9bd37",
+      "path": "assets/images/school/paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p2_fca9bd37.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.14,
+        0.6,
+        0.7,
+        0.16
+      ],
+      "source_file_id": "1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg",
+      "source_page": 2,
+      "transparent": false,
+      "width": 1121
+    },
+    {
+      "height": 182,
+      "key": "paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p3_c5234e8e",
+      "path": "assets/images/school/paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p3_c5234e8e.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.45,
+        0.36,
+        0.32,
+        0.08
+      ],
+      "source_file_id": "1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg",
+      "source_page": 3,
+      "transparent": false,
+      "width": 513
+    },
+    {
+      "height": 141,
+      "key": "paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p3_76d82fb2",
+      "path": "assets/images/school/paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p3_76d82fb2.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.545,
+        0.703,
+        0.095,
+        0.062
+      ],
+      "source_file_id": "1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg",
+      "source_page": 3,
+      "transparent": false,
+      "width": 153
+    },
+    {
+      "height": 453,
+      "key": "paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p4_2218d875",
+      "path": "assets/images/school/paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p4_2218d875.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.15,
+        0.07,
+        0.29,
+        0.2
+      ],
+      "source_file_id": "1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg",
+      "source_page": 4,
+      "transparent": false,
+      "width": 465
+    },
+    {
+      "height": 476,
+      "key": "paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p4_76bde95f",
+      "path": "assets/images/school/paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p4_76bde95f.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.2,
+        0.3,
+        0.65,
+        0.21
+      ],
+      "source_file_id": "1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg",
+      "source_page": 4,
+      "transparent": false,
+      "width": 1041
+    },
+    {
+      "height": 702,
+      "key": "paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p5_c9418063",
+      "path": "assets/images/school/paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p5_c9418063.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.24,
+        0.43,
+        0.57,
+        0.31
+      ],
+      "source_file_id": "1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg",
+      "source_page": 5,
+      "transparent": false,
+      "width": 913
+    },
+    {
+      "height": 454,
+      "key": "paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p6_79c3165d",
+      "path": "assets/images/school/paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p6_79c3165d.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.18,
+        0.24,
+        0.56,
+        0.2
+      ],
+      "source_file_id": "1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg",
+      "source_page": 6,
+      "transparent": false,
+      "width": 897
+    },
+    {
+      "height": 611,
+      "key": "paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p6_015e1f41",
+      "path": "assets/images/school/paper_1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg_p6_015e1f41.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.15,
+        0.52,
+        0.71,
+        0.27
+      ],
+      "source_file_id": "1HwKdP5WdXj-Y_cm-TG65qGGz3icy4ZMg",
+      "source_page": 6,
+      "transparent": false,
+      "width": 1137
+    },
+    {
+      "height": 2262,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p1_6471b342",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p1_6471b342.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 1,
+      "transparent": false,
+      "width": 1599
+    },
+    {
+      "height": 657,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p2_60793fa3",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p2_60793fa3.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.12,
+        0.06,
+        0.75,
+        0.29
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 2,
+      "transparent": false,
+      "width": 1201
+    },
+    {
+      "height": 747,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p3_9c97b6e2",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p3_9c97b6e2.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.16,
+        0.07,
+        0.62,
+        0.33
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 3,
+      "transparent": false,
+      "width": 993
+    },
+    {
+      "height": 318,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p3_34715785",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p3_34715785.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.2,
+        0.595,
+        0.2,
+        0.14
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 3,
+      "transparent": false,
+      "width": 321
+    },
+    {
+      "height": 363,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p3_4ca5669f",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p3_4ca5669f.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.51,
+        0.59,
+        0.28,
+        0.16
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 3,
+      "transparent": false,
+      "width": 449
+    },
+    {
+      "height": 125,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p4_360dc7ba",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p4_360dc7ba.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.15,
+        0.185,
+        0.72,
+        0.055
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 4,
+      "transparent": false,
+      "width": 1153
+    },
+    {
+      "height": 137,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p4_5e5d6f99",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p4_5e5d6f99.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.39,
+        0.45,
+        0.37,
+        0.06
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 4,
+      "transparent": false,
+      "width": 593
+    },
+    {
+      "height": 363,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p4_89746a88",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p4_89746a88.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.38,
+        0.58,
+        0.28,
+        0.16
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 4,
+      "transparent": false,
+      "width": 449
+    },
+    {
+      "height": 408,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p5_921353d2",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p5_921353d2.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.16,
+        0.09,
+        0.24,
+        0.18
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 5,
+      "transparent": false,
+      "width": 385
+    },
+    {
+      "height": 408,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p5_5bbed623",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p5_5bbed623.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.27,
+        0.3,
+        0.44,
+        0.18
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 5,
+      "transparent": false,
+      "width": 705
+    },
+    {
+      "height": 454,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p5_0c9d64fb",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p5_0c9d64fb.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.14,
+        0.69,
+        0.59,
+        0.2
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 5,
+      "transparent": false,
+      "width": 945
+    },
+    {
+      "height": 363,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p6_2930c9dc",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p6_2930c9dc.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.1,
+        0.51,
+        0.7,
+        0.16
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 6,
+      "transparent": false,
+      "width": 1121
+    },
+    {
+      "height": 430,
+      "key": "paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p6_0b6dcc19",
+      "path": "assets/images/school/paper_1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-_p6_0b6dcc19.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.1,
+        0.71,
+        0.31,
+        0.19
+      ],
+      "source_file_id": "1TsB3j_I0OK-FCNY31X0i7HZJK2y8hLf-",
+      "source_page": 6,
+      "transparent": false,
+      "width": 497
+    },
+    {
+      "height": 1064,
+      "key": "paper_1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK_p4_da91dae4",
+      "path": "assets/images/school/paper_1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK_p4_da91dae4.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.12,
+        0.04,
+        0.73,
+        0.47
+      ],
+      "source_file_id": "1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK",
+      "source_page": 4,
+      "transparent": false,
+      "width": 1169
+    },
+    {
+      "height": 114,
+      "key": "paper_1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK_p2_0861cd59",
+      "path": "assets/images/school/paper_1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK_p2_0861cd59.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.12,
+        0.63,
+        0.72,
+        0.05
+      ],
+      "source_file_id": "1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK",
+      "source_page": 2,
+      "transparent": false,
+      "width": 1153
+    },
+    {
+      "height": 114,
+      "key": "paper_1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK_p2_54d71217",
+      "path": "assets/images/school/paper_1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK_p2_54d71217.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.12,
+        0.75,
+        0.72,
+        0.05
+      ],
+      "source_file_id": "1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK",
+      "source_page": 2,
+      "transparent": false,
+      "width": 1153
+    },
+    {
+      "height": 906,
+      "key": "paper_1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK_p4_1791f0c8",
+      "path": "assets/images/school/paper_1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK_p4_1791f0c8.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.12,
+        0.53,
+        0.73,
+        0.4
+      ],
+      "source_file_id": "1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK",
+      "source_page": 4,
+      "transparent": false,
+      "width": 1169
+    },
+    {
+      "height": 611,
+      "key": "paper_1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK_p6_1db14efa",
+      "path": "assets/images/school/paper_1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK_p6_1db14efa.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.12,
+        0.05,
+        0.72,
+        0.27
+      ],
+      "source_file_id": "1yc4myufKyqNCvlBeJDgUBC6AWk_rjCvK",
+      "source_page": 6,
+      "transparent": false,
+      "width": 1153
+    },
+    {
+      "key": "vfx_lightning_orb",
+      "path": "assets/images/effects/vfx_lightning_orb.png",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "generated_by": "OpenAI image generation",
+      "change_id": "NK-20261102-COMFORT"
+    },
+    {
+      "key": "vfx_fire_armour",
+      "path": "assets/images/effects/vfx_fire_armour.png",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "generated_by": "OpenAI image generation",
+      "change_id": "NK-20261102-COMFORT"
+    },
+    {
+      "key": "healing_fountain",
+      "path": "assets/images/props/healing_fountain.png",
+      "width": 1254,
+      "height": 1254,
+      "transparent": true,
+      "generated_by": "OpenAI image generation",
+      "change_id": "NK-20261102-COMFORT"
+    },
+    {
+      "height": 389,
+      "key": "worksheet_caption_a1",
+      "path": "assets/images/school/worksheet_caption_a1.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.095,
+        0.687,
+        0.29,
+        0.17
+      ],
+      "source_file_id": "1t6ExVto5i09x3DEP1z38NJ1L0iVJKSg3",
+      "source_page": 1,
+      "transparent": false,
+      "width": 465
+    },
+    {
+      "height": 375,
+      "key": "worksheet_caption_a2",
+      "path": "assets/images/school/worksheet_caption_a2.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.095,
+        0.065,
+        0.28,
+        0.16
+      ],
+      "source_file_id": "1t6ExVto5i09x3DEP1z38NJ1L0iVJKSg3",
+      "source_page": 2,
+      "transparent": false,
+      "width": 448
+    },
+    {
+      "height": 317,
+      "key": "worksheet_caption_a3",
+      "path": "assets/images/school/worksheet_caption_a3.png",
+      "provenance": "Extracted school-paper scan, not AI-generated art",
+      "source_crop": [
+        0.1,
+        0.355,
+        0.27,
+        0.135
+      ],
+      "source_file_id": "1t6ExVto5i09x3DEP1z38NJ1L0iVJKSg3",
+      "source_page": 2,
+      "transparent": false,
+      "width": 432
+    },
+    {
+      "key": "evil_fat_daddy",
+      "path": "assets/images/characters/evil_fat_daddy.png",
+      "width": 768,
+      "height": 1024,
+      "transparent": true
+    },
+    {
+      "key": "evil_fat_daddy_carrot_find",
+      "path": "assets/images/characters/evil_fat_daddy_carrot_find.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "evil_fat_daddy_carrot_disgust",
+      "path": "assets/images/characters/evil_fat_daddy_carrot_disgust.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "evil_fat_daddy_carrot_throw",
+      "path": "assets/images/characters/evil_fat_daddy_carrot_throw.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "evil_fat_daddy_booger_rush",
+      "path": "assets/images/characters/evil_fat_daddy_booger_rush.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "evil_fat_daddy_booger_trip",
+      "path": "assets/images/characters/evil_fat_daddy_booger_trip.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "evil_fat_daddy_booger_hooray",
+      "path": "assets/images/characters/evil_fat_daddy_booger_hooray.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "mirror_furry",
+      "path": "assets/images/characters/mirror_furry.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "mirror_fluffy",
+      "path": "assets/images/characters/mirror_fluffy.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "mirror_fuzzy",
+      "path": "assets/images/characters/mirror_fuzzy.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "mirror_furry_walk",
+      "path": "assets/images/characters/mirror_furry_walk.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": true,
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 3,
+        "frame_width": 256,
+        "frame_height": 256,
+        "fps": 6,
+        "directions": {
+          "down": 0,
+          "right": 1,
+          "up": 2
+        },
+        "left": "mirror_right"
+      }
+    },
+    {
+      "key": "mirror_fluffy_walk",
+      "path": "assets/images/characters/mirror_fluffy_walk.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": true,
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 3,
+        "frame_width": 256,
+        "frame_height": 256,
+        "fps": 6,
+        "directions": {
+          "down": 0,
+          "right": 1,
+          "up": 2
+        },
+        "left": "mirror_right"
+      }
+    },
+    {
+      "key": "mirror_fuzzy_walk",
+      "path": "assets/images/characters/mirror_fuzzy_walk.png",
+      "width": 1024,
+      "height": 768,
+      "transparent": true,
+      "sprite_sheet": {
+        "columns": 4,
+        "rows": 3,
+        "frame_width": 256,
+        "frame_height": 256,
+        "fps": 6,
+        "directions": {
+          "down": 0,
+          "right": 1,
+          "up": 2
+        },
+        "left": "mirror_right"
+      }
+    },
+    {
+      "key": "mirror_furry_attack",
+      "path": "assets/images/characters/mirror_furry_attack.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "mirror_fluffy_attack",
+      "path": "assets/images/characters/mirror_fluffy_attack.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "mirror_fuzzy_attack",
+      "path": "assets/images/characters/mirror_fuzzy_attack.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true
+    },
+    {
+      "key": "mirror_furry_power",
+      "path": "assets/images/characters/mirror_furry_power.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "mirror_fluffy_power",
+      "path": "assets/images/characters/mirror_fluffy_power.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    },
+    {
+      "key": "mirror_fuzzy_power",
+      "path": "assets/images/characters/mirror_fuzzy_power.png",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "anchor_y": 0.9
+    }
+  ]
+}

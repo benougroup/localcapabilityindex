@@ -1,0 +1,202 @@
+[
+  {
+    "identity": {
+      "group_id": "t2p_grp_t1_sec_h",
+      "item_id": "t2p_t1_gs_h1_bell_telephone",
+      "tier": 2,
+      "parent_tier1_ref": "t1_gs_h1_bell_telephone",
+      "provenance": {
+        "content_topic": "do-you-know",
+        "source_doc": "Retired school-fact variant"
+      },
+      "subject": "science",
+      "term": "term-1"
+    },
+    "engine_binding": {
+      "monster_hp_coupling": {
+        "mode": "STATIC_ENCOUNTER_HP",
+        "hp_value": 3
+      },
+      "sequence": {
+        "is_sequential": false,
+        "order_index": 1,
+        "total_items": 1,
+        "mode": "STANDALONE"
+      },
+      "penalty_hook": {
+        "action": "ENEMY_COUNTER_ATTACK",
+        "damage_to_hero": 1,
+        "hero_turn_skip": false,
+        "daddy_fart_vfx": true,
+        "events": {
+          "wrong_answer": {
+            "action": "ENEMY_COUNTER_ATTACK",
+            "damage_to_hero": 1,
+            "hero_turn_skip": false,
+            "daddy_fart_vfx": true
+          },
+          "timeout": {
+            "action": "ENEMY_COUNTER_ATTACK",
+            "damage_to_hero": 1,
+            "hero_turn_skip": false,
+            "daddy_fart_vfx": false
+          }
+        }
+      },
+      "pacing": {
+        "timer_mode": "COUNTDOWN_BAR",
+        "duration_seconds": 20
+      },
+      "complexity": "SIMPLE"
+    },
+    "presentation": {
+      "layout_template": "SINGLE_PROMPT_MC",
+      "media": {
+        "media_type": "NONE",
+        "asset_key": null
+      },
+      "context": {
+        "story_title": null,
+        "context_before": null,
+        "context_after": null
+      }
+    },
+    "interaction": {
+      "input_mechanism": "OPTION_BUTTONS",
+      "selection_constraints": {
+        "max_selections": 1,
+        "allow_backspace": false,
+        "allow_clear": false,
+        "require_submit_button": false
+      },
+      "answer_format": "SINGLE_CHOICE",
+      "option_count": 4,
+      "correction_option_count": 0
+    },
+    "assessment": {
+      "prompt_text": "Which inventor is linked with the telephone in the Tier 1 lesson?",
+      "target_answer": "Alexander Graham Bell",
+      "why_it_is_right": "The Tier 1 invention lesson links Bell with the telephone.",
+      "wrong_answers": [
+        {
+          "answer": "Cai Lun",
+          "why_it_is_wrong": "The Tier 1 invention lesson links Bell with the telephone. This choice does not fit this question."
+        },
+        {
+          "answer": "Bi Sheng",
+          "why_it_is_wrong": "The Tier 1 invention lesson links Bell with the telephone. This choice does not fit this question."
+        },
+        {
+          "answer": "Lu Ban",
+          "why_it_is_wrong": "The Tier 1 invention lesson links Bell with the telephone. This choice does not fit this question."
+        }
+      ],
+      "pedagogy": {
+        "topic_tag": "Inventions & Telecommunications",
+        "rule_explanation": "The Tier 1 invention lesson links Bell with the telephone."
+      },
+      "comparison": "NORMALIZED",
+      "accepted_answers": []
+    }
+  },
+  {
+    "identity": {
+      "group_id": "t2p_grp_t1_sec_h",
+      "item_id": "t2p_t1_gs_h3_fish_gills",
+      "tier": 2,
+      "parent_tier1_ref": "t1_gs_h3_fish_gills",
+      "provenance": {
+        "content_topic": "do-you-know",
+        "source_doc": "Retired school-fact variant"
+      },
+      "subject": "science",
+      "term": "term-1"
+    },
+    "engine_binding": {
+      "monster_hp_coupling": {
+        "mode": "STATIC_ENCOUNTER_HP",
+        "hp_value": 3
+      },
+      "sequence": {
+        "is_sequential": false,
+        "order_index": 1,
+        "total_items": 1,
+        "mode": "STANDALONE"
+      },
+      "penalty_hook": {
+        "action": "ENEMY_COUNTER_ATTACK",
+        "damage_to_hero": 1,
+        "hero_turn_skip": false,
+        "daddy_fart_vfx": true,
+        "events": {
+          "wrong_answer": {
+            "action": "ENEMY_COUNTER_ATTACK",
+            "damage_to_hero": 1,
+            "hero_turn_skip": false,
+            "daddy_fart_vfx": true
+          },
+          "timeout": {
+            "action": "ENEMY_COUNTER_ATTACK",
+            "damage_to_hero": 1,
+            "hero_turn_skip": false,
+            "daddy_fart_vfx": false
+          }
+        }
+      },
+      "pacing": {
+        "timer_mode": "COUNTDOWN_BAR",
+        "duration_seconds": 20
+      },
+      "complexity": "SIMPLE"
+    },
+    "presentation": {
+      "layout_template": "SINGLE_PROMPT_MC",
+      "media": {
+        "media_type": "NONE",
+        "asset_key": null
+      },
+      "context": {
+        "story_title": null,
+        "context_before": null,
+        "context_after": null
+      }
+    },
+    "interaction": {
+      "input_mechanism": "OPTION_BUTTONS",
+      "selection_constraints": {
+        "max_selections": 1,
+        "allow_backspace": false,
+        "allow_clear": false,
+        "require_submit_button": false
+      },
+      "answer_format": "SINGLE_CHOICE",
+      "option_count": 4,
+      "correction_option_count": 0
+    },
+    "assessment": {
+      "prompt_text": "A fish lives under water. Which body part helps it breathe there?",
+      "target_answer": "Gills",
+      "why_it_is_right": "Fish use gills to breathe under water.",
+      "wrong_answers": [
+        {
+          "answer": "Wings",
+          "why_it_is_wrong": "Fish use gills to breathe under water. This choice does not fit this question."
+        },
+        {
+          "answer": "Fur",
+          "why_it_is_wrong": "Fish use gills to breathe under water. This choice does not fit this question."
+        },
+        {
+          "answer": "Hands",
+          "why_it_is_wrong": "Fish use gills to breathe under water. This choice does not fit this question."
+        }
+      ],
+      "pedagogy": {
+        "topic_tag": "Animal Respiration",
+        "rule_explanation": "Fish use gills to breathe under water."
+      },
+      "comparison": "NORMALIZED",
+      "accepted_answers": []
+    }
+  }
+]

@@ -1,0 +1,626 @@
+[
+  {
+    "item_id": "school_20261219_humanities_master_carpenters",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_price",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_spread_knowledge",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_four_inventions",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_gunpowder_medicine",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_huang_he",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_saving",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_yu_printing",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_terracotta",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_compass_cart",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_compass_cart_use",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_xia_succession",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_caves",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_record_spending",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_wooden_slips",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_currency",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_needs",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_match_leizu",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_match_cangjie",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_match_cai_lun",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_match_bi_sheng",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_pocket_money",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_save_goal",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_octopus_used_up",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_e_wallet",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_octopus_benefits",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_octopus_check",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_plant_patience",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_ill_pet",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_noah_ellie",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_ellie",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_password_secret",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_privacy",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_amanda_information",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_stranger",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_pet_permission",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_pet_needs",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_price_value",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_time_balance",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_kate_chloe",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_daisy",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_daisy_sister",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_peter",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_macy",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_toy_safety",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_unused_toys",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_hera",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_first_hand",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_jack",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_eva_henry",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_problem_steps",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_early_food",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_qin_first",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_qin_unify",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_museum_behaviour",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_reusable_blocks",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_gunpowder_uses",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news1_places",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news1_rescue",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news2_sports",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news3_stay",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news3_fur",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news4_date",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news5_charge",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news6_park",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news7_market",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news7_boats",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news8_fencer",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_humanities_news9_date",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_food_energy",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_living",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_facilities",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_stem",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_gecko",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_robot_dog",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_nectar",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_grow",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_light_direction",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_leaf_function",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_cuttlefish",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_root_anchor",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_living_features",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_venus",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_butterfly_food",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_tiger_food",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_cow_food",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_plant_parts",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_plant_needs",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_root_function",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_no_leaves",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_seedlings",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_wastewater",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_smoking",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_oil_birds",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_blurred",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_reduce_pollution",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_water_bottle",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_birds_autumn",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_winter_sleep",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_reproduce",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_elephant",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_deer",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_robot_growth",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_dog_pant",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_wasp",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_penguin",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_pufferfish",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_air_effects",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_rainfall",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_science_not_seasonal",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_johnson",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_johnson_his",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_dog_its",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_mum_her",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_tim_his",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_chloe_its",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_cindy",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_my",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_sister",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_men",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_their",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_poss_they",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_prep_over",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_prep_eve",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_prep_between",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_prep_floor",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_prep_up",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_prep_against",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_prep_under",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_prep_before",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_prep_with",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_prep_from",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_english_prep_through",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_7_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_8_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_6_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_4_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_5_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_7_10",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_7_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_8_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_8_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_10_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_5_2_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_2_1_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_0_9_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_2_4_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_multiply_3_3_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_pizza",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_eggs",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_subtract_63_45",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_subtract_85_59_18",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_subtract_63_26",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_subtract_75_16",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_subtract_97_9_29",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "school_20261219_maths_subtract_63_17_28",
+    "status": "PLAYABLE"
+  }
+]

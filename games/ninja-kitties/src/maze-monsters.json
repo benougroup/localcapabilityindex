@@ -1,0 +1,112 @@
+{
+  "enabled": true,
+  "default_hp": 13,
+  "questions_deferred": false,
+  "description": "Ten species active across three saved campaign maps and wizard summons; encounter HP budgets are split per group.",
+  "monsters": [
+    {
+      "key": "shadow_beast",
+      "enabled": true,
+      "idle_asset": "shadow_beast",
+      "sheet_asset": "shadow_beast_walk",
+      "facing": "directional",
+      "attack": "melee",
+      "animation": "walking",
+      "hp": 13
+    },
+    {
+      "key": "shadow_centipede",
+      "enabled": true,
+      "idle_asset": "shadow_centipede",
+      "sheet_asset": "shadow_centipede_walk",
+      "facing": "directional",
+      "attack": "melee",
+      "animation": "walking_and_attack",
+      "hp": 14
+    },
+    {
+      "key": "shadow_spider",
+      "enabled": true,
+      "idle_asset": "shadow_spider",
+      "sheet_asset": "shadow_spider_sheet",
+      "facing": "left",
+      "attack": "mouth_web",
+      "animation": "idle_and_attack",
+      "hp": 16
+    },
+    {
+      "key": "shadow_bull",
+      "enabled": true,
+      "idle_asset": "shadow_bull",
+      "sheet_asset": "shadow_bull_sheet",
+      "facing": "left",
+      "attack": "rush",
+      "animation": "idle_and_attack",
+      "hp": 18
+    },
+    {
+      "key": "nightmare_horse",
+      "enabled": true,
+      "idle_asset": "nightmare_horse",
+      "sheet_asset": "nightmare_horse_sheet",
+      "facing": "left",
+      "attack": "shadow_flames",
+      "animation": "flames_loop",
+      "hp": 18
+    },
+    {
+      "key": "hollow",
+      "enabled": true,
+      "idle_asset": "hollow",
+      "sheet_asset": "hollow_sheet",
+      "facing": "left",
+      "attack": "shadow_pulse",
+      "animation": "mouth_size_loop",
+      "hp": 15
+    },
+    {
+      "key": "living_spellbook",
+      "enabled": true,
+      "idle_asset": "living_spellbook_sheet",
+      "idle_frame": 0,
+      "sheet_asset": "living_spellbook_sheet",
+      "facing": "left",
+      "attack": "melee_and_ranged",
+      "animation": "idle_and_attack",
+      "hp": 16
+    },
+    {
+      "key": "shadow_marionette",
+      "enabled": true,
+      "idle_asset": "shadow_marionette_sheet",
+      "idle_frame": 0,
+      "sheet_asset": "shadow_marionette_sheet",
+      "facing": "left",
+      "attack": "melee_and_ranged",
+      "animation": "idle_and_attack",
+      "hp": 17
+    },
+    {
+      "key": "shadow_bat",
+      "enabled": true,
+      "idle_asset": "shadow_bat_sheet",
+      "idle_frame": 0,
+      "sheet_asset": "shadow_bat_sheet",
+      "facing": "left",
+      "attack": "melee_and_ranged",
+      "animation": "idle_and_attack",
+      "hp": 13
+    },
+    {
+      "key": "hog_warrior",
+      "enabled": true,
+      "idle_asset": "hog_warrior_sheet",
+      "idle_frame": 0,
+      "sheet_asset": "hog_warrior_sheet",
+      "facing": "left",
+      "attack": "melee_only",
+      "animation": "idle_and_attack",
+      "hp": 16
+    }
+  ]
+}

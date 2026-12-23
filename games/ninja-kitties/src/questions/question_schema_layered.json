@@ -1,0 +1,418 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Ninja Kitties runtime question v4",
+  "type": "object",
+  "required": [
+    "identity",
+    "engine_binding",
+    "presentation",
+    "interaction",
+    "assessment"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "identity": {
+      "type": "object",
+      "required": [
+        "item_id",
+        "group_id",
+        "tier",
+        "provenance",
+        "subject",
+        "term"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "description": "Stable subject ID, e.g. english, maths, science. Shared across banks; independent of practice tier."
+        },
+        "term": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "description": "Stable term ID, e.g. term-1 or term-2. Null means unassigned, never all terms. Academic year stays in provenance.school_year."
+        }
+      }
+    },
+    "engine_binding": {
+      "type": "object",
+      "required": [
+        "complexity",
+        "pacing",
+        "sequence",
+        "monster_hp_coupling",
+        "penalty_hook"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "complexity": {
+          "enum": [
+            "SIMPLE",
+            "MODERATE",
+            "COMPLEX"
+          ]
+        },
+        "pacing": {
+          "type": "object",
+          "required": [
+            "timer_mode",
+            "duration_seconds"
+          ],
+          "properties": {
+            "timer_mode": {
+              "enum": [
+                "COUNTDOWN_BAR",
+                "UNTIMED"
+              ]
+            },
+            "duration_seconds": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "sequence": {
+          "type": "object",
+          "required": [
+            "mode",
+            "is_sequential",
+            "order_index",
+            "total_items"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "IN_ORDER",
+                "STANDALONE"
+              ]
+            },
+            "is_sequential": {
+              "type": "boolean"
+            },
+            "order_index": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "total_items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "monster_hp_coupling": {
+          "type": "object",
+          "required": [
+            "mode",
+            "hp_value"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "TOTAL_ITEMS_MATCH",
+                "STATIC_ENCOUNTER_HP",
+                "BOSS_FIXED_HP"
+              ]
+            },
+            "hp_value": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "penalty_hook": {
+          "type": "object",
+          "required": [
+            "action",
+            "damage_to_hero",
+            "hero_turn_skip",
+            "daddy_fart_vfx",
+            "events"
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "ENEMY_COUNTER_ATTACK",
+                "DADDY_FART_SICK_PENALTY",
+                "EVIL_DADDY_COMIC_ATTACK",
+                "WIZARD_DARK_SPELL"
+              ]
+            },
+            "damage_to_hero": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "hero_turn_skip": {
+              "type": "boolean"
+            },
+            "daddy_fart_vfx": {
+              "type": "boolean"
+            },
+            "events": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "required": [
+        "layout_template",
+        "media",
+        "context"
+      ],
+      "properties": {
+        "layout_template": {
+          "enum": [
+            "SINGLE_PROMPT_MC",
+            "STORY_CLOZE_FLOW",
+            "SCENE_CAPTION_BUILDER",
+            "TOKEN_TAP_AND_FIX",
+            "PASSAGE_SCROLL_READER",
+            "SCHOOL_PAPER_TASK"
+          ]
+        },
+        "media": {
+          "type": "object"
+        },
+        "context": {
+          "type": "object"
+        }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "required": [
+        "input_mechanism",
+        "answer_format",
+        "option_count",
+        "correction_option_count",
+        "selection_constraints"
+      ],
+      "properties": {
+        "input_mechanism": {
+          "enum": [
+            "OPTION_BUTTONS",
+            "WORD_TRAY_TILES",
+            "INLINE_TOKEN_TAP",
+            "PAPER_TAP_CONTROLS"
+          ]
+        },
+        "answer_format": {
+          "enum": [
+            "SINGLE_CHOICE",
+            "WORD_SEQUENCE",
+            "ERROR_THEN_CHOICE",
+            "PAPER_RESPONSE"
+          ]
+        },
+        "option_count": {
+          "enum": [
+            0,
+            4
+          ]
+        },
+        "correction_option_count": {
+          "enum": [
+            0,
+            3
+          ]
+        },
+        "selection_constraints": {
+          "type": "object",
+          "required": [
+            "max_selections",
+            "allow_backspace",
+            "allow_clear",
+            "require_submit_button"
+          ]
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "prompt_text",
+        "target_answer",
+        "wrong_answers",
+        "why_it_is_right",
+        "comparison",
+        "accepted_answers"
+      ],
+      "properties": {
+        "prompt_text": {
+          "type": "string"
+        },
+        "target_answer": {
+          "type": "string"
+        },
+        "wrong_answers": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "answer",
+              "why_it_is_wrong"
+            ]
+          }
+        },
+        "comparison": {
+          "enum": [
+            "NORMALIZED",
+            "EXACT"
+          ]
+        },
+        "accepted_answers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "token_distractors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "caption_sections": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Ordered who/action/place word trays. All valid combinations are enumerated in target_answer plus accepted_answers.",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "label",
+              "prompt",
+              "answers",
+              "distractors"
+            ],
+            "properties": {
+              "key": {
+                "enum": [
+                  "who",
+                  "action",
+                  "where"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "answers": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "distractors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "paper_task": {
+          "type": "object",
+          "description": "Explicit school response task. Kept separate from question wording and target answers; always untimed.",
+          "required": [
+            "kind",
+            "options"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "choice",
+                "bank",
+                "number",
+                "words",
+                "set",
+                "order",
+                "spell",
+                "line",
+                "drawing",
+                "abacus",
+                "vertices"
+              ]
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            },
+            "error_phrase": {
+              "type": "string"
+            },
+            "rubric": {
+              "type": "string"
+            },
+            "max_tokens": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "geometry": {
+              "type": "object",
+              "required": [
+                "a",
+                "b",
+                "mode"
+              ],
+              "properties": {
+                "a": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "b": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "mode": {
+                  "enum": [
+                    "perpendicular",
+                    "acute",
+                    "obtuse"
+                  ]
+                }
+              }
+            },
+            "points": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

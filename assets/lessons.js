@@ -1,0 +1,250 @@
+'use strict';
+const time=(v,period=true)=>(Math.floor(v/60)%12||12)+':'+String(v%60).padStart(2,'0')+(period?(v<720?' a.m.':' p.m.'):'');
+const elapsedText=n=>[n>=60?Math.floor(n/60)+' h':'',n%60||!n?(n%60)+' min':''].filter(Boolean).join(' ');
+const ask=(prompt,choices,key,hint,check=false)=>({kind:'ask',prompt,choices,key,hint,check});
+const num=(prompt,key,hint,unit='minutes',check=true)=>({kind:'number',prompt,key:String(key),hint,unit,check});
+const clock=(prompt,start,end,goal,hint,events)=>({kind:'clock',prompt,start,end,goal,hint,events});
+const balance=(prompt,L,R,hint,check=false)=>({kind:'balance',prompt,L,R,hint,check});
+const chapters=[
+ {id:'time',subject:'Maths',title:'Daddy is late!',icon:'clock',topic:'time',levels:[
+ {id:'day',title:'My day',guide:'furry',intro:'Daddy packed lunch for midnight! Let’s show him when to eat.',steps:[
+  clock('Move the clock to breakfast at 7 a.m.',0,1439,420,'Breakfast comes after midnight and before noon.',true),
+  clock('Set the clock for lunch at noon.',420,1439,720,'Noon is 12 p.m. The sun is high.',true),
+  clock('Move on to bedtime at 8 p.m.',720,1439,1200,'The hour hand goes around twice each day.',true),
+  ask('It is 12:01 a.m. What just happened?',['Lunch started','A new day began','It turned noon'],'A new day began','12:00 a.m. is midnight. It starts a new day.',true)
+ ]},
+ {id:'hour',title:'Cross the hour',guide:'fluffy',intro:'The bus leaves at 10:10. Daddy is still eating chips at 9:45!',steps:[
+  clock('Move from 9:45 to the next whole hour.',585,610,600,'Watch the long hand move up to 12.'),
+  clock('Keep going to 10:10. Count both parts.',585,610,610,'It takes 15 minutes to reach 10:00. Add the next 10 minutes.'),
+  num('How long from 9:45 to 10:10?',25,'Add the minutes before and after 10:00.','minutes',false),
+  num('How many minutes pass from 8:47 a.m. to 9:16 a.m.?',29,'Find the minutes to 9:00 and add the minutes after it.')
+ ]},
+ {id:'gap',title:'Find the break',guide:'frizzy',intro:'Daddy wants a snack between two lessons. How much time does he have?',steps:[
+  {kind:'schedule',prompt:'Tap the start of the break, then its end.',hint:'Start when Art ends. Finish when Music starts.',cells:['10:05','10:50','11:10','11:55'],key:'10:50 → 11:10'},
+  ask('You know when the break starts and ends. What do you need to find?',['Start','Finish','Duration'],'Duration','Duration means how long something lasts.'),
+  clock('Move from the end of Art to the start of Music at 11:10.',650,670,670,'Go to 11:00 first. What is left?'),
+  num('Music runs from 9:10 to 9:38 a.m. Art runs from 10:02 to 10:30 a.m. How long is the break?',24,'Start at the end of Music. Stop at the start of Art.')
+ ]},
+ {id:'noon',title:'Back across noon',guide:'fuzzy',intro:'Lunch ends at 12:20 p.m. Daddy took 45 minutes to eat it. When did he start?',steps:[
+  ask('Which part is missing?',['Start','Finish','Duration'],'Start','You know the finish and the duration.'),
+  clock('Go back 20 minutes to noon.',740,695,720,'Turn the long hand backwards to 12.'),
+  clock('Go back the last 25 minutes.',740,695,695,'Going back past noon takes you into the morning.'),
+  num('A shop opens at 7:20 a.m. and closes at 8:20 p.m. on the same day. How long is it open?',13,'From 7:20 a.m. to 7:20 p.m. is half a day.','hours')
+ ]}]},
+ {id:'equations',subject:'Maths',title:'Balance the bridge',icon:'maths',topic:'numbers',levels:[
+ {id:'scale',title:'Both sides count',guide:'fuzzy',intro:'The bridge tips if one side is heavier. Can we make the two sides equal?',steps:[
+  balance('Pick an operation to make 15 on each side.',[8,7],[10,5,'+'],'Adding joins the two groups.'),
+  ask('8 + 7 and 10 + 5 both make 15. What goes between them?',['<','=','>'],'=','The two values are the same.'),
+  ask('53 + 28 □ 92 − 12',['<','=','>'],'>','Calculate each side first. Which number is larger?',true)
+ ]},
+ {id:'signs',title:'Missing signs',guide:'frizzy',intro:'The shadow centipede took two signs! Help me repair the bridge.',steps:[
+  balance('Choose two signs to balance the bridge.',[54,18],[4,9],'Try making equal groups on the right. Each side needs the same total.'),
+  balance('Try this one without the pictures.',[48,12],[6,6],'Work out six groups of six first.',true)
+ ]},
+ {id:'flags',title:'A two-step fair',guide:'furry',intro:'Our stall has 86 red flags and 19 fewer blue flags. How many flags in all?',steps:[
+  ask('Which colour has fewer flags?',['Red','Blue'],'Blue','Blue has 19 fewer than red.'),
+  {...num('How many blue flags are there?',67,'Take the missing 19 away from 86.','blue flags',false),bars:true},
+  num('There are 86 red flags and 67 blue flags. How many altogether?',153,'Combine both colours.','flags',false),
+  num('A shop has 153 green bags and 37 fewer yellow bags. How many bags are there altogether?',269,'Find the yellow bags first. Then include the green ones.','bags')
+ ]}]},
+ {id:'english',subject:'English',title:'Daddy’s lost glasses',icon:'book',topic:'grammar',levels:[
+ {id:'words',title:'Who, what, where?',guide:'fluffy',intro:'Daddy lost his glasses at the fair! Watch who finds them.',steps:[
+  {...ask('Who finds the glasses?',['Fluffy','Daddy','The glasses'],'Fluffy','Look at the white kitty beside them.'),scene:true},
+  {...ask('What does Fluffy do?',['loses the glasses','find the glasses','finds the glasses'],'finds the glasses','One kitty finds them.'),scene:true},
+  {...ask('Where does she find them?',['in the bus','at the fair','in the bath'],'at the fair','Look for the fair sign.'),scene:true},
+  {kind:'tiles',prompt:'Build a sentence about the picture.',words:['Fluffy','finds','the glasses','at the fair.','lose','a bag'],key:'Fluffy finds the glasses at the fair.',scene:true,hint:'Start with Fluffy. Then say what she does and where.'},
+  {kind:'write',prompt:'Ben puts a blue bag under the desk after lunch. Where does Ben put the bag? Write a full sentence.',guide:'Look for “under the desk” with a subject and verb. Accept natural alternatives such as “He puts it under the desk.”',hint:'Say who, what he does and where.',check:true}
+ ]},
+ {id:'verbs',title:'Does she play?',guide:'fuzzy',intro:'We found the glasses! Now Daddy wants to write us a thank-you note.',steps:[
+  ask('One girl ___ in the park every day.',['play','plays','playing'],'plays','One girl is like “she”. Say “she plays”.'),
+  ask('Two girls ___ in the park every day.',['play','plays','playing'],'play','Two girls are “they”. Say “they play”.'),
+  ask('Does the girl ___ here every day?',['plays','play','playing'],'play','After does, use the base verb.'),
+  ask('___ the boy ___ a box every day?',['Do · carry','Does · carries','Does · carry'],'Does · carry','Use does for one boy, then the base verb.',true)
+ ]},
+ {id:'join',title:'Join two ideas',guide:'frizzy',intro:'Daddy finally found his way to the fair. Let’s tell the others what happened!',steps:[
+  ask('Daddy is late ___ he missed the bus.',['because','but','so'],'because','Which word introduces a reason?'),
+  ask('Daddy missed the bus, ___ he walked.',['so','because','but'],'so','Show what happened as a result.'),
+  ask('Furry has a ticket, ___ Fuzzy does not.',['so','because','but'],'but','The two kitties are different here.'),
+  {kind:'write',prompt:'It is raining. Mia takes an umbrella. Join these ideas in one sentence using “because”.',guide:'Accept either clause order if rain is the reason. Check the capital and final stop.',hint:'Which idea is the reason?',check:true}
+ ]}]}
+];
+const levels=chapters.flatMap(c=>c.levels.map((l,i)=>({...l,chapter:c,n:i+1})));
+const storyPath=id=>'learn/'+(levels.find(l=>l.id===id)||levels[0]).chapter.id+'/index.html?level='+id;
+let level,lesson,step;
+function openLesson(){
+ level=levels.find(l=>l.id===params.get('level'))||levels.find(l=>page.endsWith('/'+l.chapter.id));
+ data.story=level.id;
+ lesson=data.lessons[level.id]??={i:0};
+ if(lesson.done&&lesson.i===level.steps.length-1)lesson=data.lessons[level.id]={i:0};
+ renderLesson();
+}
+function renderLesson(){
+ active=true;step=level.steps[lesson.i];
+ const c=level.chapter;
+ let back='stages/index.html?subject='+c.subject+'&stage='+c.id;
+ const name=level.id==='words'?'fat_daddy_sit':level.guide;
+ app.classList.remove('finished');
+ const intro=lesson.i===0?say(name,level.intro):'';
+ const ticks=level.steps.map((s,i)=>'<i class="'+(i<=lesson.i?'lit':'')+'"></i>').join('');
+ app.innerHTML=nav('Level '+level.n+' · '+level.title,back,true)+`<section class="sheet lesson ${level.id}"><div class="steps">${ticks}</div>
+ ${intro}<div class="instruction">${step.check?'Try on your own':step.kind==='clock'?'Move the hand or tap a button':step.kind==='number'?'Type your answer':step.kind==='write'?'Your sentence':'Your turn'}</div>
+ <h1 class="prompt">${esc(step.prompt)}</h1>
+ <div id="model">${model()}</div><div id="message" aria-live="polite"></div>
+ <div class="actions" id="buttons">${act('Hint','hint','plain')+act('Check','check')}</div></section>`;
+ wireModel();if(lesson.help)feedback('hint',step.hint);
+ if(lesson.done)completeStep();
+ save()
+}
+function feedback(kind,message){
+ $('#message').innerHTML='<p class="feedback '+kind+'">'+esc(message)+'</p>';
+}
+function completeStep(){
+ const final=lesson.i===level.steps.length-1;
+ const next=levels[levels.indexOf(level)+1];
+ if(final){stamp(level.id);data.story=next?.id||null;active=false}
+ $('#model').inert=true;
+ if(final)$('#app').classList.add('finished');
+ feedback('yes',step.kind==='write'?'Saved for a grown-up to read.':step.kind==='clock'&&!step.events?'That’s it! '+elapsedText(Math.abs(lesson.minute-step.start))+' from the start.':final?'You earned a star!':'That’s right!');
+ $('#buttons').innerHTML=final?act('Replay','replay','plain')+link(next?'Next level '+icon('next',18):'See my stars',next?storyPath(next.id):'progress/index.html'):act('Next '+icon('next',18),'next');
+ if(final){
+   $('#message p').insertAdjacentHTML('afterbegin',icon('star',24));
+   const chapterEnd=!next||next.chapter!==level.chapter;
+   if(chapterEnd)$('#buttons').insertAdjacentHTML('afterend','<div class="chapter-end">'+say('fat_daddy_eat',({time:'We made it to the fair! Time for a snack.',equations:'The bridge is fixed! Oh no, where are my glasses?',english:'My glasses! Now I can read the snack menu.'})[level.chapter.id])+link('Try a quiz','quizzes/index.html?topic='+level.chapter.topic,'gold')+'</div>');
+ }
+ save()
+}
+
+
+function model(){
+ let s=step;
+ const choice=(v,i)=>act(esc(v),'choose','option',`data-i="${i}" aria-pressed="${lesson.answer===v}"`);
+ if(s.kind==='clock')return clockModel();
+ if(s.kind==='schedule'){
+  const picked=lesson.picks||[];
+  return '<div class="schedule"><span></span><b>Starts</b><b>Ends</b>'+s.cells.map((v,i)=>(i%2===0?'<strong>'+(i?'Music':'Art')+'</strong>':'')+act(v,'pick','option',`data-i="${i}" aria-pressed="${picked.includes(v)}"`)).join('')+'</div><p>Break · '+(picked[0]||'___')+' → '+(picked[1]||'___')+'</p>'+act('Undo','undo','plain')
+ }
+ if(s.kind==='balance')return balanceModel();
+ if(s.kind==='write')return '<textarea rows="3" aria-label="Your sentence" placeholder="Write here…" maxlength="400">'+esc(lesson.answer)+'</textarea>';
+ if(s.kind==='number')return (s.bars?'<div class="bars"><div>86 red</div><div> ? blue <b>19</b></div></div>':'')+
+ '<label class="numeric"><input inputmode="numeric" type="text" maxlength="5" value="'+esc(lesson.answer)+'" aria-label="Answer"> '+s.unit+'</label>';
+ const scene=s.scene?`<div class="fair"><strong>School Fair</strong>${picture('fluffy')}<svg viewBox="0 0 90 38" width="60" aria-label="Glasses"><g stroke="#283353" stroke-width="4" fill="#c4eaff"><circle cx="24" cy="19" r="15"/><circle cx="65" cy="19" r="15"/><path d="M39 19q5-5 11 0M9 18 1 9m79 9 8-9"/></g></svg></div>`:'';
+ if(s.kind==='tiles'){
+  lesson.tiles??=[];lesson.order??=shuffle(s.words);
+  return scene+'<div class="sentence">'+(lesson.tiles.join(' ')||'Tap the words in order.')+'</div><div class="choices">'+lesson.order.map((w,i)=>act(w,'tile','plain','data-i="'+i+'" '+(lesson.tiles.includes(w)?'disabled':''))).join('')+act('Undo','undo','plain')+'</div>'
+ }
+ return scene+'<div class="choices">'+(lesson.order??=shuffle(s.choices)).map(choice).join('')+'</div>'
+}
+function clockModel(){
+ const s=step;
+ const m=lesson.minute??=s.events?s.start:(lesson.i>0&&level.steps[lesson.i-1].kind==='clock'?level.steps[lesson.i-1].goal:s.start);
+ const lo=s.events?0:Math.min(s.start,s.end), hi=s.events?1380:Math.max(s.start,s.end);
+ const stops=[0,420,720,1080,1200];
+ const markers=s.events?'<div class="events">'+['Sleep','Wake up','Lunch','Dinner','Bed'].map((word,i)=>act(word,'setTime','event','data-time="'+stops[i]+'"')).join('')+'</div>':'';
+ const marks=Array.from({length:60},(_,i)=>`<path transform="rotate(${6*i} 100 100)" d="M100 12v${i%5?3:7}" stroke="${i%5?'#a3b7bf':'#284466'}" stroke-width="${i%5?1:2.6}"/>`).join('');
+ const digits=Array.from({length:12},(_,i)=>`<text x="${100+69*Math.sin(i*Math.PI/6)}" y="${106-69*Math.cos(i*Math.PI/6)}">${i||12}</text>`).join('');
+ return `<div class="timebox"><svg id="clock" viewBox="0 0 200 200" aria-label="Clock with movable hands"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#35877f" stroke-width="7"/>${marks+digits}
+ <path id="short" stroke="#233957" stroke-width="8" stroke-linecap="round" d="M100 105V57"/>
+ <path id="long" stroke="#ee6149" stroke-width="5" stroke-linecap="round" d="M100 110V27"/>
+ <circle cx="100" cy="100" r="7" fill="#233957"/><circle cx="100" cy="100" r="3" fill="#fff"/></svg>
+ <div class="timeinfo"><strong id="digital"></strong><div id="parts"></div>
+ <div class="choices">${act(s.events?'−1 h':'−1 min','tick','plain','data-add="-1"')+act(s.events?'+1 h':'+1 min','tick','plain','data-add="1"')}</div></div></div>
+ <input aria-label="Timeline" type="range" id="line" min="${lo}" max="${hi}" value="${m}" step="${s.events?60:1}">
+ <div class="timeends"><span>${s.events?'Midnight':time(lo)}</span><span>${s.events?'Noon':time(Math.ceil(lo/60)*60)}</span><span>${s.events?'Night':time(hi)}</span></div>
+ ${s.events?markers:'<div class="choices jumps">'+([s.start,Math.ceil(lo/60)*60,s.end].map(v=>[v,time(v,false)])).map(([v,t])=>act(t,'setTime','plain','data-time="'+v+'"')).join('')+'</div>'}`
+}
+function setMinute(v){
+ const line=$('#line');
+ if(step.events)v=Math.round(v/60)*60;
+ const m=lesson.minute=Math.max(+line.min,Math.min(+line.max,v));
+ line.value=m;
+ $('#long').setAttribute('transform','rotate('+m*6+' 100 100)');
+ $('#short').setAttribute('transform','rotate('+m/2+' 100 100)');
+ $('#digital').textContent=time(m);
+ const border=Math.ceil(Math.min(step.start,step.end)/60)*60;
+ const before=Math.abs(border-step.start),moved=Math.abs(m-step.start);
+ if(step.events)document.querySelectorAll('.event').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.time===m)));
+ $('#parts').textContent=step.events?(m===0?'Midnight':m===720?'Noon':m<720?'Morning':m<1080?'Afternoon':'Evening')+' · '+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'):
+ (moved>before?before+' + '+(moved-before)+' = ':'')+moved+' min'+(m<step.start?' back':'');
+ save()
+}
+function wireModel(){
+ const line=$('#line');
+ if(line){
+  setMinute(lesson.minute);
+  line.oninput=()=>setMinute(+line.value);
+  const face=$('#clock');
+  let last,unit;
+  const angle=(e)=>{
+   const b=face.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2;
+   return (Math.atan2(x,-y)/(2*Math.PI)+1)%1
+  };
+  face.onpointerdown=e=>{
+   face.setPointerCapture(e.pointerId);last=angle(e);const b=face.getBoundingClientRect();
+   unit=step.events?720:60
+  };
+  face.onpointermove=e=>{
+   if(!face.hasPointerCapture(e.pointerId))return;
+   const delta=((angle(e)-last+1.5)%1)-.5,minutes=step.events?60*Math.round(delta*12):Math.round(delta*unit);
+   if(minutes){last=(last+minutes/unit+1)%1;setMinute(lesson.minute+minutes)}
+  }
+ }
+ const input=$('#model input[type=text],#model textarea');
+ if(input)input.oninput=()=>{lesson.answer=input.value;save()}
+}
+function balanceModel(){
+ const s=step,ops=lesson.ops??=[s.L[2]||'',s.R[2]||''];
+ const calc=([a,b],op)=>op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:null;
+ const values=[calc(s.L,ops[0]),calc(s.R,ops[1])];
+ const tilt=values.includes(null)?0:Math.sign(values[1]-values[0])*6;
+ const trays=[s.L,s.R].map(([a,b,fixed],i)=>{
+  const v=values[i];
+  let display='';
+  if(!s.check&&v!==null){
+   if(ops[i]==='×'&&v<=90)display=Array.from({length:a},()=>'<i>'+'●'.repeat(b)+'</i>').join('');
+   else if(v>90||v<0)display='<b>'+a+' '+ops[i]+' '+b+'</b>';
+   else display='<i>'+'▮'.repeat(Math.floor(v/10))+'●'.repeat(v%10)+'</i>';
+  }
+  return `<div class="tray"><strong>${a} ${ops[i]||'□'} ${b}</strong><div class="choices">${fixed?'': ['+','−','×'].map(op=>act(op,'op','option',`data-i="${i}" data-op="${op}" aria-pressed="${ops[i]===op}"`)).join('')}</div>
+  ${s.check?'':'<div class="objects">'+display+'</div><b>'+(v??'?')+'</b>'}</div>`
+ }).join('');
+ return '<div class="balance">'+trays+'</div>'+(s.check?'':'<div class="beam" style="transform:rotate('+tilt+'deg)"></div><div class="pivot"></div><small>▮ = ten &nbsp; ● = one</small>')
+}
+function lessonAction(a,b){
+ if(!['setTime','tick','tile','choose','pick','op','undo','check','replay','hint','next'].includes(a))return false;
+ if(a==='next'||a==='replay'){
+  lesson=data.lessons[level.id]={i:a==='next'?lesson.i+1:0};data.story=level.id;
+  renderLesson();scrollTo(0,0);return true
+ }
+ if(a==='hint'){
+  lesson.help=true;save();feedback('hint',step.hint);return true
+ }
+ if(a==='tick'||a==='setTime'){
+  setMinute(a==='tick'?lesson.minute+(step.events?60:1)*Number(b.dataset.add):+b.dataset.time);return true
+ }
+ if(a==='check'){
+  const s=step;
+  let answer=(lesson.answer||'').trim(), expected=s.key;
+  if(s.kind==='number'&&/^\d+$/.test(answer))answer=String(Number(answer));
+  if(s.kind==='clock'){answer=time(lesson.minute);expected=time(s.goal)}
+  if(s.kind==='schedule')answer=lesson.picks?.length===2?lesson.picks.join(' → '):'';
+  if(s.kind==='balance'){
+   answer=lesson.ops.every(Boolean)?lesson.ops.join(' '):'';
+   expected=level.id==='scale'?'+ +':'− ×'
+  }
+  if(s.kind==='tiles')answer=lesson.tiles.join(' ');
+  if(!answer){feedback('hint','Try an answer first.');return true}
+  const writing=s.kind==='write';
+  const ok=writing||answer===expected;
+  const log={type:writing?'writing':s.check?'check':'guided',level:level.title,prompt:s.prompt,answer,guide:s.guide,ok:writing?null:ok,help:!!lesson.help,repeat:data.attempts.some(x=>x.prompt===s.prompt),when:Date.now()};
+  data.attempts.push(log);save();chime(ok);
+  if(ok){lesson.done=true;completeStep()}
+  else{lesson.help=true;save();feedback('no','Try again. '+(s.kind==='clock'&&s.events?'Look at the hour and the a.m. or p.m. label.':s.hint))}
+  $('#buttons').scrollIntoView({block:'nearest'});return true
+ }
+ if(a==='choose')lesson.answer=lesson.order[b.dataset.i];
+ if(a==='tile')lesson.tiles.push(lesson.order[b.dataset.i]);
+ if(a==='op')lesson.ops[b.dataset.i]=b.dataset.op;
+ if(a==='pick'){lesson.picks??=[];const v=step.cells[b.dataset.i];if(lesson.picks.length===2)lesson.picks=[];if(!lesson.picks.includes(v))lesson.picks.push(v)}
+ if(a==='undo')(lesson.picks||lesson.tiles||[]).pop();
+ $('#model').innerHTML=model();$('#message').innerHTML='';save();return true
+}

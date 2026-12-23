@@ -1,0 +1,1895 @@
+[
+  {
+    "item_id": "p1_english_2024_a_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_a_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_a_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_a_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_a_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "grp_story_katie_max_q1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "grp_story_katie_max_q2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "grp_story_katie_max_q4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "grp_story_katie_max_q5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "grp_story_katie_max_q6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_b_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_b_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_b_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_b_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_b_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_b_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_b_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_b_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_c_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_c_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_d_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_d_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_d_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_d_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_d_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_d_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_d_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_e_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_e_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_e_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_e_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_e_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_e_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_e_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_e_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_e_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_e_10",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_f_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_f_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_g_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_g_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_g_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_g_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_g_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_g_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_g_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_g_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_h_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_h_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_h_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_h_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_h_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_h_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "status": "HELD_SOURCE_REVIEW"
+  },
+  {
+    "item_id": "p1_english_2024_i_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_i_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_i_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_i_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_i_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_j_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_j_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_j_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_j_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_k_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_k_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_k_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_k_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_k_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_k_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_k_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_k_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_k_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_k_10",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_l_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_l_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_m_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_m_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_m_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_m_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_m_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_m_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2024_m_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "grp_story_carnival_q1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "grp_story_carnival_q2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "grp_story_carnival_q3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "grp_story_carnival_q4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "grp_story_carnival_q5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_sr_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_sr_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_sr_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_art_farm_b1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_art_farm_b2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_art_farm_b3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_art_farm_b4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_art_farm_b5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_art_farm_b6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_art_farm_b7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_e_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_e_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_f_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_f_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_f_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_f_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_f_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_f_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_f_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_prep_beach_b1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_prep_beach_b2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_prep_beach_b3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_prep_beach_b4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_prep_beach_b5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_prep_beach_b6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_prep_beach_b7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_prep_beach_b8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_h_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_h_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_h_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_h_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pro_letter_b1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pro_letter_b2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pro_letter_b3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pro_letter_b4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pro_letter_b5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pro_letter_b6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pro_letter_b7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pro_letter_b8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pf_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pf_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pf_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "status": "HELD_SOURCE_REVIEW"
+  },
+  {
+    "item_id": "t1_pf_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pf_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_pf_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_k_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_k_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_k_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_k_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_k_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_k_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_k_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_k_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_k_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_k_10",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_l_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_l_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_m_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_m_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_m_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_m_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_m_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_m_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_m_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_m_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_m_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_english_2025_m_10",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_1_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_1_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_2_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_2_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_2_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_3_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_4_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_4_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_5_a1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_5_a2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_5_a3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_5_b1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_5_b2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_5_b3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_5_c1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_5_c2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_5_c3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_6_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_7_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_7_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_8_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_9_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_9_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_9_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_9_d",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_10_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_10_b1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_10_b2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_10_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_11_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_11_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_11_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_11_d",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_11_e",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_12_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_12_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_13_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_13_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_13_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_13_d",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_13_e",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_14_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_14_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_14_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_14_d",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_14_e",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_15_a1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_15_a2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_15_a3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_15_b1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_15_b2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_15_b3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_15_c1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_15_c2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_15_c3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_16_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_16_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_16_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_16_d",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_16_e",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_16_f",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_16_g",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_16_h",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_17_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_17_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_17_c1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_17_c2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_17_c3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_18_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_19_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_19_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_20_a1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_20_a2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_20_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_aeq",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_astatement",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_awork",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_beq",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_bstatement",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_bwork",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_ceq",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_cstatement",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_cwork",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_deq",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_dstatement",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2025_21_dwork",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_1_a1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_1_a2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_1_b1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_1_b2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_1_c1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_1_c2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_1_c3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_2_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_2_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_3_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_3_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_4_a1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_4_a2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_4_a3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_4_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_5_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_5_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_6_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_6_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_7_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_8_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_8_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_8_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_8_d1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_8_d2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_8_d3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_9_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_9_b1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_9_b2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_9_b3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_9_b4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_10_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_11_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_11_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_11_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_11_d",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_11_e",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_11_f",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_12_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_13_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_13_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_14_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_14_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_14_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_14_d",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_14_e",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_15_a1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_15_a2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_15_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_15_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_15_d",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_16_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_16_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_16_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_c",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_d",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_e",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_f",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_g1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_g2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_h1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_h2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_i1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_i2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_17_i3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_18_a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_18_b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_19_a1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_19_a2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_19_b1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_19_b2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_aeq",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_astatement",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_awork",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_beq",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_bstatement",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_bwork",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_ceq",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_cstatement",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_cwork",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_deq",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_dstatement",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_maths_2024_20_dwork",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_a1_ancestors",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_a2_balanced_diet",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_a3_qing_dynasty",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_a5a_fruit_servings",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_a5b_veg_servings",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_a6_national_flag",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_a7_lu_ban_craftsman",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_a8_qin_great_wall",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_a9_chinese_characters",
+    "status": "PLAYABLE"
+  },
+  {
+    "status": "HELD_SOURCE_REVIEW"
+  },
+  {
+    "status": "HELD_SOURCE_REVIEW"
+  },
+  {
+    "item_id": "p1_gs_2024_a_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_a_2a",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_a_2b",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_a_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_a_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_a_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_a_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_a_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_a_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_b1_cheese",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_b2_rice",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_b3_macaroni",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_b4_carrots",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_b5_grapes",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_b6_choy_sum",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_b7_tofu",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_b8_salmon",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_b9_chicken_wings",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_f_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_f_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_f_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_f_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_f_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_f_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_f_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_f_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_f_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_c5_stethoscope",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_c1_feel_pulse",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_c2_herbal_medicine",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_c3_ask_questions",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_c6_injection",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_c4_acupuncture",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_b_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_b_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_b_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_b_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_b_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_b_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_b_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_b_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_b_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_b_10",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_c_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_c_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_c_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_c_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_c_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_c_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_f1_first_dynasty",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_f2_movable_type_reusable",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_f3_compass_needle_points",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_f4_tcm_inspection",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_f5_earthquake_detector_4inventions",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_f6_gunpowder_accidental",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_f7_tribes_river",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_f8_flag_stars_colour",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_f9_writing_before_paper",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_f10_qi_xia_dynasty",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_d_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "status": "HELD_SOURCE_REVIEW"
+  },
+  {
+    "item_id": "p1_gs_2024_d_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_d_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_d_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_d_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_d_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_d_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_d_9",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_d_10",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_d1_yu_lan_venue",
+    "status": "PLAYABLE"
+  },
+  {
+    "status": "HELD_SOURCE_REVIEW"
+  },
+  {
+    "item_id": "t1_gs_d3_national_day_fireworks",
+    "status": "PLAYABLE"
+  },
+  {
+    "status": "HELD_SOURCE_REVIEW"
+  },
+  {
+    "item_id": "t1_gs_d5_ma_liu_shui_pier",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_d6_pier_routes",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_d7_drone_delivery_time",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_d8_drone_route",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_d9_taxi_tv_rule",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_d10_taxi_e_payment",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_g_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_g_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_g_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_g_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_e1_zhang_heng",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_e2_bian_que",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_e3_cai_lun",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_e4_bi_sheng",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_e_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_e_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_e_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_e_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_g1_rice_fish_choysum",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_g2_meat_only",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_g3_noodles_chicken_carrots",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_g4_no_vegetables",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_i_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_i_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_i_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_i_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_h6_tuen_ma_line",
+    "status": "SHARED_APPROVED_FACT"
+  },
+  {
+    "item_id": "t1_gs_h9_octopus_brains",
+    "status": "SHARED_APPROVED_FACT"
+  },
+  {
+    "item_id": "t1_gs_h5_dolphin_mammal",
+    "status": "SHARED_APPROVED_FACT"
+  },
+  {
+    "item_id": "t1_gs_h3_fish_gills",
+    "status": "SHARED_APPROVED_FACT"
+  },
+  {
+    "item_id": "t1_gs_h1_bell_telephone",
+    "status": "SHARED_APPROVED_FACT"
+  },
+  {
+    "item_id": "t1_gs_h3_fish_gills",
+    "status": "SHARED_APPROVED_FACT"
+  },
+  {
+    "item_id": "t1_gs_h5_dolphin_mammal",
+    "status": "SHARED_APPROVED_FACT"
+  },
+  {
+    "item_id": "t1_gs_h6_tuen_ma_line",
+    "status": "SHARED_APPROVED_FACT"
+  },
+  {
+    "item_id": "t1_gs_h9_octopus_brains",
+    "status": "SHARED_APPROVED_FACT"
+  },
+  {
+    "item_id": "p1_gs_2024_h_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_h_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_h_6",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_h_7",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_h_8",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_h_10",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_h2_national_flag_red",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_h4_yu_flood",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_h7_national_day_oct1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_h8_lu_ban_saw",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_h10_water_glasses",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_i5_prehistoric_fire",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_i6_modern_robots",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_i4_modern_cars",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_i3_prehistoric_farming",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2025_i_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_i1_prehistoric_skins",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_j1_chan_family_problem",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_j2_hiking_compass",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_j3_compass_function",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_j4_inventor_qualities",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_j_1",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_j_2",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_j_3",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_j_4",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_j_5",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_k_name",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2024_k_draw",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "t1_gs_k1_food_pyramid_snacks",
+    "status": "PLAYABLE"
+  },
+  {
+    "item_id": "p1_gs_2025_k_draw",
+    "status": "PLAYABLE"
+  }
+]

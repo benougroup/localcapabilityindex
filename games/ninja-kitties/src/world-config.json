@@ -1,0 +1,930 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 680,
+    "maxPixelRatio": 2
+  },
+  "player": {
+    "speed": 250,
+    "radius": 14,
+    "followerSpacing": 80,
+    "daddyGap": 100
+  },
+  "castle": {
+    "width": 2560,
+    "height": 1360,
+    "zoom": 1.5,
+    "spawn": {
+      "x": 200,
+      "y": 340
+    },
+    "gate": {
+      "x": 2460,
+      "y": 300,
+      "radius": 100,
+      "keysRequired": 3
+    },
+    "monsterSpeed": 72,
+    "territoryHalfWidth": 260,
+    "territoryHalfHeight": 180,
+    "monsterSpawns": [
+      [
+        580,
+        240
+      ],
+      [
+        1100,
+        240
+      ],
+      [
+        1640,
+        260
+      ],
+      [
+        2160,
+        280
+      ],
+      [
+        480,
+        680
+      ],
+      [
+        1020,
+        680
+      ],
+      [
+        1580,
+        700
+      ],
+      [
+        2150,
+        740
+      ],
+      [
+        760,
+        1110
+      ],
+      [
+        1820,
+        1100
+      ]
+    ],
+    "keyholderIndices": [
+      2,
+      5,
+      8
+    ]
+  },
+  "maze": {
+    "width": 8000,
+    "height": 4800,
+    "cols": 100,
+    "rows": 60,
+    "tileSize": 80,
+    "zoom": 1.5,
+    "spawn": {
+      "x": 120,
+      "y": 120
+    },
+    "visionRadius": 4,
+    "chestsPerBiome": 6,
+    "interactionRadius": 55,
+    "biomes": [
+      {
+        "key": "castle",
+        "startX": 0,
+        "endX": 2800,
+        "color": "#9e9e9e"
+      },
+      {
+        "key": "grotto",
+        "startX": 2800,
+        "endX": 5400,
+        "color": "#4db6ac"
+      },
+      {
+        "key": "demon",
+        "startX": 5400,
+        "endX": 8000,
+        "color": "#d32f2f"
+      }
+    ],
+    "hallsPerBiome": 2,
+    "hallWidth": 7,
+    "hallHeight": 5,
+    "monsterProfiles": {
+      "shadow_beast": {
+        "name": "Shadow Roach",
+        "hp": 13,
+        "damage": 2,
+        "attack": "melee",
+        "effect": "vfx_slash",
+        "width": 100,
+        "height": 100,
+        "attacks": [
+          {
+            "name": "Bite",
+            "attack": "melee",
+            "damage": 2,
+            "effect": "vfx_slash",
+            "delivery": "melee",
+            "school": "physical"
+          },
+          {
+            "name": "Shadow Puff",
+            "attack": "ranged",
+            "damage": 1,
+            "effect": "vfx_puff",
+            "delivery": "ranged",
+            "school": "shadow"
+          }
+        ]
+      },
+      "shadow_centipede": {
+        "name": "Giant Shadow Centipede",
+        "hp": 14,
+        "damage": 2,
+        "attack": "melee",
+        "effect": "vfx_slash",
+        "width": 155,
+        "height": 145,
+        "attacks": [
+          {
+            "name": "Blade Rush",
+            "attack": "melee",
+            "damage": 2,
+            "effect": "vfx_slash",
+            "delivery": "melee",
+            "school": "physical"
+          },
+          {
+            "name": "Shadow Slash",
+            "attack": "ranged",
+            "damage": 1,
+            "effect": "vfx_slash",
+            "delivery": "ranged",
+            "school": "shadow"
+          }
+        ]
+      },
+      "hollow": {
+        "name": "Hollow",
+        "hp": 15,
+        "damage": 1,
+        "attack": "ranged",
+        "effect": "vfx_puff",
+        "width": 100,
+        "height": 130,
+        "attacks": [
+          {
+            "name": "Ghost Touch",
+            "attack": "melee",
+            "damage": 2,
+            "effect": "vfx_slash",
+            "delivery": "melee",
+            "school": "physical"
+          },
+          {
+            "name": "Shadow Breath",
+            "attack": "ranged",
+            "damage": 1,
+            "effect": "vfx_puff",
+            "delivery": "ranged",
+            "school": "shadow"
+          }
+        ]
+      },
+      "shadow_spider": {
+        "name": "Shadow Spider",
+        "hp": 16,
+        "damage": 1,
+        "attack": "ranged",
+        "effect": "vfx_web",
+        "width": 140,
+        "height": 120,
+        "attacks": [
+          {
+            "name": "Spider Bite",
+            "attack": "melee",
+            "damage": 2,
+            "effect": "vfx_slash",
+            "delivery": "melee",
+            "school": "physical"
+          },
+          {
+            "name": "Web Shot",
+            "attack": "ranged",
+            "damage": 2,
+            "effect": "vfx_web",
+            "delivery": "ranged",
+            "school": "shadow",
+            "web": true
+          }
+        ]
+      },
+      "nightmare_horse": {
+        "name": "Nightmare",
+        "hp": 18,
+        "damage": 1,
+        "attack": "ranged",
+        "effect": "flame_dark_purple",
+        "width": 150,
+        "height": 170,
+        "attacks": [
+          {
+            "name": "Hoof Strike",
+            "attack": "melee",
+            "damage": 2,
+            "effect": "vfx_slash",
+            "delivery": "melee",
+            "school": "physical"
+          },
+          {
+            "name": "Shadow Flame",
+            "attack": "ranged",
+            "damage": 1,
+            "effect": "flame_dark_purple",
+            "delivery": "ranged",
+            "school": "shadow"
+          }
+        ]
+      },
+      "shadow_bull": {
+        "name": "Shadow Bull",
+        "hp": 18,
+        "damage": 2,
+        "attack": "melee",
+        "effect": "vfx_slash",
+        "width": 165,
+        "height": 145,
+        "attacks": [
+          {
+            "name": "Horn Charge",
+            "attack": "melee",
+            "damage": 2,
+            "effect": "vfx_slash",
+            "delivery": "melee",
+            "school": "physical"
+          },
+          {
+            "name": "Smoke Shot",
+            "attack": "ranged",
+            "damage": 1,
+            "effect": "vfx_puff",
+            "delivery": "ranged",
+            "school": "shadow"
+          }
+        ]
+      },
+      "living_spellbook": {
+        "name": "Living Spellbook",
+        "hp": 16,
+        "damage": 2,
+        "attack": "melee",
+        "effect": "vfx_slash",
+        "width": 125,
+        "height": 150,
+        "attacks": [
+          {
+            "name": "Book Slam",
+            "attack": "melee",
+            "delivery": "melee",
+            "school": "physical",
+            "damage": 2,
+            "effect": "vfx_slash"
+          },
+          {
+            "name": "Cursed Rune",
+            "attack": "ranged",
+            "delivery": "ranged",
+            "school": "shadow",
+            "damage": 1,
+            "effect": "vfx_puff",
+            "tint": "shadow_magic"
+          }
+        ]
+      },
+      "shadow_marionette": {
+        "name": "Shadow Marionette",
+        "hp": 17,
+        "damage": 2,
+        "attack": "melee",
+        "effect": "vfx_slash",
+        "width": 115,
+        "height": 170,
+        "attacks": [
+          {
+            "name": "Dancing Blades",
+            "attack": "melee",
+            "delivery": "melee",
+            "school": "physical",
+            "damage": 2,
+            "effect": "vfx_slash"
+          },
+          {
+            "name": "String Lash",
+            "attack": "ranged",
+            "delivery": "ranged",
+            "school": "physical",
+            "damage": 1,
+            "effect": "vfx_slash",
+            "tint": "shadow_magic"
+          }
+        ]
+      },
+      "shadow_bat": {
+        "name": "Humanoid Shadow Bat",
+        "hp": 13,
+        "damage": 2,
+        "attack": "melee",
+        "effect": "vfx_slash",
+        "width": 140,
+        "height": 150,
+        "attacks": [
+          {
+            "name": "Swoop",
+            "attack": "melee",
+            "delivery": "melee",
+            "damage": 2,
+            "effect": "vfx_slash",
+            "school": "physical"
+          },
+          {
+            "name": "Echo",
+            "attack": "ranged",
+            "delivery": "ranged",
+            "damage": 1,
+            "effect": "vfx_puff",
+            "school": "shadow"
+          }
+        ]
+      },
+      "hog_warrior": {
+        "name": "Hog Warrior",
+        "hp": 16,
+        "damage": 2,
+        "attack": "melee",
+        "effect": "vfx_slash",
+        "width": 145,
+        "height": 150,
+        "attacks": [
+          {
+            "name": "Spear Thrust",
+            "attack": "melee",
+            "delivery": "melee",
+            "damage": 2,
+            "effect": "vfx_slash",
+            "school": "physical"
+          }
+        ]
+      },
+      "shadow_furry": {
+        "name": "Shadow Furry",
+        "hp": 12,
+        "damage": 1,
+        "attack": "ranged",
+        "effect": "vfx_fireball",
+        "width": 110,
+        "height": 125,
+        "mirrorHero": "furry",
+        "attacks": [
+          {
+            "name": "Scratch (melee, 1 HP)",
+            "attack": "melee",
+            "damage": 1,
+            "effect": "vfx_slash",
+            "delivery": "melee",
+            "school": "physical"
+          },
+          {
+            "name": "Fire Ball (ranged, 1 HP)",
+            "attack": "ranged",
+            "damage": 1,
+            "effect": "vfx_fireball",
+            "delivery": "ranged",
+            "school": "fire"
+          },
+          {
+            "name": "Raining Fire (ranged, 2 HP)",
+            "attack": "ranged",
+            "damage": 2,
+            "effect": "vfx_fireball",
+            "delivery": "ranged",
+            "school": "fire"
+          }
+        ]
+      },
+      "shadow_fluffy": {
+        "name": "Shadow Fluffy",
+        "hp": 12,
+        "damage": 1,
+        "attack": "ranged",
+        "effect": "vfx_ice",
+        "width": 110,
+        "height": 125,
+        "mirrorHero": "fluffy",
+        "attacks": [
+          {
+            "name": "Scratch (melee, 1 HP)",
+            "attack": "melee",
+            "damage": 1,
+            "effect": "vfx_slash",
+            "delivery": "melee",
+            "school": "physical"
+          },
+          {
+            "name": "Ice Spikes (ranged, 1 HP)",
+            "attack": "ranged",
+            "damage": 1,
+            "effect": "vfx_ice",
+            "delivery": "ranged",
+            "school": "ice"
+          },
+          {
+            "name": "Ice Burst (ranged, 2 HP)",
+            "attack": "ranged",
+            "damage": 2,
+            "effect": "vfx_ice",
+            "delivery": "ranged",
+            "school": "ice"
+          }
+        ]
+      },
+      "shadow_fuzzy": {
+        "name": "Shadow Fuzzy",
+        "hp": 12,
+        "damage": 1,
+        "attack": "ranged",
+        "effect": "vfx_lightning",
+        "width": 110,
+        "height": 125,
+        "mirrorHero": "fuzzy",
+        "attacks": [
+          {
+            "name": "Scratch (melee, 1 HP)",
+            "attack": "melee",
+            "damage": 1,
+            "effect": "vfx_slash",
+            "delivery": "melee",
+            "school": "physical"
+          },
+          {
+            "name": "Lightning Strike (rush, 1 HP)",
+            "attack": "melee",
+            "damage": 1,
+            "effect": "vfx_lightning",
+            "delivery": "melee",
+            "school": "lightning"
+          },
+          {
+            "name": "Thunder Pounce (rush, 2 HP)",
+            "attack": "melee",
+            "damage": 2,
+            "effect": "vfx_lightning",
+            "delivery": "melee",
+            "school": "lightning"
+          }
+        ]
+      },
+      "shadow_daddy": {
+        "name": "Shadow Daddy",
+        "hp": 18,
+        "damage": 2,
+        "attack": "melee",
+        "effect": "vfx_puff",
+        "width": 130,
+        "height": 145,
+        "mirrorHero": "fat_daddy",
+        "attacks": [
+          {
+            "name": "Booger Rush",
+            "attack": "melee",
+            "damage": 2,
+            "effect": "vfx_puff",
+            "delivery": "melee",
+            "school": "physical"
+          }
+        ]
+      }
+    },
+    "corridorWidth": 2,
+    "shadowKittyBalance": {
+      "hp": 12,
+      "maxDamage": 2,
+      "heal": 1,
+      "healUses": 1,
+      "shieldHits": 1,
+      "armour": 1,
+      "cageUses": 1
+    }
+  },
+  "rendering": {
+    "exploration": {
+      "kitty": {
+        "width": 104,
+        "height": 104
+      },
+      "daddy": {
+        "width": 145,
+        "height": 195
+      },
+      "monster": {
+        "width": 100,
+        "height": 100
+      },
+      "centipede": {
+        "width": 160,
+        "height": 145
+      }
+    },
+    "battle": {
+      "party": [
+        {
+          "x": 470,
+          "y": 570,
+          "width": 205,
+          "height": 205
+        },
+        {
+          "x": 300,
+          "y": 490,
+          "width": 195,
+          "height": 195
+        },
+        {
+          "x": 295,
+          "y": 650,
+          "width": 195,
+          "height": 195
+        }
+      ],
+      "daddy": {
+        "x": 120,
+        "y": 580,
+        "width": 255,
+        "height": 265
+      },
+      "enemies": {
+        "shadow_beast": {
+          "x": 1000,
+          "y": 590,
+          "width": 300,
+          "height": 290
+        },
+        "evil_daddy": {
+          "x": 1000,
+          "y": 575,
+          "width": 280,
+          "height": 300
+        },
+        "dark_wizard": {
+          "x": 1000,
+          "y": 565,
+          "width": 210,
+          "height": 280
+        },
+        "shadow_centipede": {
+          "x": 1000,
+          "y": 590,
+          "width": 300,
+          "height": 290
+        },
+        "hollow": {
+          "x": 1000,
+          "y": 590,
+          "width": 300,
+          "height": 330
+        },
+        "shadow_spider": {
+          "x": 1000,
+          "y": 590,
+          "width": 330,
+          "height": 290
+        },
+        "nightmare_horse": {
+          "x": 1000,
+          "y": 590,
+          "width": 300,
+          "height": 330
+        },
+        "shadow_bull": {
+          "x": 1000,
+          "y": 590,
+          "width": 330,
+          "height": 290
+        },
+        "living_spellbook": {
+          "x": 1000,
+          "y": 590,
+          "width": 290,
+          "height": 320
+        },
+        "shadow_marionette": {
+          "x": 1000,
+          "y": 590,
+          "width": 290,
+          "height": 320
+        },
+        "shadow_bat": {
+          "x": 1000,
+          "y": 590,
+          "width": 290,
+          "height": 320
+        },
+        "hog_warrior": {
+          "x": 1000,
+          "y": 590,
+          "width": 290,
+          "height": 320
+        },
+        "shadow_furry": {
+          "x": 1000,
+          "y": 590,
+          "width": 230,
+          "height": 250
+        },
+        "shadow_fluffy": {
+          "x": 1000,
+          "y": 590,
+          "width": 230,
+          "height": 250
+        },
+        "shadow_fuzzy": {
+          "x": 1000,
+          "y": 590,
+          "width": 230,
+          "height": 250
+        },
+        "shadow_daddy": {
+          "x": 1000,
+          "y": 590,
+          "width": 280,
+          "height": 310
+        }
+      },
+      "clone": {
+        "x": 850,
+        "y": 585,
+        "width": 160,
+        "height": 220
+      },
+      "summon": {
+        "x": 820,
+        "y": 595,
+        "width": 330,
+        "height": 300
+      }
+    },
+    "effects": {
+      "default": 340,
+      "vfx_ice": 460,
+      "vfx_lightning": 460,
+      "vfx_magic_column": 440,
+      "vfx_slash": 350,
+      "vfx_heal": 400,
+      "vfx_puff": 300,
+      "vfx_booger": 310,
+      "vfx_puff_gas": 600,
+      "vfx_fireball": 220,
+      "vfx_web": 170
+    }
+  },
+  "animation": {
+    "anticipationMs": 300,
+    "chargeMs": 800,
+    "travelMs": 350,
+    "impactMs": 400,
+    "recoveryMs": 350,
+    "betweenActionsMs": 300,
+    "summonEveryTurns": 3,
+    "wrongAnswerDelayMs": 1000,
+    "daddyShakeMs": 450,
+    "gasHoldMs": 1100
+  },
+  "combat": {
+    "enemyMissChance": 0.1,
+    "missDisplayMs": 1200,
+    "carrotChance": 0.1,
+    "carrotThreshold": 3,
+    "carrotHeal": 1,
+    "synergyDamage": 5,
+    "moves": {
+      "furry": {
+        "base": {
+          "label": "Scratch (melee, 1 HP)",
+          "normal": true,
+          "style": "melee",
+          "damage": 1,
+          "effect": "vfx_slash",
+          "target": "enemy",
+          "delivery": "melee",
+          "school": "physical",
+          "requiresMagic": false
+        },
+        "elemental": {
+          "label": "Fire Ball (ranged, 1 HP)",
+          "damage": 1,
+          "effect": "vfx_fireball",
+          "target": "enemy",
+          "normal": true,
+          "style": "ranged",
+          "delivery": "ranged",
+          "school": "fire",
+          "requiresMagic": true
+        },
+        "special": {
+          "label": "Raining Fire (ranged, 2 HP)",
+          "damage": 2,
+          "effect": "vfx_fireball",
+          "target": "enemy",
+          "normal": false,
+          "style": "ranged",
+          "delivery": "ranged",
+          "school": "fire",
+          "requiresMagic": true
+        },
+        "shield": {
+          "label": "Fire Heal (+3 HP to 2 kitties)",
+          "damage": 0,
+          "heal": 3,
+          "healTargets": 2,
+          "wallChance": 0.2,
+          "effect": "vfx_heal",
+          "target": "allies",
+          "normal": false,
+          "style": "support",
+          "delivery": "support",
+          "school": "fire",
+          "requiresMagic": true
+        },
+        "armour": {
+          "label": "Fire Armour",
+          "damage": 0,
+          "armour": true,
+          "effect": "vfx_fireball",
+          "target": "ally",
+          "normal": false,
+          "style": "support",
+          "delivery": "support",
+          "school": "fire",
+          "requiresMagic": true
+        }
+      },
+      "fluffy": {
+        "base": {
+          "label": "Scratch (melee, 1 HP)",
+          "normal": true,
+          "style": "melee",
+          "damage": 1,
+          "effect": "vfx_slash",
+          "target": "enemy",
+          "delivery": "melee",
+          "school": "physical",
+          "requiresMagic": false
+        },
+        "elemental": {
+          "label": "Ice Spikes (ranged, 1 HP)",
+          "damage": 1,
+          "effect": "vfx_ice",
+          "target": "enemy",
+          "normal": true,
+          "style": "ranged",
+          "delivery": "ranged",
+          "school": "ice",
+          "requiresMagic": true
+        },
+        "shield": {
+          "label": "Ice Wall (2 melee blocks)",
+          "damage": 0,
+          "shield": 2,
+          "effect": "vfx_ice",
+          "target": "self",
+          "normal": false,
+          "style": "support",
+          "delivery": "support",
+          "school": "ice",
+          "requiresMagic": true
+        },
+        "heal": {
+          "label": "Heal Squad (+2 HP)",
+          "damage": 0,
+          "heal": 2,
+          "effect": "vfx_heal",
+          "target": "self",
+          "normal": false,
+          "style": "support",
+          "delivery": "support",
+          "school": "ice",
+          "requiresMagic": true
+        },
+        "special": {
+          "label": "Ice Burst (ranged, 2 HP)",
+          "damage": 2,
+          "effect": "vfx_ice",
+          "target": "enemy",
+          "normal": false,
+          "style": "ranged",
+          "delivery": "ranged",
+          "school": "ice",
+          "requiresMagic": true
+        }
+      },
+      "fuzzy": {
+        "base": {
+          "label": "Scratch (melee, 1 HP)",
+          "normal": true,
+          "style": "melee",
+          "damage": 1,
+          "effect": "vfx_slash",
+          "target": "enemy",
+          "delivery": "melee",
+          "school": "physical",
+          "requiresMagic": false
+        },
+        "elemental": {
+          "label": "Lightning Strike (rush, 1 HP)",
+          "damage": 1,
+          "effect": "vfx_lightning",
+          "target": "enemy",
+          "normal": true,
+          "style": "lightning_rush",
+          "delivery": "melee",
+          "school": "lightning",
+          "requiresMagic": true
+        },
+        "charge": {
+          "label": "Charge Up (next strike \u00d72)",
+          "damage": 0,
+          "charge": true,
+          "effect": "vfx_lightning",
+          "target": "self",
+          "normal": false,
+          "style": "support",
+          "delivery": "support",
+          "school": "lightning",
+          "requiresMagic": true
+        },
+        "cage": {
+          "label": "Lightning Cage (skip counter)",
+          "damage": 0,
+          "skipCounter": true,
+          "effect": "vfx_lightning",
+          "target": "enemy",
+          "normal": false,
+          "style": "support",
+          "delivery": "support",
+          "school": "lightning",
+          "requiresMagic": true
+        },
+        "special": {
+          "label": "Thunder Pounce (rush, 2 HP)",
+          "damage": 2,
+          "effect": "vfx_lightning",
+          "target": "enemy",
+          "normal": false,
+          "style": "thunder_rush",
+          "delivery": "melee",
+          "school": "lightning",
+          "requiresMagic": true
+        }
+      }
+    },
+    "fireWallContactDamage": 1,
+    "evilDaddyDamage": 2,
+    "evilDaddyTripChance": 0.1,
+    "wizard": {
+      "healThreshold": 10,
+      "healChance": 0.3,
+      "healAmount": 3,
+      "blackHoleDamage": 2,
+      "summonSpecies": [
+        "shadow_beast",
+        "shadow_centipede",
+        "hollow",
+        "shadow_spider",
+        "nightmare_horse",
+        "shadow_bull",
+        "living_spellbook",
+        "shadow_marionette",
+        "shadow_bat",
+        "hog_warrior"
+      ],
+      "forms": {
+        "shadow": {
+          "hp": 20,
+          "rushDamage": 1,
+          "pulseDamage": 1,
+          "blackHoleDamage": 1,
+          "maxSummons": 1
+        },
+        "real": {
+          "hp": 45,
+          "rushDamage": 3,
+          "pulseDamage": 2,
+          "blackHoleDamage": 3,
+          "maxSummons": 3
+        }
+      }
+    }
+  }
+}

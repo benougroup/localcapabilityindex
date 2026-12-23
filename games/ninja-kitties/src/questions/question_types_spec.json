@@ -1,0 +1,59 @@
+{
+  "schema_version": "3.0",
+  "description": "Active tap-only behavior registry. Item fields govern behavior; templates validate supported presentation/answer combinations. No keyboard input.",
+  "templates": {
+    "SINGLE_PROMPT_MC": {
+      "name": "Standalone prompt",
+      "formats": {
+        "SINGLE_CHOICE": "OPTION_BUTTONS",
+        "WORD_SEQUENCE": "WORD_TRAY_TILES"
+      },
+      "default_format": "SINGLE_CHOICE",
+      "option_count": 4,
+      "timer_seconds": 20
+    },
+    "STORY_CLOZE_FLOW": {
+      "name": "Persistent story blanks",
+      "formats": {
+        "SINGLE_CHOICE": "OPTION_BUTTONS"
+      },
+      "default_format": "SINGLE_CHOICE",
+      "option_count": 4,
+      "timer_seconds": 20
+    },
+    "SCENE_CAPTION_BUILDER": {
+      "name": "Picture sentence builder",
+      "formats": {
+        "WORD_SEQUENCE": "WORD_TRAY_TILES"
+      },
+      "default_format": "WORD_SEQUENCE",
+      "timer_seconds": 0
+    },
+    "TOKEN_TAP_AND_FIX": {
+      "name": "Find and correct the error",
+      "formats": {
+        "ERROR_THEN_CHOICE": "INLINE_TOKEN_TAP"
+      },
+      "default_format": "ERROR_THEN_CHOICE",
+      "correction_option_count": 3,
+      "timer_seconds": 30
+    },
+    "PASSAGE_SCROLL_READER": {
+      "name": "Passage and selectable questions",
+      "formats": {
+        "SINGLE_CHOICE": "OPTION_BUTTONS"
+      },
+      "default_format": "SINGLE_CHOICE",
+      "option_count": 4,
+      "timer_seconds": 0
+    },
+    "SCHOOL_PAPER_TASK": {
+      "name": "Verified school-paper response",
+      "formats": {
+        "PAPER_RESPONSE": "PAPER_TAP_CONTROLS"
+      },
+      "default_format": "PAPER_RESPONSE",
+      "timer_seconds": 0
+    }
+  }
+}
