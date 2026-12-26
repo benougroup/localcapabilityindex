@@ -1,14 +1,16 @@
-/** Objective: Check the teaching clock at hour and day boundaries in both directions.
- * Expected output: A failing assertion for a wrong clock reading, day or timeline endpoint.
+/** Objective: Check the linked teaching clocks, hour and day crossings, and school schedule.
+ * Expected output: A failing assertion for a wrong time, boundary, activity or control.
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CLOCK
+ * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ROUTINE
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const clock=vm.createContext({});
+const clock=vm.createContext({act:()=>'',link:()=>''});
+vm.runInContext(fs.readFileSync(new URL('../assets/lessons.js',import.meta.url),'utf8'),clock);
 vm.runInContext(fs.readFileSync(new URL('../assets/teaching.js',import.meta.url),'utf8'),clock);
-const {clock24,clockDay,clockOrigin,clockRulers}=clock;
+const {clock24,clockDay,clockOrigin,clockRulers,firstClockDay,clockSelection,schoolActivity,dial}=clock;
 
 for(const [minute,day,reading] of [
  [-1440,'Yesterday','00:00'],[-1,'Yesterday','23:59'],[0,'Today','00:00'],
@@ -32,9 +34,32 @@ for(const span of [60,1440]){
 assert.equal(clockOrigin(480,60,true),420);
 assert.equal(clockOrigin(480,1440,true),0);
 
-for(const [mode,lengths] of [['day',[1440]],['halves',[720,720]],['minutes',[60]]]){
- const markup=clockRulers(mode);
- assert.deepEqual([...markup.matchAll(/max="(\d+)"/g)].map(m=>Number(m[1])),lengths);
+// Round-trip every minute of yesterday, today and tomorrow, including negative time.
+for(let minute=-1440;minute<2880;minute++){
+ const day=Math.floor(minute/1440),first=firstClockDay(day);
+ assert.equal(first,-1);
+ const hour=Math.floor(minute/60);
+ assert.equal(clockSelection('hour',hour-first*24,first*1440,minute),minute);
+ assert.equal(clockSelection('minute',minute-hour*60,60*hour,minute),minute);
 }
-assert.match(clockRulers('halves'),/data-offset="720"/);
-console.log('PASS · Teaching clock readings, day changes and timeline endpoints.');
+assert.equal(clockSelection('hour',48,-1440,1439),1499);
+assert.equal(clockSelection('minute',60,1380,1439),1440);
+assert.equal(clockSelection('minute',60,-60,-1),0);
+assert.equal(firstClockDay(-2),-2);
+assert.equal(firstClockDay(2),0);
+assert.deepEqual([...clockRulers().matchAll(/max="(\d+)"/g)].map(m=>Number(m[1])),[72,60]);
+assert.match(dial(0,false,'hour'),/00 \/ 24/);
+assert.match(dial(0,false,'minute'),/00 \/ 60/);
+assert.equal(vm.runInContext('readTime(1440)',clock),'12:00 a.m.');
+assert.equal(vm.runInContext('readTime(720)',clock),'12:00 p.m.');
+assert.equal(vm.runInContext('readTime(1140)',clock),'7:00 p.m.');
+
+for(const [minute,activity] of [
+ [0,'Midnight'],[454,'Sleeping'],[455,'Wake up'],[510,'Go to school'],[511,'At school'],
+ [720,'Noon'],[899,'At school'],[900,'Leave school'],[960,'Tutorial'],[1019,'Tutorial'],
+ [1020,'Tutorial ends'],[1080,'Shower'],[1140,'Dinner'],[1200,'Homework'],
+ [1259,'Homework'],[1260,'Homework ends'],[1320,'Bedtime'],[1439,'Sleeping']
+]){
+ for(const offset of [-1440,0,1440])assert.equal(schoolActivity(minute+offset)[1],activity);
+}
+console.log('PASS · Linked clocks, 4,320 minute selections, both bars and school-day activities.');

@@ -12,11 +12,15 @@ Source review
 - General Studies Term 1 News 1 to 9, individual news item numbers in the cards.
 - Section 5 and New Science 2A workbook transcription, chapters 1 to 3. Use observation prompts to apply the school concepts.
 
-## Teaching clock · NK-20261226-CLOCK
+## Teaching clock · NK-20261226-LINKED and NK-20261226-ROUTINE
 
-In **Teach time → My day**, drag a hand or slide the timeline. Both time formats follow the same clock. Compare a 24-hour day with two 12-hour rows. The dots mark the daily events. Previous day and Next day keep the time, and event buttons use the day currently shown.
+In **Teach time → My day**, the blue clock moves in whole hours and the orange clock in minutes. Both show the same time. The 24-hour reading is above the 12-hour reading. Use the hour bar to move from yesterday through today to tomorrow while keeping the minutes. Move the minute bar to 60 to reach the next hour. On release it returns to 00.
 
-Try **23:59** and tap **+1 min**. Today ends at 24:00 when tomorrow begins at 00:00. Tap **−1 min** to go back. In **60 min**, try **07:59** and move to 60. The clock shows 08:00. The marker stays at 60 so the child can compare it with the new hour's 00 minutes.
+Tap **23:59** and then **+1** under Minutes. The end of one day at 24:00 is the next day's 00:00, also called 12:00 a.m. Use **−1** to go back. Compare midnight with **Noon**, which is 12:00 p.m.
+
+Tap the current activity to find **My school day**. Each button shows both time formats and sets both clocks on the chosen day. Wake-up is at 07:35, school runs from 08:30 to 15:00, and tutorial from 16:00 to 17:00. Shower is at 18:00, dinner around 19:00, homework from 20:00 to 21:00 and bedtime at 22:00. The sleep example still spans 9 hours and 35 minutes.
+
+Run `node scripts/clock.test.mjs` to check time conversion, both scales and the activity times. The linked clock replaces the separate scale tabs from NK-20261226-CLOCK. The angle helper in `assets/teaching.js` moved from `teachingClock` to `turnClock`.
 
 ## Mini Games
 
