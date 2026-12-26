@@ -1,0 +1,35 @@
+{
+  "change_id": "NK-20261226-CAVE",
+  "date_hkt": "2026-12-26",
+  "original_commit": "15f6048",
+  "state": "PREPARED_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "assets/academy.js",
+    "assets/arcade.js",
+    "assets/chips.js",
+    "assets/chips.css",
+    "assets/cave.css",
+    "assets/discover.js",
+    "assets/journey.js",
+    "assets/lessons.js",
+    "assets/patrol.js",
+    "assets/rounds.js",
+    "assets/teaching.js",
+    "assets/ui.js",
+    "scripts/build_academy.py",
+    "scripts/phone_preview.py",
+    "scripts/validate_site.py",
+    "games/ninja-kitties/src/asset-manifest.json",
+    "games/ninja-kitties/src/game.js",
+    "games/ninja-kitties/src/question-ui.js",
+    "games/ninja-kitties/src/shell.html",
+    "games/ninja-kitties/build.py"
+  ],
+  "verification": {
+    "python3 scripts/build_site.py": "18 pages, 519 learning cards, 1491 RPG questions, 158 RPG assets",
+    "node scripts/arcade.test.mjs": "3100 boards and four countdowns",
+    "node games/ninja-kitties/tests/engine.test.mjs": "8521 assertions",
+    "browser": "Local headless WebKit, simulated touch and desktop viewports. No physical device test."
+  }
+}

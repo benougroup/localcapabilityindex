@@ -1,7 +1,8 @@
 """Generate lightweight entry points for the shared touch player."""
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-pages = {'': 'Learning Quest', 'stages': 'Choose a stage', 'learn/time': 'Time',
+pages = {'teach/clock':'My day', 'teach/duration':'Time jumps', 'games/trail':'Cave games',
+         'learn/humanities':'Humanities', 'learn/science':'New Science', '': 'Learning Quest', 'stages': 'Choose a stage', 'learn/time': 'Time',
          'learn/equations': 'Equations', 'learn/english': 'English',
          'questions': 'Questions', 'quizzes': 'Quizzes', 'play': 'Play',
          'results': 'Results', 'progress': 'My stars', 'grown-ups': 'Grown-ups'}
@@ -9,6 +10,8 @@ for slug, title in pages.items():
     page = root / slug / 'index.html'
     page.parent.mkdir(parents=True, exist_ok=True)
     base = '../' * len(Path(slug).parts) or './'
+    chip_css = '<link rel="stylesheet" href="assets/chips.css">' if slug == 'games/trail' else ''
+    chip_game = '<script src="assets/chips.js"></script>\n' if slug == 'games/trail' else ''
     page.write_text(f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -18,7 +21,8 @@ for slug, title in pages.items():
 <base href="{base}">
 <title>{title} · Ninja Kitties</title>
 <link rel="stylesheet" href="assets/site.css">
-
+<link rel="stylesheet" href="assets/cave.css">
+{chip_css}
 </head>
 <body data-page="{slug}">
 <main id="app" tabindex="-1"><noscript>Please turn on JavaScript to play.</noscript></main>
@@ -26,7 +30,12 @@ for slug, title in pages.items():
 <script src="assets/ui.js"></script>
 <script src="assets/lessons.js"></script>
 <script src="assets/bank.js"></script>
+<script src="assets/discover.js"></script>
 <script src="assets/rounds.js"></script>
+<script src="assets/teaching.js"></script>
+<script src="assets/patrol.js"></script>
+<script src="assets/arcade.js"></script>
+{chip_game}<script src="assets/journey.js"></script>
 <script src="assets/academy.js"></script>
 </body></html>
 """, encoding='utf-8')

@@ -383,6 +383,7 @@
     },
     {
       "key": "bg_castle_battle",
+      "web_path": "../../assets/courtyard.webp",
       "path": "assets/images/backgrounds/bg_castle_battle.png",
       "width": 2560,
       "height": 1360,

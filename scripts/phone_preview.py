@@ -18,7 +18,7 @@ NETWORK = ipaddress.ip_network(HOST+'/24', strict=False)
 PORT = 8198
 ALLOWED = {str(Path(folder)/'index.html') for folder in (
     '', 'questions', 'quizzes', 'stages', 'play', 'progress', 'results', 'grown-ups',
-    'learn/english', 'learn/equations', 'learn/time', 'games/ninja-kitties')}
+    'learn/english', 'teach/clock', 'teach/duration', 'learn/humanities', 'learn/science', 'games/trail', 'learn/equations', 'learn/time', 'games/ninja-kitties')}
 for folder in ('assets', 'games/ninja-kitties/assets'):
     for path in (ROOT/folder).rglob('*'):
         if path.suffix in {'.css','.js','.woff2','.webp','.png'} and path.is_file():

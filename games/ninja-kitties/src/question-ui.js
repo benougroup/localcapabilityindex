@@ -55,6 +55,7 @@ function renderCloze(question,showChoices=true){
 // Date: 2026-11-01 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261101-CAPTION-DAMAGE — neutral picture instructions; no answer-derived starter or fallback.
 // Date: 2026-11-01 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261101-ATTACK-AUDIT — tap-to-enlarge scene picture and close stale overlays.
 // Date: 2026-11-02 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261102-CAMPAIGN — shared powers, durable campaign and group encounters.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function loadQuestion(question) {
   if(state.party[state.activeKittyIdx]?.skipTurns&&state.inCombat&&!state.reviewQueue&&!state.activeChest){serveWebSkip(question);return;}
   closePictureZoom();
@@ -83,6 +84,7 @@ function loadQuestion(question) {
   const config=timing(question);
   state.timerDuration=!state.activeChest&&!state.reviewQueue&&LEVELS[state.currentStage].timed&&config.timer_mode==='COUNTDOWN_BAR'?Math.max(1,config.duration_seconds||10):0;
   state.timerRemaining=state.timerDuration;$('speedBarTrack').hidden=!state.timerDuration;$('speedBarFill').style.width='100%';
+  if(state.timerDuration)showAnswerTime();
   updateHud();if(state.campaignMode&&!state.activeChest)persistCampaign();$('qaConsole').scrollIntoView?.({block:'nearest',behavior:'smooth'});
 }
 // Objective: Present one target and three calibrated distractors. Expected output: four large selectable buttons and no keyboard input.

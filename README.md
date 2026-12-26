@@ -1,6 +1,6 @@
 # Kitty Learning Adventures
 
-The former Local Capability Index repository is being repurposed into a browser-based learning-games site. Learning Quest includes ten story levels, direct stage selection, practice, quizzes, an adult review screen and the separate Shadow Campaign RPG.
+The former Local Capability Index repository is being repurposed into a browser-based learning-games site. Learning Quest includes an eight-stop story, 17 lessons, six mini games, teaching tools, practice, quizzes, an adult review screen and the separate Shadow Campaign RPG.
 
 ## Open in VS Code
 
@@ -21,15 +21,19 @@ For a private session on the same Wi-Fi, choose **Preview on iPhone or iPad** in
 
 ## Learning Quest
 
-Use Start Story or Choose Stage for the 4 time, 3 equations and 3 English levels. Tap a kitty to meet the guides. Questions give immediate feedback. Quizzes allow changes until submission. A star marks completion. Free writing goes to Grown-ups for review. Learning progress has its own reset in Grown-ups and does not change Adventure saves.
+Use Start Story or Choose Stage for 4 time, 3 equations, 3 English, 3 New Science and 4 Humanities levels. Tap a kitty to meet the guides. Questions give immediate feedback. Quizzes allow changes until submission. A star marks completion. Free writing goes to Grown-ups for review. Learning progress has its own reset in Grown-ups and does not change Adventure saves.
 
-The new learning library uses 479 Term 1 practice prompts for Maths, English and Writing. The separate Adventure retains its original subject, term and tier controls. Avoid copying answers from a guided example into the independent check. Keep private student work out of the site.
+The learning library has 519 Term 1 prompts across Maths, English, Writing, New Science and Humanities. The separate Adventure retains its original subject, term and tier controls. Avoid copying answers from a guided example into the independent check. Keep private student work out of the site.
+
+Use **Teach time** for the day clock or duration examples. Choose **Mini Games** for short rounds, including Potato Chip Crunch. See [the cave design notes](docs/CAVE.md) for timing and progress rules.
 
 ## Edit
 
 - Generated pages including the homepage come from `scripts/build_academy.py`
 - Navigation and parent review live in `assets/academy.js` and `assets/ui.js`
-- Story content and models live in `assets/lessons.js`
+- Story and lessons live in `assets/journey.js`, `assets/lessons.js` and `assets/discover.js`
+- Clock tools live in `assets/teaching.js`
+- Quick games use `assets/arcade.js`, `assets/patrol.js`, `assets/chips.js`, `assets/cave.css` and `assets/chips.css`
 - Practice content and interactions live in `assets/bank.js` and `assets/rounds.js`
 - Homepage styles: `assets/site.css`
 - Existing adventure: `games/ninja-kitties/src/`
@@ -38,12 +42,13 @@ The new learning library uses 479 Term 1 practice prompts for Maths, English and
 
 Rebuild after game source changes. The reviewed Tier1 hash checkpoint deliberately rejects unreviewed question edits. Change question data only after the source and answer review, then intentionally refresh the checkpoint.
 
-The browser build loads separate PNGs. The old 134 MB standalone HTML is not copied into GitHub. The first visit to Adventure loads the original PNG artwork and may take time on a slow connection; web image optimisation is a later improvement. Gameplay, question content/IDs, accepted answers and subject/term/tier controls are preserved. A learning-home link is added to the adventure toolbar.
+The browser build loads separate WebP and PNG assets. The old 134 MB standalone HTML is not copied into GitHub. The first visit to Adventure loads the original PNG artwork and may take time on a slow connection; web image optimisation is a later improvement. Adventure keeps its questions, IDs, accepted answers and subject, term and tier controls. A learning-home link is added to the adventure toolbar.
 
 ## Checks
 
 ```sh
 python3 scripts/validate_site.py
+node scripts/arcade.test.mjs
 node games/ninja-kitties/tests/engine.test.mjs
 ```
 

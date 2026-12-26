@@ -13,12 +13,17 @@ const topics=[
  ['stories','Reading clues','English',c=>['Open Day','Lost Property','School Fair'].includes(c.map)&&c.deck==='mission','book'],
  ['explore','Places and dates','English',c=>['Build and Discover','Calendar Camp','Town Trail'].includes(c.map),'map'],
  ...[3,4,6].map(n=>['unit'+n,'Unit '+n+' words','English',c=>c.id.startsWith('U'+n+'-'),'book']),
+ ['science','Living things','New Science',()=>true,'book'],
+ ['humanities','Textbook and news','Humanities',()=>true,'book'],
  ['writing','Writing','Writing',()=>true,'book']
 ].map(([id,title,subject,test,art,fast])=>({id,title,subject,art,fast,items:deck.cards.filter(c=>c.subject===subject&&test(c))}));
 function capDeck(s){return s[0].toUpperCase()+s.slice(1)}
 const missed=()=>{const wrong=new Set();for(let r of data.reports)for(let x of r.items)x.answer===cards.get(x.id)?.key?wrong.delete(x.id):wrong.add(x.id);return [...wrong].map(id=>cards.get(id)).filter(Boolean)};
 let round,question,started=0;
 const mode=()=>page==='quizzes'?'quiz':'practice';
+// Objective: Offer practice and quizzes across subjects.
+// Expected output: Subject and topic links with relevant saved rounds.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function library(){
  const quiz=mode()==='quiz',title=quiz?'Quizzes':'Questions',id=params.get('topic'),subject=params.get('subject');
  const topic=topics.find(t=>t.id===id);
@@ -31,21 +36,24 @@ function library(){
   if(id==='multiplication')content+='<label>Times table <select id="table"><option value="">All</option>'+Array.from({length:10},(_,i)=>'<option>'+(i+1)+'</option>').join('')+'</select></label>';
   content+='<p>'+(quiz?'You can go back. See answers after you submit.':'Check each answer as you go.')+'</p><div class="actions">'+[5,10].filter(n=>topic.items.length>=n).map(n=>act(n+' questions','begin',n===5?'primary':'plain','data-size="'+n+'"')).join('')+'</div>';
   if(!quiz)content+='<h2>Pick one question</h2>'+topic.items.map((q,i)=>`<button class="single" data-act="begin" data-item="${q.id}"><b>${i+1}</b><span>${esc(q.prompt)}</span>${icon('next',18)}</button>`).join('');
- }else if(['Maths','English','Writing'].includes(subject)){
+ }else if(['Maths','English','Writing','New Science','Humanities'].includes(subject)){
   content+='<h1>'+subject+'</h1>'+topics.filter(t=>t.subject===subject).map(t=>row(t.title,t.items.length+' questions',t.art==='map'?icon('map',38):badge(t.art),here+'?topic='+t.id)).join('');
   content+=act('Mix '+subject+' topics','begin','plain','data-mix="'+subject+'"')
  }else{
   content+='<h1>'+title+'</h1><p>Term 1 · '+(quiz?'See your results at the end.':'Get help as you go.')+'</p>';
-  content+=['Maths','English','Writing'].map((s,i)=>row(s,['Time, numbers and more','Grammar, reading and words','Short writing warm-ups'][i],badge(i?'book':'maths'),here+'?subject='+s)).join('');
+  content+=['Maths','English','Writing','New Science','Humanities'].map((s,i)=>row(s,['Time, numbers and more','Grammar, reading and words','Short writing warm-ups','Living things and their needs','Textbook and news'][i],badge(i?'book':'maths'),here+'?subject='+s)).join('');
   content+=act('Mix Maths and English','begin','plain','data-mix="mixed"');
   if(missed().length)content+=act('Try missed questions','begin','plain','data-mix="missed"')
  }
  app.innerHTML=nav(title,back)+'<section class="sheet library">'+content+'</section>';
 }
+// Objective: Build a round within the chosen topic or mix.
+// Expected output: A saved question selection with the maths and English mix kept separate.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function begin(setup){
  const {size,item,mix,table,timed}=setup;
  const topic=topics.find(t=>t.id===params.get('topic'));
- let pool=item?[cards.get(item)]:mix==='missed'?missed():mix?deck.cards.filter(c=>c.deck==='mission'&&(mix==='mixed'?c.subject!=='Writing':c.subject===mix)):topic.items;
+ let pool=item?[cards.get(item)]:mix==='missed'?missed():mix?deck.cards.filter(c=>c.deck==='mission'&&(mix==='mixed'?['Maths','English'].includes(c.subject):c.subject===mix)):topic.items;
  if(table)pool=pool.filter(c=>c.prompt.startsWith(table+' ×'));
  const seen=new Map();
  for(const r of data.reports)for(const x of r.items)seen.set(x.id,(seen.get(x.id)||0)+1);
@@ -66,6 +74,9 @@ function resumeTimer(){if(round?.timed&&playing&&!popup.open&&!document.hidden&&
 document.addEventListener('visibilitychange',()=>document.hidden?stopTimer():resumeTimer());
 window.addEventListener('pagehide',stopTimer);
 popup.addEventListener('close',resumeTimer);
+// Objective: Present the current practice or quiz item.
+// Expected output: Answer controls and a source label when available.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function playRound(){
  round??=data.rounds[params.get('mode')];
  if(!round)return go('questions/index.html');
@@ -87,7 +98,7 @@ function playRound(){
  const end=r.pos===r.items.length-1;
  let actions=r.quiz?(r.pos?act('Back','prev','plain'):'')+act(end?'Review':'Next','forward'):x.checked?act(end?'See results':'Next','forward'):act('Check','mark','primary',x.answer==null?'disabled':'');
  app.innerHTML=pointer+`<section class="sheet quiz"><div class="steps">${r.items.map((t,i)=>'<i class="'+(i<=r.pos?'lit':'')+'"></i>').join('')}</div>
- <div class="instruction">${esc(r.title)}</div><h1 class="prompt">${esc(question.prompt)}</h1>${figure}
+ <div class="instruction">${esc(question.source||r.title)}</div><h1 class="prompt">${esc(question.prompt)}</h1>${figure}
  <div class="answers">${opts}</div>${fb}<div class="actions">${actions}</div>
  ${question.subject==='Maths'?act(icon('pen',20)+' Scribble pad','pad','text'):''}</section>`;
  save();resumeTimer()

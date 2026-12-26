@@ -147,7 +147,10 @@ for item in manifest['assets']:
         width, height = struct.unpack('>II', path.read_bytes()[16:24])
         if (width, height) != (item['width'], item['height']):
             raise ValueError(f'Wrong PNG size for {path}: {width}x{height}; expected {item["width"]}x{item["height"]}')
-        embedded[item['key']] = item['path']
+        web_path = item.get('web_path', item['path'])
+        if not (ROOT / web_path).is_file():
+            missing.append(web_path)
+        embedded[item['key']] = web_path
     else:
         missing.append(item['path'])
 if '--check-assets' in sys.argv and missing:

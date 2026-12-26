@@ -38,6 +38,8 @@ const paths={
 };
 const icon=(name,size=24)=>`<svg class="icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">${paths[name]}</svg>`;
 const art={
+ leaf:'<path d="M51 6C13 8 4 28 15 44S58 57 51 6Z" fill="#86d880"/><path d="M8 58 40 21M20 44l1-18m5 10h14" stroke-width="4"/>',
+ bolt:'<path d="M33 4 11 37h17l-4 23 30-36H37L46 4Z" fill="#ffce57" stroke-width="3"/>',
  book:'<g transform="rotate(-8 32 32)"><path fill="#46a99e" d="M4 14q15-5 28 2 14-7 28-2v39q-14-3-28 3-14-6-28-3Z"/><path fill="#fffef2" d="M9 9q10-3 23 4 11-7 23-4v38q-10-3-23 4-12-7-23-4Z"/><path d="M32 13v38"/><path stroke="#7eb4b9" d="m15 21 11 2m-11 5 11 2m-11 5 8 2m15-13 10-2m-10 9 10-2m-10 9 7-2"/><path fill="#ff8455" d="M42 10v10l4-3 4 2V9Z"/></g>',
  quiz:'<g transform="rotate(9 30 32)"><rect x="9" y="9" width="43" height="50" rx="7" fill="#a786ed"/><rect x="14" y="14" width="33" height="40" rx="3" fill="#fffcf0"/><path d="M25 7q5-9 10 0h5v9H20V7Z" fill="#ffcb4a"/><path d="m19 27 3 3 6-7m-9 17 3 3 6-7" stroke="#208975" stroke-width="3.3"/><path d="M33 27h8m-8 13h8" stroke="#8786b1"/></g>',
  battle:'<path d="m10 5 10 3 32 35-8 7L11 16ZM56 5 54 16 21 50l-8-9L46 8Z" fill="#c0e8ff"/><path stroke="white" d="M20 40 49 11"/><path d="m29 45-16 16-8-7 16-16Zm8 0 15 16 8-7-16-16Z" fill="#cc7452"/><path fill="#ffcb47" d="m9 32 22 21-5 5L4 37Zm46 0-22 21 5 5 22-21Z"/>',

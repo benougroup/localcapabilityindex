@@ -112,12 +112,20 @@ function studyFocusChanged(){
   if(state.inCombat&&state.phase==='NO_CONTENT')loadQuestion(state.activeChest?chestQuestion(state.activeChest):nextQuestion());
   updateStudyFocusControls();persistCampaign();
 }
-// Objective: Query level-neutral curriculum properties. Output: selected-tier items matching level templates.
+// Objective: Respect subject, term and tier, preferring existing timed questions for a quick castle fight.
+// Expected output: Matching level questions or standalone items in quick mode, with an untimed fallback.
 // Date: 2026-10-30 (Asia/Hong_Kong) | By: Codex | Change: Created | ID: NK-20261030-CODE
 // Date: 2026-10-31 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261031-FOCUS — respect selected subject/term scope.
 // Date: 2026-11-02 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261102-CAMPAIGN — shared powers, durable campaign and group encounters.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function questionPool() {
   const templates=LEVELS[state.currentStage].templates,pool=ALL_QUESTIONS.filter(q=>matchesStudyFocus(q)&&state.tiers.includes(q.identity.tier)&&usable(q)),preferred=pool.filter(q=>templates.includes(q.presentation.layout_template));
+  if(state.inCombat&&state.activeMonster?.quick){
+    const single=pool.filter(q=>questionBehavior(q).sequence.mode==='STANDALONE'&&
+      ['SINGLE_PROMPT_MC','TOKEN_TAP_AND_FIX','SCHOOL_PAPER_TASK'].includes(q.presentation.layout_template));
+    const timed=single.filter(q=>questionBehavior(q).pacing.timer_mode==='COUNTDOWN_BAR');
+    return timed.length?timed:single;
+  }
   return preferred.length?preferred:pool;
 }
 // Objective: Preserve ordered story/passages and avoid immediate group repeats. Output: next question or null.
@@ -171,11 +179,12 @@ function proofreadingIndex(question,tokens) {
 // Date: 2026-10-31 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261031-SPIRITS
 // Date: 2026-10-31 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261031-FOCUS — respect selected subject/term scope.
 // Date: 2026-11-02 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261102-CAMPAIGN — shared powers, durable campaign and group encounters.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function updateHud() {
   updateStudyFocusControls();
   $('tierSelect').disabled=state.inCombat&&state.phase!=='NO_CONTENT';
   $('stageIndicator').textContent=(state.campaignMapId?CAMPAIGN_MAPS.find(m=>m.id===state.campaignMapId).name:LEVELS[state.currentStage].title)+(state.practice?' · Practice':'');
-  $('keysCount').textContent=`Keys ${state.keys}/3 · Essence ${state.essence} · Score ${state.score}`;
+  $('keysCount').textContent=state.inCombat&&state.activeMonster?.quick?'Quick battle':`Keys ${state.keys}/3 · Essence ${state.essence} · Score ${state.score}`;
   $('partyHud').replaceChildren();
   state.party.forEach((hero,i)=>{
     const chip=element($('partyHud'),'div','','kitty-chip'+(i===state.activeKittyIdx&&state.inCombat?' active-turn':''));
@@ -527,8 +536,17 @@ function startCombatWithMonster(monster) {
 // Date: 2026-10-31 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261031-COMBAT
 // Date: 2026-11-02 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261102-PROGRESSION — integrate saved level/stat calculations.
 // Date: 2026-11-02 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261102-CAMPAIGN — shared powers, durable campaign and group encounters.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 async function endCombatVictory() {
   const scene=state.sceneToken,enemy=state.activeMonster;carryRemainingQuestions();for(const member of encounterEnemies()){member.alive=false;awardMonsterProgress(member);} enemy.alive=false;state.party.forEach(hero=>{hero.shield=0;hero.charged=false;hero.fireArmour=0;hero.magicSeal=0;hero.skipTurns=0;});effects.length=0;state.answerLocked=true;state.phase='VICTORY';sfx.play('fanfare');
+  if(enemy.quick){
+    $('skills').replaceChildren();$('qaOptionsGrid').replaceChildren();$('qaCustomArea').replaceChildren();
+    $('qaPromptBanner').textContent='Castle cleared!';
+    $('continueButton').textContent='Back to Mini Games';
+    await feedback('You beat the '+enemy.name+'!', 'correct');
+    if(scene===state.sceneToken)location.assign('../trail/index.html');
+    return;
+  }
   if(enemy.isKeyholder)state.keys++;else state.essence++;
   if(state.currentStage===1)state.loot.push({key:enemy.isKeyholder?'golden_key':'shadow_essence',x:enemy.x,y:enemy.y,life:2});
   if(state.currentStage===5)state.trophy=true;
@@ -754,10 +772,21 @@ function drawCostume(key, source, w, h, top) {
 // Date: 2026-10-30 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261030-ASSET-REVIEW
 // Date: 2026-10-31 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261031-MOTION
 // Date: 2026-12-23 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261223-QUEST — draw pose accessories.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function sprite(key,x,y,w,h,options={}) {
   ctx.save();const shake=motion.actor===options.actor&&motion.kind==='gas'&&chargeSpotlightActive()?Math.sin(motion.progress*100)*4:0;ctx.translate(x+shake,y);ctx.globalAlpha=options.alpha??1;
   if(options.flipX)ctx.scale(-1,1);if(options.scale)ctx.scale(options.scale,options.scale);if(options.rotate)ctx.rotate(options.rotate);if(options.tint)ctx.filter=options.tint;
-  const img=ASSETS[key];if(img){const sw=options.source?.width||img.naturalWidth||w,sh=options.source?.height||img.naturalHeight||h,fit=Math.min(w/sw,h/sh),dw=options.stretch?w:sw*fit,dh=options.stretch?h:sh*fit,top=options.grounded?-dh*(options.footAnchor??0.95):-dh/2;if(options.source){const r=options.source;ctx.drawImage(img,r.x,r.y,r.width,r.height,-dw/2,top,dw,dh);}else ctx.drawImage(img,-dw/2,top,dw,dh);drawCostume(key,options.source,dw,dh,top);}
+  const img=ASSETS[key];if(img){const sw=options.source?.width||img.naturalWidth||w,sh=options.source?.height||img.naturalHeight||h,fit=Math.min(w/sw,h/sh),dw=options.stretch?w:sw*fit,dh=options.stretch?h:sh*fit,top=options.grounded?-dh*(options.footAnchor??0.95):-dh/2;
+    // Isolate the crouch from adjoining artwork, including the mirrored enemy version.
+    const pose=key.replace(/^mirror_/,'');
+    const outline=pose==='fluffy_power'?[[0,0],[82,0],[82,52],[100,52],[100,100],[0,100],[0,71],[9,71],[9,61],[0,61]]:
+                  pose==='fuzzy_power'?[[0,0],[100,0],[100,100],[18,100],[18,73],[12,73],[12,61],[0,61]]:null;
+    if(outline){
+      ctx.beginPath();
+      for(const [px,py] of outline)ctx.lineTo((px/100-.5)*dw,top+py/100*dh);
+      ctx.closePath();ctx.clip();
+    }
+    if(options.source){const r=options.source;ctx.drawImage(img,r.x,r.y,r.width,r.height,-dw/2,top,dw,dh);}else ctx.drawImage(img,-dw/2,top,dw,dh);drawCostume(key,options.source,dw,dh,top);}
   else if(!key.startsWith('vfx_')){ctx.fillStyle='#554330';ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText(key.replaceAll('_',' '),0,0);}
   ctx.restore();
 }
@@ -920,12 +949,27 @@ function frame(timestamp) {
   if(state.campaignMode&&!state.inCombat&&elapsed-(state.lastCampaignSave||0)>5){state.lastCampaignSave=elapsed;persistCampaign();}
   try{renderScene(dt);}catch(error){$('artStatus').textContent='Scene rendering error; simulation remains active. '+error.message;}
 }
+// Objective: Show the same remaining time as the classic question bar.
+// Expected output: Seconds rounded up and a final five-second warning.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+function showAnswerTime(){
+  const seconds=Math.ceil(state.timerRemaining);
+  $('answerTime').textContent='Answer time · '+seconds+'s';
+  $('speedBarTrack').classList.toggle('urgent',seconds<=5);
+}
 // Objective: Advance timers, effects and exploration at a fixed rate independently of the renderer. Expected output: one bounded simulation step.
 // Date: 2026-10-30 (Asia/Hong_Kong) | By: Codex | Created | NK-20261030-MAPS
 // Date: 2026-10-31 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261031-HUD
 // Date: 2026-10-31 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261031-COMBAT
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function updateSimulation(dt) {
-  if(!state.paused&&!state.speechReading&&state.phase==='QUESTION'&&!state.answerLocked&&state.timerRemaining>0){state.timerRemaining=Math.max(0,state.timerRemaining-dt);$('speedBarFill').style.width=`${state.timerRemaining/state.timerDuration*100}%`;if(!state.timerRemaining)submitPlayerAnswer('(timeout)',false,'timeout');}
+  if(!document.hidden&&!state.paused&&!state.speechReading&&state.phase==='QUESTION'&&!state.answerLocked&&state.timerRemaining>0){
+    const previous=Math.ceil(state.timerRemaining);
+    state.timerRemaining=Math.max(0,state.timerRemaining-dt);
+    $('speedBarFill').style.width=`${state.timerRemaining/state.timerDuration*100}%`;
+    if(Math.ceil(state.timerRemaining)!==previous)showAnswerTime();
+    if(!state.timerRemaining)submitPlayerAnswer('(timeout)',false,'timeout');
+  }
   for(let i=effects.length-1;i>=0;i--){effects[i].life-=dt;if(effects[i].life<=0)effects.splice(i,1);}
   if(state.speechReading)return;
   updatePhysics(dt);
@@ -1082,6 +1126,19 @@ function launchLevel(number) {
   state.party.forEach(hero=>{hero.hp=hero.maxHp;hero.isFainted=false;hero.ready=false;hero.charged=false;hero.shield=0;hero.restingPosition=null;});
   $('homePage').hidden=true;$('gameApp').hidden=false;enterStage(number);
 }
+// Objective: Offer one short battle using the original castle rules, study focus and practice rewards.
+// Expected output: A three-HP encounter, with a return link to Mini Games, separate from campaign saves.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+function quickCastleBattle(){
+  launchLevel(1);
+  const monster=shuffle(state.monsters)[0];
+  monster.quick=true;
+  monster.fixedHp=3;
+  $('homeButton').textContent='Mini Games';
+  $('homeButton').onclick=()=>location.assign('../trail/index.html');
+  startCombatWithMonster(monster);
+}
+
 // Objective: Initialize the self-contained shell. Output: playable campaign with truthful art/data status.
 // Date: 2026-10-30 (Asia/Hong_Kong) | By: Codex | Change: Created | ID: NK-20261030-CODE
 // Date: 2026-10-30 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261030-MAPS
@@ -1089,8 +1146,10 @@ function launchLevel(number) {
 // Date: 2026-10-31 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261031-FOCUS — respect selected subject/term scope.
 // Date: 2026-11-02 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261102-PROGRESSION — integrate saved level/stat calculations.
 // Date: 2026-11-02 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261102-CAMPAIGN — shared powers, durable campaign and group encounters.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function startGame() {
   setupStudyFocus();restoreMistakes();restoreSpiritLoadout();restoreProgression();restoreCampaign();configureCanvas();bindControls();loadAssets();showHome();
   state.simulationHandle=setInterval(()=>simulationTick(performance.now()),1000/60);requestAnimationFrame(frame);
+  if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('quick')==='castle')quickCastleBattle();
 }
 startGame();

@@ -1,0 +1,97 @@
+/* The tray stays square, with a second column for controls on a rotated phone. */
+.mini-entry.chips{background:#9e4025;box-shadow:0 5px #672817}
+.minilist .mini-entry{min-height:94px;margin:12px auto;padding-block:7px;gap:10px}
+.minilist .mini-entry>.sprite{width:22%;max-width:86px}
+.minilist .mini-entry strong{font-size:clamp(19px,5.3vw,29px)}
+.minilist .mini-entry small{font-size:clamp(14px,4vw,17px)}
+@media (min-width:680px){
+ .minilist{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:920px}
+ .minilist h1,.minilist p{grid-column:1/-1;margin:0 auto}
+ .minilist .mini-entry{margin:0;width:100%}
+ .minilist .mini-entry strong{font-size:clamp(20px,3.1vw,26px)}
+}
+@media(max-width:355px),(max-height:710px) and (orientation:portrait){
+ .minilist .mini-entry{gap:6px;padding:5px 9px 5px 4px;min-height:72px}
+ .minilist .mini-entry>.sprite{width:19%}
+}
+.chipIntro h1{font-size:clamp(26px,7vw,36px)}
+.exampleChips,.recipe h1,.crunchFoot{display:flex;align-items:center;justify-content:center;gap:10px}
+.exampleChips{font:600 30px var(--head)}
+.exampleChips .crisp{width:65px;font-size:26px}
+.chipIntro p{max-width:430px}
+.chipIntro select{border:2px solid #dfd5c4;background:white;border-radius:12px;min-height:46px;padding:4px 8px}
+body:has(.crunch){padding:env(safe-area-inset-top) max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
+#app:has(.crunch){max-width:800px}
+#app:has(.crunch) .top{padding:6px 6px;min-height:58px}
+.crunch{max-width:min(100%,calc(100svh - 330px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));margin:0 auto;text-align:center;display:grid;gap:clamp(8px,1.5svh,18px)}
+.crunch .roundline{margin:5px 7px 0}
+.recipe h1{font-size:clamp(20px,5.4vw,29px);color:#29435a}
+.recipe b{font-size:clamp(36px,9vw,48px);color:#a23b19}
+.chipSign{display:grid;place-content:center;color:#fff;font-size:30px;background:#15695f;border-radius:13px;width:42px;height:42px;box-shadow:0 3px #104f47}
+#crispTray{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;container-type:inline-size;display:grid;grid-template-columns:repeat(var(--side),minmax(0,1fr));width:100%;aspect-ratio:1;overflow:hidden;border:3px solid #99512c;box-shadow:0 5px #6f391f,inset 0 0 0 3px #ffd88a,inset 0 4px 16px #cc844b;border-radius:20px;padding:1%;background:#733b27}
+.crisp{--crisp:#ffcf53;--rim:#c0791e;display:grid;place-items:center;position:relative;border-radius:24%;aspect-ratio:1;width:100%;font:600 clamp(16px,5.1cqw,42px)/1 var(--head);color:#382621;isolation:isolate}
+.crisp svg{position:absolute;width:99%;height:99%;rotate:var(--tilt,0deg);filter:drop-shadow(0 2px 1px #411f1f80);pointer-events:none}
+.crisp b{position:relative;translate:0 -4%;text-shadow:0 1px #fffffff0;letter-spacing:-.04em;pointer-events:none}
+.crisp.flavour1{--crisp:#ffa47d;--rim:#c55135}
+.crisp.flavour2{--crisp:#b9e99a;--rim:#559b54}
+.crisp.flavour3{--crisp:#93e1ee;--rim:#348db8}
+.crisp.flavour4{--crisp:#dbbdff;--rim:#8652c0}
+.crisp.flavour5{--crisp:#ffafce;--rim:#cc5980}
+.crisp[aria-pressed=true],.crisp.match,.crisp.clue,.crisp:focus-visible{outline:3px solid white;outline-offset:-2px;background:#ffffff48}
+.crisp.clue{outline-style:dashed;background:#ffdb5999}
+.crisp.match{background:#d5ff93;outline-color:#cbfd72}
+.crisp.pop svg,.crisp.pop b{opacity:0}
+.crumbs,.crumbs i{position:absolute;inset:0;pointer-events:none}
+.crumbs i{rotate:var(--turn)}
+.crumbs i:before{content:"";position:absolute;width:16%;aspect-ratio:1;top:42%;left:42%;border-radius:3px 57%;background:#fff2a8}
+.crumbs i:nth-child(odd):before{background:var(--crisp)}
+.crisp.pop{z-index:5;outline:0;background:transparent}
+.crunchFoot{justify-content:space-between;padding:4px 4px 0;color:#88431f}
+.crunchFoot .btn{font-size:18px;padding:6px 19px;min-height:44px;margin:0;border-radius:14px}
+#chipNote{font:600 clamp(17px,4.7vw,23px)/1.24 var(--head);text-wrap:balance;color:#11685c;min-height:2.5em;display:grid;place-content:center;border-radius:16px;background:#e1f2e6;padding:6px}
+.crunch small{font-size:clamp(14px,4.2vw,18px)}
+@media(prefers-reduced-motion:no-preference){
+ .crisp{transition:translate .18s ease}
+ .crisp.dropping{animation:chipDrop .37s ease-out}
+ .crisp.pop svg,.crisp.pop b{animation:crunch .32s ease-in forwards}
+ .crumbs i:before{animation:chipBurst .37s ease-out forwards}
+ .crisp.pop:has(.crumbs)::before{content:"";position:absolute;inset:-25%;border:4px solid #ffef84;border-radius:50%;animation:crunch .38s ease-out both}
+ @keyframes chipDrop{from{transform:translateY(calc(-100% * var(--fall)))}80%{transform:translateY(5%)}}
+ @keyframes crunch{0%{opacity:1}33%{scale:1.18;opacity:1}100%{scale:.15;opacity:0}}
+ @keyframes chipBurst{from{transform:translateY(0) rotate(0)}to{transform:translateY(-650%) rotate(220deg);opacity:0}}
+}
+@media(orientation:portrait) and (max-height:710px){
+ .crunch{gap:6px;max-width:min(100%,calc(100svh - 247px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+ .crunch small{display:none}
+ .crunchFoot .btn{min-height:40px}
+ #chipNote{line-height:1.12;padding:4px}
+}
+@media(orientation:landscape) and (min-width:550px){
+ #app:has(.crunch){max-width:1190px}
+ .crunch{max-width:none;grid-template-columns:1fr minmax(0,min(60%,calc(100svh - 83px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));align-items:center;gap:8px 22px}
+ #crispTray{grid-area:1/2/6/3}
+ .crunchFoot{justify-content:space-evenly}
+ .recipe h1{flex-wrap:wrap;font-size:clamp(18px,3vw,28px)}
+ .crunch small{font-size:16px}
+ .chipIntro .encounter{display:none}
+}
+@media (max-height:400px) and (orientation:landscape){
+ .crunch{gap:6px 12px;grid-template-columns:1fr minmax(0,min(54%,calc(100svh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+ .crunchFoot{padding:0}
+ .crunch small{display:none}
+ #crispTray{grid-area:1/2/5/3}
+ .crisp{font-size:clamp(14px,5.1cqw,23px)}
+ .recipe h1{gap:7px}
+ .recipe b{font-size:33px}
+ .crunch .roundline{margin-top:0}
+}
+
+body:has(dialog[open]) .crunch *{animation-play-state:paused!important}
+body:has(dialog[open]) .crunch *::before{animation-play-state:paused!important}
+
+@media (max-height:460px) and (orientation:landscape){
+ .crunch{padding-inline:5px}
+ .crisp b{letter-spacing:-.06em}
+}
+.crisp.match:not(.pop){box-shadow:inset 0 0 0 3px #0d6035}
+#crispTray:has(.match) .crisp:not(.match):not(.pop){opacity:.48}

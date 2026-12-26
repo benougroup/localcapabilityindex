@@ -8,9 +8,9 @@ const balance=(prompt,L,R,hint,check=false)=>({kind:'balance',prompt,L,R,hint,ch
 const chapters=[
  {id:'time',subject:'Maths',title:'Daddy is late!',icon:'clock',topic:'time',levels:[
  {id:'day',title:'My day',guide:'furry',intro:'Daddy packed lunch for midnight! Let’s show him when to eat.',steps:[
-  clock('Move the clock to breakfast at 7 a.m.',0,1439,420,'Breakfast comes after midnight and before noon.',true),
-  clock('Set the clock for lunch at noon.',420,1439,720,'Noon is 12 p.m. The sun is high.',true),
-  clock('Move on to bedtime at 8 p.m.',720,1439,1200,'The hour hand goes around twice each day.',true),
+  clock('Move the clock to wake-up time at 7:35 a.m.',420,1439,455,'Move the long hand to 7. That is 35 minutes.',true),
+  clock('Set the clock for lunch at noon.',455,1439,720,'Noon is 12 p.m. The sun is high.',true),
+  clock('Move on to bedtime at 10 p.m.',720,1439,1320,'The short hand points to 10. Is it morning or night?',true),
   ask('It is 12:01 a.m. What just happened?',['Lunch started','A new day began','It turned noon'],'A new day began','12:00 a.m. is midnight. It starts a new day.',true)
  ]},
  {id:'hour',title:'Cross the hour',guide:'fluffy',intro:'The bus leaves at 10:10. Daddy is still eating chips at 9:45!',steps:[
@@ -71,23 +71,30 @@ const chapters=[
 const levels=chapters.flatMap(c=>c.levels.map((l,i)=>({...l,chapter:c,n:i+1})));
 const storyPath=id=>'learn/'+(levels.find(l=>l.id===id)||levels[0]).chapter.id+'/index.html?level='+id;
 let level,lesson,step;
+// Objective: Resume an existing level where possible.
+// Expected output: A valid step even if the old index is out of range.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function openLesson(){
  level=levels.find(l=>l.id===params.get('level'))||levels.find(l=>page.endsWith('/'+l.chapter.id));
  data.story=level.id;
  lesson=data.lessons[level.id]??={i:0};
- if(lesson.done&&lesson.i===level.steps.length-1)lesson=data.lessons[level.id]={i:0};
+ if(!Number.isInteger(lesson.i)||!level.steps[lesson.i]||(lesson.done&&lesson.i===level.steps.length-1))lesson=data.lessons[level.id]={i:0};
  renderLesson();
 }
+// Objective: Show one task with its source and learning model.
+// Expected output: Lesson controls wired to the saved step.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function renderLesson(){
  active=true;step=level.steps[lesson.i];
  const c=level.chapter;
  let back='stages/index.html?subject='+c.subject+'&stage='+c.id;
  const name=level.id==='words'?'fat_daddy_sit':level.guide;
  app.classList.remove('finished');
- const intro=lesson.i===0?say(name,level.intro):'';
+ const note=level.source?'<small class="refline">'+level.source+'</small>':'';
+ const intro=lesson.i===0?say(name,level.intro)+note:note;
  const ticks=level.steps.map((s,i)=>'<i class="'+(i<=lesson.i?'lit':'')+'"></i>').join('');
  app.innerHTML=nav('Level '+level.n+' · '+level.title,back,true)+`<section class="sheet lesson ${level.id}"><div class="steps">${ticks}</div>
- ${intro}<div class="instruction">${step.check?'Try on your own':step.kind==='clock'?'Move the hand or tap a button':step.kind==='number'?'Type your answer':step.kind==='write'?'Your sentence':'Your turn'}</div>
+ ${intro}<div class="instruction">${step.check?'Try on your own':step.kind==='clock'?'Turn the long hand or tap a button':step.kind==='number'?'Type your answer':step.kind==='write'?'Your sentence':'Your turn'}</div>
  <h1 class="prompt">${esc(step.prompt)}</h1>
  <div id="model">${model()}</div><div id="message" aria-live="polite"></div>
  <div class="actions" id="buttons">${act('Hint','hint','plain')+act('Check','check')}</div></section>`;
@@ -98,23 +105,29 @@ function renderLesson(){
 function feedback(kind,message){
  $('#message').innerHTML='<p class="feedback '+kind+'">'+esc(message)+'</p>';
 }
+// Objective: Connect lesson completion to the cave route.
+// Expected output: A saved star on the final step and the appropriate next link.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function completeStep(){
  const final=lesson.i===level.steps.length-1;
  const next=levels[levels.indexOf(level)+1];
- if(final){stamp(level.id);data.story=next?.id||null;active=false}
+ const chapterEnd=!next||next.chapter!==level.chapter;
+ if(final){stamp(level.id);data.story=chapterEnd?nextStop(level.chapter.id):next.id;active=false}
  $('#model').inert=true;
  if(final)$('#app').classList.add('finished');
  feedback('yes',step.kind==='write'?'Saved for a grown-up to read.':step.kind==='clock'&&!step.events?'That’s it! '+elapsedText(Math.abs(lesson.minute-step.start))+' from the start.':final?'You earned a star!':'That’s right!');
- $('#buttons').innerHTML=final?act('Replay','replay','plain')+link(next?'Next level '+icon('next',18):'See my stars',next?storyPath(next.id):'progress/index.html'):act('Next '+icon('next',18),'next');
+ $('#buttons').innerHTML=final?act('Replay','replay','plain')+link((chapterEnd?'Go deeper':'Next level')+' '+icon('next',18),chapterEnd?mapPath(data.story):storyPath(next.id)):act('Next '+icon('next',18),'next');
  if(final){
    $('#message p').insertAdjacentHTML('afterbegin',icon('star',24));
-   const chapterEnd=!next||next.chapter!==level.chapter;
-   if(chapterEnd)$('#buttons').insertAdjacentHTML('afterend','<div class="chapter-end">'+say('fat_daddy_eat',({time:'We made it to the fair! Time for a snack.',equations:'The bridge is fixed! Oh no, where are my glasses?',english:'My glasses! Now I can read the snack menu.'})[level.chapter.id])+link('Try a quiz','quizzes/index.html?topic='+level.chapter.topic,'gold')+'</div>');
+   if(chapterEnd)$('#buttons').insertAdjacentHTML('afterend','<div class="chapter-end">'+say(level.guide,trail.find(t=>t.id===level.chapter.id).ending)+link('Try a quiz','quizzes/index.html?topic='+level.chapter.topic,'gold')+'</div>');
  }
  save()
 }
 
 
+// Objective: Match the visual aid to the task.
+// Expected output: Markup for the active exercise, including plant observations.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function model(){
  let s=step;
  const choice=(v,i)=>act(esc(v),'choose','option',`data-i="${i}" aria-pressed="${lesson.answer===v}"`);
@@ -127,18 +140,21 @@ function model(){
  if(s.kind==='write')return '<textarea rows="3" aria-label="Your sentence" placeholder="Write here…" maxlength="400">'+esc(lesson.answer)+'</textarea>';
  if(s.kind==='number')return (s.bars?'<div class="bars"><div>86 red</div><div> ? blue <b>19</b></div></div>':'')+
  '<label class="numeric"><input inputmode="numeric" type="text" maxlength="5" value="'+esc(lesson.answer)+'" aria-label="Answer"> '+s.unit+'</label>';
- const scene=s.scene?`<div class="fair"><strong>School Fair</strong>${picture('fluffy')}<svg viewBox="0 0 90 38" width="60" aria-label="Glasses"><g stroke="#283353" stroke-width="4" fill="#c4eaff"><circle cx="24" cy="19" r="15"/><circle cx="65" cy="19" r="15"/><path d="M39 19q5-5 11 0M9 18 1 9m79 9 8-9"/></g></svg></div>`:'';
+ const scene=s.diagram?scienceScene(s.diagram):s.scene?`<div class="fair"><strong>School Fair</strong>${picture('fluffy')}<svg viewBox="0 0 90 38" width="60" aria-label="Glasses"><g stroke="#283353" stroke-width="4" fill="#c4eaff"><circle cx="24" cy="19" r="15"/><circle cx="65" cy="19" r="15"/><path d="M39 19q5-5 11 0M9 18 1 9m79 9 8-9"/></g></svg></div>`:'';
  if(s.kind==='tiles'){
   lesson.tiles??=[];lesson.order??=shuffle(s.words);
   return scene+'<div class="sentence">'+(lesson.tiles.join(' ')||'Tap the words in order.')+'</div><div class="choices">'+lesson.order.map((w,i)=>act(w,'tile','plain','data-i="'+i+'" '+(lesson.tiles.includes(w)?'disabled':''))).join('')+act('Undo','undo','plain')+'</div>'
  }
  return scene+'<div class="choices">'+(lesson.order??=shuffle(s.choices)).map(choice).join('')+'</div>'
 }
+// Objective: Show events at their exact time.
+// Expected output: A clock and a timeline with one-minute resolution.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function clockModel(){
  const s=step;
  const m=lesson.minute??=s.events?s.start:(lesson.i>0&&level.steps[lesson.i-1].kind==='clock'?level.steps[lesson.i-1].goal:s.start);
- const lo=s.events?0:Math.min(s.start,s.end), hi=s.events?1380:Math.max(s.start,s.end);
- const stops=[0,420,720,1080,1200];
+ const lo=s.events?0:Math.min(s.start,s.end), hi=s.events?1439:Math.max(s.start,s.end);
+ const stops=[0,455,720,1080,1320];
  const markers=s.events?'<div class="events">'+['Sleep','Wake up','Lunch','Dinner','Bed'].map((word,i)=>act(word,'setTime','event','data-time="'+stops[i]+'"')).join('')+'</div>':'';
  const marks=Array.from({length:60},(_,i)=>`<path transform="rotate(${6*i} 100 100)" d="M100 12v${i%5?3:7}" stroke="${i%5?'#a3b7bf':'#284466'}" stroke-width="${i%5?1:2.6}"/>`).join('');
  const digits=Array.from({length:12},(_,i)=>`<text x="${100+69*Math.sin(i*Math.PI/6)}" y="${106-69*Math.cos(i*Math.PI/6)}">${i||12}</text>`).join('');
@@ -148,13 +164,16 @@ function clockModel(){
  <circle cx="100" cy="100" r="7" fill="#233957"/><circle cx="100" cy="100" r="3" fill="#fff"/></svg>
  <div class="timeinfo"><strong id="digital"></strong><div id="parts"></div>
  <div class="choices">${act(s.events?'−1 h':'−1 min','tick','plain','data-add="-1"')+act(s.events?'+1 h':'+1 min','tick','plain','data-add="1"')}</div></div></div>
- <input aria-label="Timeline" type="range" id="line" min="${lo}" max="${hi}" value="${m}" step="${s.events?60:1}">
+ <input aria-label="Timeline" type="range" id="line" min="${lo}" max="${hi}" value="${m}" step="1">
  <div class="timeends"><span>${s.events?'Midnight':time(lo)}</span><span>${s.events?'Noon':time(Math.ceil(lo/60)*60)}</span><span>${s.events?'Night':time(hi)}</span></div>
  ${s.events?markers:'<div class="choices jumps">'+([s.start,Math.ceil(lo/60)*60,s.end].map(v=>[v,time(v,false)])).map(([v,t])=>act(t,'setTime','plain','data-time="'+v+'"')).join('')+'</div>'}`
 }
+// Objective: Update the lesson clock and its explanation together.
+// Expected output: A bounded minute value saved with the current step.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function setMinute(v){
  const line=$('#line');
- if(step.events)v=Math.round(v/60)*60;
+
  const m=lesson.minute=Math.max(+line.min,Math.min(+line.max,v));
  line.value=m;
  $('#long').setAttribute('transform','rotate('+m*6+' 100 100)');
@@ -167,6 +186,9 @@ function setMinute(v){
  (moved>before?before+' + '+(moved-before)+' = ':'')+moved+' min'+(m<step.start?' back':'');
  save()
 }
+// Objective: Connect the interactive models to the current step.
+// Expected output: Clock, number or balance controls ready for input.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function wireModel(){
  const line=$('#line');
  if(line){
@@ -180,11 +202,11 @@ function wireModel(){
   };
   face.onpointerdown=e=>{
    face.setPointerCapture(e.pointerId);last=angle(e);const b=face.getBoundingClientRect();
-   unit=step.events?720:60
+   unit=60
   };
   face.onpointermove=e=>{
    if(!face.hasPointerCapture(e.pointerId))return;
-   const delta=((angle(e)-last+1.5)%1)-.5,minutes=step.events?60*Math.round(delta*12):Math.round(delta*unit);
+   const delta=((angle(e)-last+1.5)%1)-.5,minutes=Math.round(delta*unit);
    if(minutes){last=(last+minutes/unit+1)%1;setMinute(lesson.minute+minutes)}
   }
  }
@@ -209,6 +231,9 @@ function balanceModel(){
  }).join('');
  return '<div class="balance">'+trays+'</div>'+(s.check?'':'<div class="beam" style="transform:rotate('+tilt+'deg)"></div><div class="pivot"></div><small>▮ = ten &nbsp; ● = one</small>')
 }
+// Objective: Process lesson choices and checks.
+// Expected output: Updated selection, feedback or progress as required by the action.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 function lessonAction(a,b){
  if(!['setTime','tick','tile','choose','pick','op','undo','check','replay','hint','next'].includes(a))return false;
  if(a==='next'||a==='replay'){
@@ -241,7 +266,11 @@ function lessonAction(a,b){
   else{lesson.help=true;save();feedback('no','Try again. '+(s.kind==='clock'&&s.events?'Look at the hour and the a.m. or p.m. label.':s.hint))}
   $('#buttons').scrollIntoView({block:'nearest'});return true
  }
- if(a==='choose')lesson.answer=lesson.order[b.dataset.i];
+ if(a==='choose'){
+  lesson.answer=lesson.order[b.dataset.i];
+  app.querySelectorAll('[data-act=choose]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
+  $('#message').innerHTML='';save();return true
+ }
  if(a==='tile')lesson.tiles.push(lesson.order[b.dataset.i]);
  if(a==='op')lesson.ops[b.dataset.i]=b.dataset.op;
  if(a==='pick'){lesson.picks??=[];const v=step.cells[b.dataset.i];if(lesson.picks.length===2)lesson.picks=[];if(!lesson.picks.includes(v))lesson.picks.push(v)}
