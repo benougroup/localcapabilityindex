@@ -6,66 +6,66 @@ const num=(prompt,key,hint,unit='minutes',check=true)=>({kind:'number',prompt,ke
 const clock=(prompt,start,end,goal,hint,events)=>({kind:'clock',prompt,start,end,goal,hint,events});
 const balance=(prompt,L,R,hint,check=false)=>({kind:'balance',prompt,L,R,hint,check});
 const chapters=[
- {id:'time',subject:'Maths',title:'Daddy is late!',icon:'clock',topic:'time',levels:[
- {id:'day',title:'My day',guide:'furry',intro:'Daddy packed lunch for midnight! Let’s show him when to eat.',steps:[
-  clock('Move the clock to wake-up time at 7:35 a.m.',420,1439,455,'Move the long hand to 7. That is 35 minutes.',true),
+ {id:'time',subject:'Maths',title:'Clock Gate',icon:'clock',topic:'time',levels:[
+ {id:'day',title:'My day',guide:'furry',intro:'The clock thinks it’s lunchtime at midnight! Let’s fix it.',steps:[
+  clock('Set the clock to 7:35 a.m. Time to wake up!',420,1439,455,'Start at 7 o’clock. Move the long hand to 7 for 35 minutes.',true),
   clock('Set the clock for lunch at noon.',455,1439,720,'Noon is 12 p.m. The sun is high.',true),
   clock('Move on to bedtime at 10 p.m.',720,1439,1320,'The short hand points to 10. Is it morning or night?',true),
   ask('It is 12:01 a.m. What just happened?',['Lunch started','A new day began','It turned noon'],'A new day began','12:00 a.m. is midnight. It starts a new day.',true)
  ]},
- {id:'hour',title:'Cross the hour',guide:'fluffy',intro:'The bus leaves at 10:10. Daddy is still eating chips at 9:45!',steps:[
+ {id:'hour',title:'Catch the bus',guide:'fluffy',intro:'It’s 9:45. The bus leaves at 10:10. Daddy is still eating chips!',steps:[
   clock('Move from 9:45 to the next whole hour.',585,610,600,'Watch the long hand move up to 12.'),
-  clock('Keep going to 10:10. Count both parts.',585,610,610,'It takes 15 minutes to reach 10:00. Add the next 10 minutes.'),
+  clock('Now go on to 10:10. How far did you move?',585,610,610,'It takes 15 minutes to reach 10:00. Add the next 10 minutes.'),
   num('How long from 9:45 to 10:10?',25,'Add the minutes before and after 10:00.','minutes',false),
-  num('How many minutes pass from 8:47 a.m. to 9:16 a.m.?',29,'Find the minutes to 9:00 and add the minutes after it.')
+  num('How many minutes pass from 8:47 a.m. to 9:16 a.m.?',29,'First count from 8:47 to 9:00. Then add 16 minutes.')
  ]},
- {id:'gap',title:'Find the break',guide:'frizzy',intro:'Daddy wants a snack between two lessons. How much time does he have?',steps:[
-  {kind:'schedule',prompt:'Tap the start of the break, then its end.',hint:'Start when Art ends. Finish when Music starts.',cells:['10:05','10:50','11:10','11:55'],key:'10:50 → 11:10'},
-  ask('You know when the break starts and ends. What do you need to find?',['Start','Finish','Duration'],'Duration','Duration means how long something lasts.'),
+ {id:'gap',title:'Snack time',guide:'furry',intro:'Daddy wants a snack. How long is the break?',steps:[
+  {kind:'schedule',prompt:'Tap when Art ends. Then tap when Music starts.',hint:'Look at the last box in the Art row. Then look at the first time in the Music row.',cells:['10:05','10:50','11:10','11:55'],key:'10:50 → 11:10'},
+  ask('Which word means how long the break lasts?',['Start','Finish','Duration'],'Duration','Duration means how long something lasts.'),
   clock('Move from the end of Art to the start of Music at 11:10.',650,670,670,'Go to 11:00 first. What is left?'),
-  num('Music runs from 9:10 to 9:38 a.m. Art runs from 10:02 to 10:30 a.m. How long is the break?',24,'Start at the end of Music. Stop at the start of Art.')
+  num('Music ends at 9:38 a.m.\nArt starts at 10:02 a.m.\nHow long is the break?',24,'Count up to 10:00. Then add 2 minutes.')
  ]},
- {id:'noon',title:'Back across noon',guide:'fuzzy',intro:'Lunch ends at 12:20 p.m. Daddy took 45 minutes to eat it. When did he start?',steps:[
-  ask('Which part is missing?',['Start','Finish','Duration'],'Start','You know the finish and the duration.'),
+ {id:'noon',title:'Before lunch',guide:'fuzzy',intro:'Daddy ate lunch for 45 minutes. He finished at 12:20 p.m.',steps:[
+  ask('Which part is missing?',['Start','Finish','Duration'],'Start','We know how long he ate and when he finished.'),
   clock('Go back 20 minutes to noon.',740,695,720,'Turn the long hand backwards to 12.'),
   clock('Go back the last 25 minutes.',740,695,695,'Going back past noon takes you into the morning.'),
-  num('A shop opens at 7:20 a.m. and closes at 8:20 p.m. on the same day. How long is it open?',13,'From 7:20 a.m. to 7:20 p.m. is half a day.','hours')
+  num('A shop opens at 7:20 a.m.\nIt closes at 8:20 p.m.\nHow many hours is it open?',13,'It’s 12 hours from 7:20 a.m. to 7:20 p.m. Count on to 8:20 p.m.','hours')
  ]}]},
- {id:'equations',subject:'Maths',title:'Balance the bridge',icon:'maths',topic:'numbers',levels:[
- {id:'scale',title:'Both sides count',guide:'fuzzy',intro:'The bridge tips if one side is heavier. Can we make the two sides equal?',steps:[
-  balance('Pick an operation to make 15 on each side.',[8,7],[10,5,'+'],'Adding joins the two groups.'),
-  ask('8 + 7 and 10 + 5 both make 15. What goes between them?',['<','=','>'],'=','The two values are the same.'),
-  ask('53 + 28 □ 92 − 12',['<','=','>'],'>','Calculate each side first. Which number is larger?',true)
+ {id:'equations',subject:'Maths',title:'Tipping Bridge',icon:'maths',topic:'numbers',levels:[
+ {id:'scale',title:'Make it even',guide:'fuzzy',intro:'Watch the bridge tip. Can you make it stay flat?',steps:[
+  balance('Pick a sign to make 15 on both sides.',[8,7],[10,5,'+'],'Adding joins the two groups.'),
+  ask('8 + 7 and 10 + 5 both make 15. What goes between them?',['<','=','>'],'=','Both sides make 15. Pick the sign for “equal to”.'),
+  ask('53 + 28 □ 92 − 12',['<','=','>'],'>','Work out each side. The wide end faces the bigger number.',true)
  ]},
- {id:'signs',title:'Missing signs',guide:'frizzy',intro:'The shadow centipede took two signs! Help me repair the bridge.',steps:[
-  balance('Choose two signs to balance the bridge.',[54,18],[4,9],'Try making equal groups on the right. Each side needs the same total.'),
-  balance('Try this one without the pictures.',[48,12],[6,6],'Work out six groups of six first.',true)
+ {id:'signs',title:'Missing signs',guide:'fluffy',intro:'Two signs fell off the bridge! Put them back.',steps:[
+  balance('Choose two signs to balance the bridge.',[54,18],[4,9],'Try 4 groups of 9 on the right. Can you make the same number on the left?'),
+  balance('Pick two signs to make both sides equal.',[48,12],[6,6],'Work out six groups of six first.',true)
  ]},
- {id:'flags',title:'A two-step fair',guide:'furry',intro:'Our stall has 86 red flags and 19 fewer blue flags. How many flags in all?',steps:[
+ {id:'flags',title:'Count the flags',guide:'furry',intro:'Let’s put flags on the bridge! We have 86 red flags and 19 fewer blue flags.',steps:[
   ask('Which colour has fewer flags?',['Red','Blue'],'Blue','Blue has 19 fewer than red.'),
-  {...num('How many blue flags are there?',67,'Take the missing 19 away from 86.','blue flags',false),bars:true},
+  {...num('There are 19 fewer blue flags than red flags.\nHow many blue flags are there?',67,'Take 19 away from 86. Try taking away 20 and adding 1 back.','blue flags',false),bars:true},
   num('There are 86 red flags and 67 blue flags. How many altogether?',153,'Combine both colours.','flags',false),
-  num('A shop has 153 green bags and 37 fewer yellow bags. How many bags are there altogether?',269,'Find the yellow bags first. Then include the green ones.','bags')
+  num('A shop has 153 green bags.\nIt has 37 fewer yellow bags.\nHow many bags are there in all?',269,'First find the yellow bags with 153 − 37. Add that number to 153.','bags')
  ]}]},
- {id:'english',subject:'English',title:'Daddy’s lost glasses',icon:'book',topic:'grammar',levels:[
- {id:'words',title:'Who, what, where?',guide:'fluffy',intro:'Daddy lost his glasses at the fair! Watch who finds them.',steps:[
+ {id:'english',subject:'English',title:'Secret Message',icon:'book',topic:'grammar',levels:[
+ {id:'words',title:'Who, what, where?',guide:'fluffy',intro:'My glasses fell off at the fair! Can you tell me what happened?',steps:[
   {...ask('Who finds the glasses?',['Fluffy','Daddy','The glasses'],'Fluffy','Look at the white kitty beside them.'),scene:true},
   {...ask('What does Fluffy do?',['loses the glasses','find the glasses','finds the glasses'],'finds the glasses','One kitty finds them.'),scene:true},
   {...ask('Where does she find them?',['in the bus','at the fair','in the bath'],'at the fair','Look for the fair sign.'),scene:true},
-  {kind:'tiles',prompt:'Build a sentence about the picture.',words:['Fluffy','finds','the glasses','at the fair.','lose','a bag'],key:'Fluffy finds the glasses at the fair.',scene:true,hint:'Start with Fluffy. Then say what she does and where.'},
-  {kind:'write',prompt:'Ben puts a blue bag under the desk after lunch. Where does Ben put the bag? Write a full sentence.',guide:'Look for “under the desk” with a subject and verb. Accept natural alternatives such as “He puts it under the desk.”',hint:'Say who, what he does and where.',check:true}
+  {kind:'tiles',prompt:'Who? Does what? Where?\nMake one sentence.',words:['Fluffy','finds','the glasses','at the fair.','lose','a bag'],key:'Fluffy finds the glasses at the fair.',scene:true,hint:'Start with Fluffy. Then say what she does and where.'},
+  {kind:'write',prompt:'Ben puts a blue bag under the desk after lunch.\nWhere does Ben put the bag?\nWrite one sentence.',guide:'Look for “under the desk” with a subject and verb. Accept natural alternatives such as “He puts it under the desk.”',hint:'Say who, what he does and where.',check:true}
  ]},
- {id:'verbs',title:'Does she play?',guide:'fuzzy',intro:'We found the glasses! Now Daddy wants to write us a thank-you note.',steps:[
+ {id:'verbs',title:'Does she play?',guide:'fuzzy',intro:'Daddy can see again! Help him read the words on the map.',steps:[
   ask('One girl ___ in the park every day.',['play','plays','playing'],'plays','One girl is like “she”. Say “she plays”.'),
   ask('Two girls ___ in the park every day.',['play','plays','playing'],'play','Two girls are “they”. Say “they play”.'),
-  ask('Does the girl ___ here every day?',['plays','play','playing'],'play','After does, use the base verb.'),
-  ask('___ the boy ___ a box every day?',['Do · carry','Does · carries','Does · carry'],'Does · carry','Use does for one boy, then the base verb.',true)
+  ask('Does the girl ___ here every day?',['plays','play','playing'],'play','Say “Does she play?” There is no s on play.'),
+  ask('___ the boy ___ a box every day?',['Do · carry','Does · carries','Does · carry'],'Does · carry','One boy is “he”. Try “Does he …?” Then use carry.',true)
  ]},
- {id:'join',title:'Join two ideas',guide:'frizzy',intro:'Daddy finally found his way to the fair. Let’s tell the others what happened!',steps:[
-  ask('Daddy is late ___ he missed the bus.',['because','but','so'],'because','Which word introduces a reason?'),
-  ask('Daddy missed the bus, ___ he walked.',['so','because','but'],'so','Show what happened as a result.'),
+ {id:'join',title:'Join two ideas',guide:'fluffy',intro:'The last clue is in two pieces. Let’s join the words!',steps:[
+  ask('Daddy is late ___ he missed the bus.',['because','but','so'],'because','Why is Daddy late? Pick the word that tells us why.'),
+  ask('Daddy missed the bus, ___ he walked.',['so','because','but'],'so','He missed the bus. What did he do next?'),
   ask('Furry has a ticket, ___ Fuzzy does not.',['so','because','but'],'but','The two kitties are different here.'),
-  {kind:'write',prompt:'It is raining. Mia takes an umbrella. Join these ideas in one sentence using “because”.',guide:'Accept either clause order if rain is the reason. Check the capital and final stop.',hint:'Which idea is the reason?',check:true}
+  {kind:'write',prompt:'It is raining. Mia takes an umbrella.\nJoin the two ideas with “because”.',guide:'Accept either clause order if rain is the reason. Check the capital and final stop.',hint:'Why does Mia take an umbrella?',check:true}
  ]}]}
 ];
 const levels=chapters.flatMap(c=>c.levels.map((l,i)=>({...l,chapter:c,n:i+1})));
@@ -84,6 +84,7 @@ function openLesson(){
 // Objective: Show one task with its source and learning model.
 // Expected output: Lesson controls wired to the saved step.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
 function renderLesson(){
  active=true;step=level.steps[lesson.i];
  const c=level.chapter;
@@ -94,7 +95,7 @@ function renderLesson(){
  const intro=lesson.i===0?say(name,level.intro)+note:note;
  const ticks=level.steps.map((s,i)=>'<i class="'+(i<=lesson.i?'lit':'')+'"></i>').join('');
  app.innerHTML=nav('Level '+level.n+' · '+level.title,back,true)+`<section class="sheet lesson ${level.id}"><div class="steps">${ticks}</div>
- ${intro}<div class="instruction">${step.check?'Try on your own':step.kind==='clock'?'Turn the long hand or tap a button':step.kind==='number'?'Type your answer':step.kind==='write'?'Your sentence':'Your turn'}</div>
+ ${intro}<div class="instruction">${step.check?'Try it yourself':step.kind==='clock'?'Turn the long hand or tap a button':step.kind==='number'?'Type your answer':step.kind==='write'?'Your sentence':'Your turn'}</div>
  <h1 class="prompt">${esc(step.prompt)}</h1>
  <div id="model">${model()}</div><div id="message" aria-live="polite"></div>
  <div class="actions" id="buttons">${act('Hint','hint','plain')+act('Check','check')}</div></section>`;
@@ -108,6 +109,7 @@ function feedback(kind,message){
 // Objective: Connect lesson completion to the cave route.
 // Expected output: A saved star on the final step and the appropriate next link.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
 function completeStep(){
  const final=lesson.i===level.steps.length-1;
  const next=levels[levels.indexOf(level)+1];
@@ -119,7 +121,10 @@ function completeStep(){
  $('#buttons').innerHTML=final?act('Replay','replay','plain')+link((chapterEnd?'Go deeper':'Next level')+' '+icon('next',18),chapterEnd?mapPath(data.story):storyPath(next.id)):act('Next '+icon('next',18),'next');
  if(final){
    $('#message p').insertAdjacentHTML('afterbegin',icon('star',24));
-   if(chapterEnd)$('#buttons').insertAdjacentHTML('afterend','<div class="chapter-end">'+say(level.guide,trail.find(t=>t.id===level.chapter.id).ending)+link('Try a quiz','quizzes/index.html?topic='+level.chapter.topic,'gold')+'</div>');
+   if(chapterEnd){
+    $('#buttons').insertAdjacentHTML('beforebegin','<div class="chapter-end">'+say(level.guide,stopFor(level.chapter.id).ending)+'</div>');
+    $('#buttons').insertAdjacentHTML('afterend',link('Try a quiz','quizzes/index.html?topic='+level.chapter.topic,'gold'))
+   }
  }
  save()
 }
@@ -150,11 +155,12 @@ function model(){
 // Objective: Show events at their exact time.
 // Expected output: A clock and a timeline with one-minute resolution.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
 function clockModel(){
  const s=step;
  const m=lesson.minute??=s.events?s.start:(lesson.i>0&&level.steps[lesson.i-1].kind==='clock'?level.steps[lesson.i-1].goal:s.start);
  const lo=s.events?0:Math.min(s.start,s.end), hi=s.events?1439:Math.max(s.start,s.end);
- const stops=[0,455,720,1080,1320];
+ const stops=[0,455,720,1140,1320];
  const markers=s.events?'<div class="events">'+['Sleep','Wake up','Lunch','Dinner','Bed'].map((word,i)=>act(word,'setTime','event','data-time="'+stops[i]+'"')).join('')+'</div>':'';
  const marks=Array.from({length:60},(_,i)=>`<path transform="rotate(${6*i} 100 100)" d="M100 12v${i%5?3:7}" stroke="${i%5?'#a3b7bf':'#284466'}" stroke-width="${i%5?1:2.6}"/>`).join('');
  const digits=Array.from({length:12},(_,i)=>`<text x="${100+69*Math.sin(i*Math.PI/6)}" y="${106-69*Math.cos(i*Math.PI/6)}">${i||12}</text>`).join('');

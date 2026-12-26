@@ -24,9 +24,49 @@ Run `node scripts/clock.test.mjs` to check time conversion, both scales and the 
 
 ## Mini Games
 
-The small wizard tile shared a selector with the cave map. The duel was a shallow strip, and the static strike pose obscured the running animation. Give all six games equal entries. Fill the play space and keep the question readable in portrait and landscape. Use existing directional sprite frames, crouches, specific spell art and the wizard’s counterattack. Keep new artwork local to the learning site.
+The small wizard tile shared a selector with the cave map. The duel was a shallow strip, and the static strike pose obscured the running animation. Give all thirteen games equal entries. Fill the play space and keep the question readable in portrait and landscape. Use existing directional sprite frames, crouches, specific spell art and the wizard’s counterattack. Keep new artwork local to the learning site.
 
-Word Snake follows a tap or click around other words. Star Patrol brings six different objects down in a wave. Cycle Fuzzy, Furry and Fluffy with a stronger effect on three consecutive first tries. Dark Wizard rewards six correct answers with six spell choices and a team finish. Incorrect answers allow another attempt at the same question. Keep first answers distinct from completion and give each standalone round its own bookmark. Respect pause and reduced motion. The still-target option changes motion only.
+### Seven standalone games
+
+NK-20261226-SEVEN · 26 December 2026, Hong Kong · Codex
+
+The Mini Games shelf grows from six to thirteen entries. These seven games are open from the start. Each stores its own round under `mini-<game>` in the existing arcade save. Resuming restores the current task, first tries and previous progress with a fresh board and clock. Story stops, school questions, older bookmarks and RPG saves are unchanged.
+
+Choose five or ten tasks. Use the short English cards, sums and differences to 20, or times tables. Mixed practice combines English and Maths. Word Builder has its own spelling clues. Each correct answer advances one step. A wrong answer gives a clue and another try. Obstacles, missed shots and missed catches are movement practice and do not count as subject errors. Pause, hidden tabs and feedback suspend the clock. Completion earns one star per game.
+
+| Game | Play | Seconds per task |
+| --- | --- | --- |
+| River Hopper | Jump to the right moving log and cross the river in five hops. | 25 |
+| Brick Breaker | Aim a ball, break the covers and rebound from a paddle to reach answer bricks. | 30 |
+| Mine Cart Rush | Switch rails before the cart passes a sign. | 25 |
+| Bubble Pop | Aim and fire at an answer bubble, including bank shots. | 25 |
+| Shadow Maze | Collect answers, avoid a shadow and find a shield. | 35 |
+| Daddy’s Snack Catch | Move the basket to catch a snack and dodge rubbish. | 25 |
+| Word Builder | Drop letters into place, swap them and check the word. | 40 |
+
+The [arcade sprite sheet](../assets/arcade-treasures.png) has nine transparent tiles. The scenes animate fish, splashes, floating lotus flowers, glowing crystals, lanterns, a mine cart, a shield, stars and Daddy’s basket. Furry uses the existing directional walk frames in the maze. In Brick Breaker the flame turns with the rebound. Reduced motion keeps decorative sprites still.
+
+See [the change record](SEVEN.json) for files and checks. The base is 17849f6 with the existing local arcade work preserved. To roll back, restore the pre-change Mini Games menu and generator together, remove the seven-game scripts, stylesheet and sprite sheet, then rebuild. Older builds ignore the extra save slots.
+
+### Word Snake and Star Patrol
+
+NK-20261226-ARCADE · 26 December 2026, Hong Kong · Codex
+
+Each of the eight story scenes gives the child one goal. The clock drops a key, the snake gives it back, and the key opens the wizard’s door. Frizzy first joins the sisters in the garden. Stage names match the map. The 17 lesson levels use shorter prompts, with separate lines for the steps of longer problems. Humanities and science retain the existing sources, questions and answer keys. Only the introductions changed in those lessons.
+
+The original snake waited for a destination and found a path. The original patrol showed six different shapes. Both story and standalone rounds now use steering or aiming throughout the question.
+
+**Word Snake** moves continuously around a wrapping 48 × 48 meadow. Swipe, tap a direction from the centre or use the arrow keys. The camera shows at least 22 columns and 20 rows. The snake takes one step every 260 ms. Two small word bubbles appear eight steps ahead. Touching a correct bubble adds one segment and starts the next question on the same field. Choosing the wrong one shows a short hint and brings both choices back without stopping the snake. Passing both brings the same choices back ahead without grading the attempt or restarting the 30-second timer.
+
+Avoid rocks, bombs, your own body and two computer-controlled rivals. Cut across a rival so it runs into your tail to earn one shield. A collision takes the shield or one of three hearts and gives six steps of protection. Refill hearts at zero and retry the current word with earned length. Collisions never enter the English answer history.
+
+**Star Patrol** brings down one row of four matching gold stars. Alternatives are positive, at most 100 and within four of the product. Tap a lane or slide to aim and release to cast. On a keyboard use left, right and Space. A wrong or late shot costs one of three hearts. Retry the same problem after a hint and refill at zero. Cycle Fuzzy, Furry and Fluffy with a stronger effect on three consecutive first tries.
+
+Existing bookmarks retain the current question, progress and first attempts. Older options are adapted when first played. Resuming Word Snake starts a fresh field at the earned length. Map coordinates, shields and enemies are local to that play session. Keep personal data and school material out of this arcade change.
+
+The previous implementation is preserved in commit 17849f6. In `assets/arcade.js`, `snakeRoute`, `insideGrid` and `startArcade.drawSnake` gave way to movement, collisions and the camera in `assets/snake.js`. The shared countdown handles the former `startArcade.play.startClock` work. In `assets/patrol.js`, `spaceObject` draws a single star design and the old `constellations` list is retired. Restore the previous scripts, styling and generated trail entry together to roll back. See [the arcade change record](ARCADE.json).
+
+Dark Wizard rewards six correct answers with six spell choices and a team finish. Incorrect answers allow another attempt at the same question. Keep first answers distinct from completion and give each standalone round its own bookmark. Respect pause and reduced motion. The still-target option changes motion only.
 
 Moved home() from assets/academy.js to assets/journey.js. The previous version is preserved in the reference commit above.
 
@@ -37,7 +77,7 @@ The clock measures active decision time. Pause dialogs, background tabs and resu
 | Game | Time | At zero |
 | --- | --- | --- |
 | Word Snake | 30 seconds per word | Hint and retry the same word |
-| Star Patrol | 20 seconds per wave after arrival | Hint and retry, with a still-target option |
+| Star Patrol | 20 seconds per wave | Lose one heart and retry, with a still-target option |
 | Frizzy’s Pairs | 60 seconds for four pairs | Keep the matches and try another minute |
 | Potato Chip Crunch | 30 seconds per target | Show an example and the swap on retry |
 | Dark Wizard | Untimed | Read and choose a spell after each correct answer |

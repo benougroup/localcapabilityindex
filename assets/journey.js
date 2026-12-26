@@ -2,29 +2,29 @@
 // The paths are open on a fresh browser. Stars only record completed encounters.
 const trail=[
  {id:'time',name:'Clock Gate',kind:'Maths',art:'clock',x:62,y:15,
-  lines:['The three sisters heard a tiny sneeze under the school fair. “That was no mouse,” whispered Furry.','A stone clock sneezed again. “The Dark Wizard stole my morning! Set me right and I’ll show you the stairs.”'],
-  ending:'The clock sneezed out a key. A green tail snatched it and slid down the steps!'},
+  goal:'Set the clock to open the gate.',lines:['It was time to wake up. Why was the sky still dark?','“The wizard took the sun!” cried the clock. “Quick! Fix my hands!”'],
+  ending:'The clock went DING! Out fell a key. A green snake grabbed it and slid down the steps.'},
  {id:'snake',name:'Word Snake',kind:'English game',art:'leaf',x:26,y:27,
-  lines:['“Wait!” called Fluffy. The snake turned round. “Sorry! I thought it was a biscuit.”','“Feed me five good words and I’ll carry your key across the stream.”'],
-  ending:'The snake dropped the key into Fuzzy’s paw. Across the stream, a wooden bridge tipped sideways.'},
+  goal:'Find five words that fit.',lines:['“Please give us the key!” called Furry.','“I’m hungry!” said the snake. “Feed me five words and I’ll give it back.”'],
+  ending:'The snake gave Furry the key. Furry ran onto the bridge. WHOA!'},
  {id:'equations',name:'Tipping Bridge',kind:'Maths',art:'maths',x:68,y:35,
-  lines:['A shadow centipede was playing on the bridge. Every time it took a step, the bridge tipped.','“I have too many feet!” it cried. Fuzzy had an idea. “Let’s make both sides balance.”'],
-  ending:'The centipede bowed. A shower of purple sparks fell from the cave roof. “Look out!”'},
+  goal:'Balance the bridge.',lines:['The bridge tipped left. Then it tipped right.','“Too many feet!” cried a little centipede. “Can you help me get across?”'],
+  ending:'The bridge held still. All those little feet ran across. Then sparks fell from the sky!'},
  {id:'bolts',name:'Star Patrol',kind:'Times tables',art:'bolt',x:30,y:44,
-  lines:['A Hollow had swallowed the stars that lit the tunnel. It hiccupped and spat them out in little groups.','“Aim at the total!” called Fuzzy. “We can send the stars back up with a spark.”'],
-  ending:'In the starlight the kitties saw a familiar shape. Daddy was trying to read a map upside down.'},
+  goal:'Shoot the star with the right answer.',lines:['“Hic!” A little ghost spat out four stars.','“I ate the whole sky!” it cried. “Hic! Here come more!”'],
+  ending:'The stars lit up the cave. There was Daddy! He was reading a map upside down.'},
  {id:'english',name:'Secret Message',kind:'English',art:'book',x:62,y:55,
-  lines:['“My glasses fell off at the fair!” said Daddy. “I followed the smell of chips and now I’m lost.”','Fluffy opened her notebook. “Let’s read what happened. The map has a secret message too.”'],
-  ending:'The message said, “Find the leaf that moves.” A little brown paw waved from behind a rock.'},
+  goal:'Help Daddy read the map.',lines:['“I lost my glasses at the fair,” said Daddy. “Is that a map or a menu?”','Fluffy opened her bag. “Look what I found at the fair!”'],
+  ending:'Daddy read the map. “The map says to find a leaf that moves. Wait! Did that one wave?”'},
  {id:'science',name:'Hidden Garden',kind:'New Science',art:'leaf',x:29,y:65,
-  lines:['“I’m Frizzy,” said the little brown kitty. “I know a way down, past the sleeping spider.”','A leaf folded up when she touched it. “There! The garden is awake. Can you spot what else is alive?”'],
-  ending:'The spider rolled over in its sleep. Behind its web, Frizzy found a library full of glowing books.'},
+  goal:'Look for clues in the garden.',lines:['“That was my paw!” said a brown kitty. “I’m Frizzy. Follow me!”','A big spider lay asleep by the gate. Frizzy touched a leaf. It folded up!'],
+  ending:'The spider rolled over. A path led to a room full of books. One book sneezed!'},
  {id:'humanities',name:'Crystal Library',kind:'Humanities',art:'book',x:64,y:73,
-  lines:['“The wizard has mixed up the books and news,” said Fluffy. A blank page fluttered into her paws.','“Let’s put the facts back where they belong.” One by one, little letters began to glow.'],
-  ending:'The letters made a door. Four paws pushed it open. Inside, someone was crying.'},
+  goal:'Help Fluffy sort the facts and news.',lines:['“Achoo!” Pages flew out of a book.','“I can help!” said Daddy. He put a page in his mouth. “Oops. I thought it was a chip.”'],
+  ending:'The last page showed a tiny keyhole. Furry put the key in. Click! Who was crying behind the door?'},
  {id:'wizard',name:'Dark Wizard',kind:'Final battle',art:'battle',x:53,y:91,
-  lines:['“I stole the morning so I could sleep longer,” sniffed the wizard. “Now the night won’t end!”','The sisters saw a purple spell wrapped round his staff. “We can break it,” said Furry. “Together!”'],
-  ending:'The staff cracked. Morning light flooded the cave! “Five more minutes?” yawned Daddy. The four friends laughed and led him home.'}
+  goal:'Cast six spells to bring back the sun.',lines:['“I wanted five more minutes in bed,” said the wizard. “I hid the sun. Now it’s stuck!”','“We can help,” said Furry. “Let’s break the spell!”'],
+  ending:'Up came the sun! “Five more minutes?” yawned Daddy. “NO!” cried all four kitties.'}
 ];
 // Resolve both old lesson bookmarks and the three game stops.
 // Objective: Resolve a lesson bookmark or game ID.
@@ -75,17 +75,37 @@ function teachingMenu(){
 function gameMenu(){
  return '<h2 id="games">Mini Games</h2>'+row('Pick a game','Words, numbers and battles',badge('bolt'),'games/trail/index.html')
 }
+// Objective: Illustrate the character or object named in each scene.
+// Expected output: The snake, a story prop or an existing character sprite.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-ARCADE
+function sceneFriend(name){
+ if(name==='clock'||name==='book')return '<span class="story-prop">'+badge(name)+'</span>';
+ if(name!=='snake')return picture(name);
+ return `<svg class="story-prop" viewBox="0 0 120 120" aria-label="A green snake" role="img">
+  <path d="M108 90Q99 101 79 99H48C26 98 35 79 58 78S69 53 47 50" fill="none" stroke="#285d3f" stroke-linecap="round" stroke-width="24"/>
+  <path d="M108 90Q99 101 79 99H48C26 98 35 79 58 78S69 53 47 50" fill="none" stroke="#a3d744" stroke-linecap="round" stroke-width="19"/>
+  <path d="M105 88Q99 96 79 95H46M53 75Q72 70 57 57" fill="none" stroke="#dbf578" stroke-linecap="round" stroke-width="5"/>
+  <path d="M29 52L16 62L8 60M16 62L15 69" stroke="#ea5569" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <ellipse cx="39" cy="39" rx="29" ry="23" stroke="#285d3f" stroke-width="3" fill="#c2ef5a"/>
+  <g fill="white" stroke="#497944" stroke-width="1.5"><ellipse cx="25" cy="32" rx="9" ry="12"/><ellipse cx="46" cy="32" rx="10" ry="12"/></g>
+  <g fill="#273557"><circle cx="22" cy="34" r="5"/><circle cx="43" cy="34" r="5"/></g>
+  <path d="M21 48Q32 58 44 47" stroke="#285d3f" stroke-linecap="round" fill="none" stroke-width="3"/>
+ </svg>`
+}
 // Objective: Introduce a stop before play.
 // Expected output: A story dialog with direct access to the activity.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
 function readScene(index){
  const t=trail[index],c=chapters.find(c=>c.id===t.id);
- const guide=['furry','fluffy','fuzzy','fuzzy','fat_daddy_sit','frizzy','fluffy','furry'][index];
- const sceneArt=['shadow_beast','frizzy','shadow_centipede','hollow','fluffy','shadow_spider','nightmare_horse','dark_wizard'][index];
+ const path=trailLink(t,true);
+ const guide=['furry','furry','fuzzy','fuzzy','fat_daddy_sit','frizzy','fat_daddy_eat','furry'][index];
+ const sceneArt=['clock','snake','shadow_centipede','hollow','fluffy','shadow_spider','book','dark_wizard'][index];
  dialog(`<div class="storycard"><small>Stop ${index+1} · ${t.kind}</small><h2>${t.name}</h2>
- <div class="encounter ${t.id}">${picture(guide)+picture(sceneArt)}</div>
+ <div class="encounter ${t.id}">${picture(guide)+sceneFriend(sceneArt)}</div>
  ${t.lines.map(l=>'<p>'+l+'</p>').join('')}
- ${link(icon('play',21)+(c?'Go to lesson':'Play'),trailLink(t,true))}
+ <strong class="mission">${t.goal}</strong>
+ ${link(icon('play',21)+(c?'Start level '+(c.levels.findIndex(l=>storyPath(l.id)===path)+1):'Play'),path)}
  ${c?link('Choose a level','stages/index.html?subject='+c.subject+'&stage='+c.id,'text'):''}</div>`);
  popup.scrollTop=0
 }

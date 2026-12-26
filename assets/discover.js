@@ -3,7 +3,7 @@
 // Each row gives the prompt, key, two other terms from the materials and an explanation.
 const fieldNotes=[
  ['living','What is alive?','New Science 2A · Chapter 1','frizzy',
-  'Living things can grow, have young and respond to changes. Look at the leaves when you tap the plant.',
+  'Tap the leaves. Watch what they do! Living things grow and can react to touch.',
   [
    ['Which is a living thing?','Plant','Jacket','Park bench','A plant grows and responds to its surroundings.'],
    ['A child’s jacket no longer fits. What has the child done?','Grown','Flown','Reproduced','As we grow, we may need bigger clothes.'],
@@ -12,7 +12,7 @@ const fieldNotes=[
    ['A mimosa folds its leaves when touched. What caused the change?','Touch','Food','A larger pot','Touch is a stimulus. Folding the leaves is the response.']
   ]],
  ['animals','Animal clues','New Science 2A · Chapter 2','fuzzy',
-  'Animals get energy from food. They also have ways of staying safe. A snail can hide in its shell.',
+  'A snail hides in its shell. How do other animals stay safe and find food?',
   [
    ['What does a butterfly get from flowers?','Nectar','Meat','Grass','A butterfly drinks nectar from flowers.'],
    ['What does a cow mainly eat?','Grass','Meat','Nectar','A cow feeds on grass.'],
@@ -21,7 +21,7 @@ const fieldNotes=[
    ['Which animal can pull its body into a shell?','Snail','Cuttlefish','Gecko','A snail can hide inside its hard shell.']
   ]],
  ['plants','Follow the light','New Science 2A · Chapter 3','frizzy',
-  'Try moving the light. Over time, a young shoot bends towards it. Which parts help a plant live?',
+  'Move the light. Which way does the plant bend?',
   [
    ['Which part takes in water from the soil?','Root','Leaf','Stem','Roots take in water and nutrients and hold the plant in place.'],
    ['Which part carries water up to the leaves?','Stem','Root','Leaf','The stem holds up the plant and carries water.'],
@@ -30,7 +30,7 @@ const fieldNotes=[
    ['What helps hold a plant in the soil on a windy day?','Roots','Leaves','Flowers','Roots anchor a plant in the soil.']
   ]],
  ['care','Caring for others','Humanities 2B · Unit 4','fluffy',
-  'Greet elders, listen patiently and take things with both hands. Look for facilities that help people get around.',
+  'Say hello to older people. Listen to them. Use both hands when they give you something.',
   [
    ['How should we receive an item from an elder?','With two hands','By greeting elders','By listening patiently','Use both hands when receiving an item.'],
    ['Which facility makes a sound at a crossing?','Audible traffic lights','Tactile paving','Priority seats','Audible traffic lights give a sound signal.'],
@@ -39,7 +39,7 @@ const fieldNotes=[
    ['What is the name of the virtue of respecting and caring for elders?','Filial piety','Papermaking','Printing','Greeting elders and listening patiently show filial piety.']
   ]],
  ['symbols','Hong Kong clues','Humanities 2B · Unit 5','furry',
-  'Look for five yellow stars on the national flag. The Hong Kong regional flag has a white Bauhinia flower with five petals.',
+  'One flag has five yellow stars. The other has a white flower with five petals. Which is which?',
   [
    ['What is on the regional flag of Hong Kong?','White Bauhinia','Five yellow stars','Cogwheel','The regional flag shows a white Bauhinia flower.'],
    ['Where was the Lei Cheng Uk Han Tomb found?','Sham Shui Po','Wan Chai','Aberdeen','The tomb was found in Sham Shui Po in 1955.'],
@@ -48,7 +48,7 @@ const fieldNotes=[
    ['Which symbol has a cogwheel and ears of grain?','National emblem','National flag','Regional flag','The national emblem has a cogwheel and ears of grain.']
   ]],
  ['ideas','Inventions','Humanities 2B · Unit 6','fuzzy',
-  'Cai Lun improved papermaking. Bi Sheng used clay movable type for printing. Lu Ban saw the jagged edge of a grass leaf and had an idea.',
+  'Cai Lun worked on paper. Bi Sheng used clay to print. A grass leaf gave Lu Ban an idea!',
   [
    ['What did jagged grass leaves inspire Lu Ban to make?','Saw','Compass','Movable type','The teeth of a saw are like the jagged edge of a leaf.'],
    ['Who improved papermaking?','Cai Lun','Bi Sheng','Lu Ban','Cai Lun used materials such as tree bark and fishing nets.'],
@@ -57,7 +57,7 @@ const fieldNotes=[
    ['Who invented clay movable type printing?','Bi Sheng','Cai Lun','Lu Ban','Bi Sheng invented it in the Song Dynasty.']
   ]],
  ['headlines','News detectives','General Studies · News 1–9','fluffy',
-  'Two giant pandas went to Zoo Atlanta. Ping Ping has large dark eye patches. Fu Shuang has a tuft of white fur on her head.',
+  'Two pandas went to Zoo Atlanta. One has dark patches round the eyes. One has a little tuft of white fur.',
   [
    ['News 3 · Which panda has a tuft of white fur on her head?','Fu Shuang','Ping Ping','Harris Ho','The white tuft belongs to Fu Shuang.'],
    ['News 3 · Where did the two giant pandas arrive?','Zoo Atlanta','Victoria Park','Kai Tak Station Square','Ping Ping and Fu Shuang arrived at Zoo Atlanta for a ten-year stay.'],
@@ -73,7 +73,7 @@ const fieldNotes=[
 ];
 // Both lesson and quiz adapters read the same answer key.
 for(const [id,subject,iconName] of [['science','New Science','leaf'],['humanities','Humanities','book']]){
- const chapter={id,subject,icon:iconName,topic:id,title:id==='science'?'The hidden garden':'Crystal library',levels:[]};
+ const chapter={id,subject,icon:iconName,topic:id,title:id==='science'?'Hidden Garden':'Crystal Library',levels:[]};
  for(const [key,title,source,guide,intro,rows] of fieldNotes.filter(n=>n[2].startsWith('New Science')===(id==='science'))){
   const steps=rows.map(([prompt,answer,b,c,explanation],i)=>{
    const options=[answer,b,c];

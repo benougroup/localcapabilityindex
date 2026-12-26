@@ -1,0 +1,31 @@
+{
+  "change_id": "NK-20261226-SEVEN",
+  "date_hkt": "2026-12-26",
+  "original_commit": "17849f6",
+  "state": "PREPARED_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "assets/arcade.js",
+    "assets/mini-rounds.js",
+    "assets/mini-games.js",
+    "assets/mini-games.css",
+    "scripts/build_academy.py",
+    "scripts/mini-games.test.mjs",
+    "assets/arcade-treasures.png",
+    "games/trail/index.html"
+  ],
+  "verification": {
+    "python3 scripts/build_site.py": "18 pages, 519 learning cards, 1491 RPG questions, 158 RPG assets",
+    "node scripts/mini-games.test.mjs": "15355 generated cards covering Maths, English and spelling, shortest paths to shields and answers, bank shots and brick rebounds at four frame intervals",
+    "node scripts/arcade.test.mjs": "3100 chip boards, timers, star choices and all 1024 ten-word routes",
+    "node scripts/clock.test.mjs": "4320 minute selections, both bars and school-day activities",
+    "node games/ninja-kitties/tests/engine.test.mjs": "8521 assertions",
+    "browser": "Local headless WebKit. All seven five-question rounds passed with simulated touch and keyboard input across the suite. Checked pause, resume, retry, timer expiry, hearts, stars, story save isolation, letter swaps, off-centre bubble targeting, directional walk and fireball rebounds. Boards checked in six simulated viewport sizes from 320 × 568 to 1366 × 900 plus long labels at 568 × 320. No physical devices or live domain tested.",
+    "git diff --check": "Passed"
+  },
+  "artwork": {
+    "file": "assets/arcade-treasures.png",
+    "tool": "Built-in image generation",
+    "prompt": "A single square transparent game sprite atlas, precisely 3 columns by 3 rows of isolated cute fantasy platform game inventory props. Strict invisible regular grid, nine sprites total. Each prop centered within its own square cell with generous transparent padding on ALL FOUR SIDES, about 15% clear margin within each tile. No overlaps. Perfectly clear alpha around them. Rich vibrant hand-painted storybook watercolor with dark ink outlines, dimensional highlights and bright warm cheerful colors for a kids' magical kitty quest. Big readable silhouettes. Top row from left to right: a single cute orange koi fish with white spots in side view swimming to the right; a pink lotus bloom on a round green lily pad, slightly top down view; a single splash of bright blue water droplets. Middle row left to right: a luminous lavender and turquoise crystal cluster on a tiny rock; a warm golden lit old hanging mine lantern with a loop handle and copper frame; an empty wooden mine cart with golden rivets and two wheels seen straight from the front. Bottom row left to right: a small shiny magic blue shield with a gold paw print; one happy golden five-point star with tiny eyes, smiling, two cheek blushes; a woven honey-colored wicker picnic basket without a handle, with red-and-white gingham lining, front view. Entire objects in frame. No people, no scenery or ground, no borders or lines between cells, no writing, letters, words or numbers, no color background, no white cutline, no shadow underneath. Clean production-ready atlas."
+  }
+}

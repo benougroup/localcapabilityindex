@@ -1,0 +1,26 @@
+{
+  "change_id": "NK-20261226-ARCADE",
+  "date_hkt": "2026-12-26",
+  "original_commit": "17849f6",
+  "state": "PREPARED_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "assets/academy.js",
+    "assets/arcade.js",
+    "assets/cave.css",
+    "assets/discover.js",
+    "assets/journey.js",
+    "assets/lessons.js",
+    "assets/patrol.js",
+    "assets/snake.js",
+    "scripts/arcade.test.mjs",
+    "scripts/build_academy.py"
+  ],
+  "verification": {
+    "python3 scripts/build_site.py": "18 pages, 519 learning cards, 1491 RPG questions, 158 RPG assets",
+    "node scripts/arcade.test.mjs": "3100 chip boards, four timers, close star choices, all 1024 ten-word turn sequences, hazards and shields",
+    "node scripts/clock.test.mjs": "4320 minute selections, both bars and school-day activities",
+    "node games/ninja-kitties/tests/engine.test.mjs": "8521 assertions",
+    "browser": "Local headless WebKit. Six simulated viewport sizes from 320 × 568 to 1366 × 900. Touch and keyboard rounds, pause, retry, resume, incoming shots and bomb collisions. All eight map scenes, 17 levels and the wizard ending. Physical devices and published site untested."
+  }
+}

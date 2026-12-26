@@ -1,6 +1,7 @@
 /** Objective: Check arcade timing and arithmetic independently of browser animation speed.
  * Expected output: A nonzero exit for an invalid move, countdown or generated board.
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+ * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -16,7 +17,7 @@ const context=vm.createContext({
  random:()=>((seed=1664525*seed+1013904223>>>0)/2**32)
 });
 vm.runInContext("Math.random=random",context);
-for(const file of ['ui','patrol','arcade','chips']){
+for(const file of ['ui','patrol','snake','arcade','chips']){
  const text=fs.readFileSync(new URL('../assets/'+file+'.js',import.meta.url),'utf8');
  const source=file==='ui'?text.slice(text.indexOf('const shuffle ='),text.indexOf('function stamp')):text;
  vm.runInContext(source,context,{filename:file+'.js'});
@@ -85,10 +86,94 @@ for(const [id,limit] of Object.entries({snake:30,bolts:20,pairs:60,chips:30})){
  now++;tick();assert.equal(expiry,1);assert.equal(tick,null);assert.equal(visible,null)
 }
 assert.equal(gameSeconds.wizard,undefined);
-for(const card of context.starCards(0)){
- context.fillWave(card);
- assert.equal(new Set(card.options).size,6);
+for(let table=0;table<=10;table++){
+ for(const card of context.starCards(table)){
+  context.fillWave(card);
+  assert.equal(card.options.length,4);
+  assert.equal(new Set(card.options).size,4);
+  assert.ok(card.options.includes(card.key));
+  assert.ok(card.options.every(n=>+n>0&&+n<=100&&Math.abs(n-card.key)<=4));
+  const order=card.options.slice();
+  context.fillWave(card);
+  assert.deepEqual(card.options,order);
+ }
+}
+const {newSnake,steerSnake,advanceSnake,placeSnakeWords,meadowPoint,moveRivals,snakeWordAt}=context;
+for(const card of context.wordCards()){
+ context.snakeChoices(card);
+ assert.equal(new Set(card.options).size,2);
  assert.ok(card.options.includes(card.key));
 }
-console.log('PASS · '+tested+' solvable 8 × 8 boards, swaps, chains, four-chip bursts, four timers and six-choice waves.');
+const demo=newSnake(0);
+assert.equal(demo.body.length,7);
+assert.equal(demo.rivals.length,2);
+assert.ok(demo.hazards.some(h=>h.type==='bomb'));
+assert.ok(demo.hazards.some(h=>h.type==='rock'));
+assert.deepEqual([...meadowPoint([0,47],-1,1)],[47,0]);
+assert.equal(snakeWordAt([[0,0]],[47,47]),0);
+steerSnake(demo,2);
+assert.equal(demo.turns.length,0);
+steerSnake(demo,1);
+steerSnake(demo,3);
+steerSnake(demo,2);
+steerSnake(demo,1);
+assert.deepEqual([...demo.turns],[1,2]);
+advanceSnake(demo,0);
+assert.equal(demo.heading,1);
+advanceSnake(demo,0);
+assert.equal(demo.heading,2);
 
+// Try both forks across all ten prompts, with the live opponents and hazards.
+for(let pattern=0;pattern<1024;pattern++){
+ const player=newSnake(0);
+ for(let i=0;i<10;i++){
+  const pick=(pattern>>i)&1;
+  placeSnakeWords(player);
+  assert.equal(player.food.length,2);
+  let result;
+  for(let step=1;step<=10;step++){
+   if(step===8)steerSnake(player,(player.heading+(pick?3:1))%4);
+   result=advanceSnake(player,pick);
+   assert.equal(result.impact,'','Blocked path in round '+pattern+' step '+i);
+   if(result.word>=0)break
+  }
+  assert.equal(result.word,pick);
+  assert.equal(player.body.length,8+i);
+ }
+}
+const drift=newSnake(0);
+placeSnakeWords(drift);
+assert.equal(context.passedWords(drift),false);
+for(let tick=0;tick<14;tick++)assert.equal(advanceSnake(drift,0).word,-1);
+assert.equal(context.passedWords(drift),true);
+const before=drift.food;
+placeSnakeWords(drift);
+assert.notDeepEqual(drift.food,before);
+assert.equal(context.passedWords(drift),false);
+const hurt=newSnake(0);
+hurt.hazards=[{at:[24,23],type:'bomb'},{at:[24,22],type:'rock'}];
+const bomb=advanceSnake(hurt,0);
+assert.equal(bomb.impact,'Bomb');assert.equal(bomb.blast,true);
+assert.equal(hurt.grace,6);
+assert.equal(advanceSnake(hurt,0).impact,'');
+assert.equal(hurt.body.length,7);
+const cut=newSnake(0);
+cut.rivals=[{body:[[25,27],[26,27]],heading:3}];
+assert.equal(moveRivals(cut),true);
+assert.equal(cut.shield,true);
+assert.ok(cut.rivals[0].respawn);
+cut.hazards=[{at:[24,23],type:'rock'}];
+assert.equal(advanceSnake(cut,0).impact,'Blocked');
+assert.equal(cut.shield,false);
+const collision=newSnake(0);
+collision.body=[[5,5],[5,6],[4,6],[4,5],[4,4],[5,4],[6,4]];
+collision.hazards=[];
+assert.equal(advanceSnake(collision,0).impact,'Tail');
+const crash=newSnake(0);
+crash.rivals=[{body:[[24,23],[25,23]],heading:3}];
+assert.equal(advanceSnake(crash,0).impact,'Rival');
+const miss=newSnake(0);
+miss.food=[[24,23],[31,22]];
+assert.equal(advanceSnake(miss,1).word,0);
+assert.equal(miss.body.length,7);
+console.log('PASS · '+tested+' chip boards, four timers, four-star waves, 1,024 ten-word routes, growth, hazards, rivals and shields.');

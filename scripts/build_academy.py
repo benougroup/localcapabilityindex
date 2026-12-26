@@ -10,8 +10,8 @@ for slug, title in pages.items():
     page = root / slug / 'index.html'
     page.parent.mkdir(parents=True, exist_ok=True)
     base = '../' * len(Path(slug).parts) or './'
-    chip_css = '<link rel="stylesheet" href="assets/chips.css">' if slug == 'games/trail' else ''
-    chip_game = '<script src="assets/chips.js"></script>\n' if slug == 'games/trail' else ''
+    trail_css = '<link rel="stylesheet" href="assets/chips.css">\n<link rel="stylesheet" href="assets/mini-games.css">' if slug == 'games/trail' else ''
+    trail_games = '<script src="assets/snake.js"></script>\n<script src="assets/chips.js"></script>\n<script src="assets/mini-rounds.js"></script>\n<script src="assets/mini-games.js"></script>\n' if slug == 'games/trail' else ''
     page.write_text(f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -22,7 +22,7 @@ for slug, title in pages.items():
 <title>{title} · Ninja Kitties</title>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/cave.css">
-{chip_css}
+{trail_css}
 </head>
 <body data-page="{slug}">
 <main id="app" tabindex="-1"><noscript>Please turn on JavaScript to play.</noscript></main>
@@ -35,7 +35,7 @@ for slug, title in pages.items():
 <script src="assets/teaching.js"></script>
 <script src="assets/patrol.js"></script>
 <script src="assets/arcade.js"></script>
-{chip_game}<script src="assets/journey.js"></script>
+{trail_games}<script src="assets/journey.js"></script>
 <script src="assets/academy.js"></script>
 </body></html>
 """, encoding='utf-8')

@@ -1,21 +1,21 @@
 'use strict';
-// Short reading tasks fit the snake's three food tiles.
+// The wizard uses all three options. Snake keeps the key and one distractor.
 const wordPairs=[
  ['She ___ a red kite.','has','have','is','One girl has a kite.'],
  ['The kittens ___ home.','run','runs','is','The kittens are “they”. They run.'],
  ['The cat ___ milk every day.','drinks','drink','are','One cat drinks. Two cats drink.'],
- ['Does he ___ here?','live','lives','is','Use the base verb after does.'],
- ['Do they ___ a ball?','have','has','does','Use have after do.'],
+ ['Does he ___ here?','live','lives','is','Say “Does he live here?” Leave off the s.'],
+ ['Do they ___ a ball?','have','has','does','Say “Do they have …?”'],
  ['We ___ at the fair now.','are','am','is','Say “we are” together.'],
  ['I ___ hungry!','am','is','are','Say “I am hungry.”'],
- ['I ___ an umbrella when it rains.','take','takes','taking','Use the base verb after I.'],
+ ['I ___ an umbrella when it rains.','take','takes','taking','Say “I take” and “she takes”.'],
  ['Daddy ___ a snack every day.','eats','eat','are','Daddy is one person.'],
- ['___ she like cats?','Does','Do','Has','Use does for she.'],
- ['My sisters ___ happy.','are','is','am','My sisters means more than one.'],
+ ['___ she like cats?','Does','Do','Has','Start with “Does she …?”'],
+ ['My sisters ___ happy.','are','is','am','Two sisters are “they”. Say “they are”.'],
  ['One bird ___ over the tree.','flies','fly','are','For one bird, change fly to flies.'],
  ['She ___ to school every day.','walks','walk','are','One girl walks. Two girls walk.'],
  ['The kids go there ___ bus.','by','to','for','We travel by bus.'],
- ['I ___ my teeth every night.','brush','brushes','is','Use the base verb with I.'],
+ ['I ___ my teeth every night.','brush','brushes','is','Say “I brush” and “she brushes”.'],
  ['My book ___ on the desk.','is','are','am','My book is one thing.']
 ];
 // Objective: Vary short missing-word tasks.
@@ -50,30 +50,6 @@ function wizardCards(){
  const words=wordCards(),maths=starCards(0);
  return [words[0],maths[0],spell(science[0]),words[1],spell(facts[0]),maths[1]]
 }
-// Routes around occupied food when a child taps a word. Arrow controls still steer freely.
-// Objective: Find a path that avoids other words.
-// Expected output: A sequence of grid steps or an empty route.
-// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
-function snakeRoute(body,goal,food,rows){
- const start=body[0];
- const queue=[[start,[]]],seen=new Set([start]);
- while(queue.length){
-  const [pos,path]=queue.shift();
-  if((Array.isArray(goal)?goal:food[goal]).includes(pos))return path;
-  for(const d of [1,-1,9,-9]){
-   const next=pos+d;
-   if(!insideGrid(pos,next,rows)||seen.has(next)||body.slice(1,-1).includes(next)||food.some((f,i)=>i!==goal&&f.includes(next)))continue;
-   seen.add(next);queue.push([next,[...path,d]])
-  }
- }
- return []
-}
-// Objective: Prevent crossing an edge of the board.
-// Expected output: Whether the next step remains on the grid.
-// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
-function insideGrid(a,b,rows){
- return b>=0&&b<rows*9&&Math.abs(a%9-b%9)<=1
-}
 const gameSeconds={snake:30,bolts:20,pairs:60,chips:30};
 // Objective: Show remaining seconds.
 // Expected output: Compact timer markup with a clock icon.
@@ -82,12 +58,14 @@ const timeBadge=seconds=>'<span class="game-clock" role="timer" aria-label="Time
 // Objective: Measure only active decision time.
 // Expected output: A cancellation function and one expiry callback at zero.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
 function gameCountdown(seconds,frozen,expired,update){
  const duration=seconds*1000;
- let remaining=duration,last=performance.now();
+ let remaining=duration,last=performance.now(),stopped=false;
  // Objective: Synchronise the badge and any moving targets.
  // Expected output: An elapsed-time update unless play is suspended.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
  const tick=()=>{
   const now=performance.now(),dt=now-last;
   last=now;
@@ -101,7 +79,7 @@ function gameCountdown(seconds,frozen,expired,update){
    clock.classList.toggle('urgent',secondsLeft<=5)
   }
   if(update)update(duration-remaining);
-  if(!remaining){stop();expired()}
+  if(!remaining&&!stopped){stop();expired()}
  };
  // Objective: Discard time spent away from the tab.
  // Expected output: A fresh timestamp when visibility changes.
@@ -112,8 +90,9 @@ function gameCountdown(seconds,frozen,expired,update){
  // Objective: Release the countdown on expiry or cancellation.
  // Expected output: Interval and visibility listener removed.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
  const stop=()=>{
-  clearInterval(handle);
+  stopped=true;clearInterval(handle);
   document.removeEventListener('visibilitychange',resetTick)
  };
  return stop
@@ -121,9 +100,15 @@ function gameCountdown(seconds,frozen,expired,update){
 // Objective: Give each standalone game a full-size entry.
 // Expected output: Links and available resume markers.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-SEVEN
 function miniGames(){
  app.innerHTML=nav('Mini Games')+`<section class="sheet minilist"><h1>Pick a game</h1>
- <p>Play a quick round whenever you like.</p>
+ <p>Choose a game to start or carry on.</p>
+ <h2>Arcade</h2>
+ ${miniShelf.map(g=>`<a class="mini-entry new-mini ${g.id}" href="games/trail/index.html?game=${g.id}&mini=1">
+  ${miniMark(g.id)}<span><strong>${g.name}</strong><small>${g.short} · ${g.seconds}s</small>
+  ${data.arcade?.['mini-'+g.id]?'<b>Continue round</b>':''}</span>${icon('play',24)}</a>`).join('')}
+ <h2>More games</h2>
  ${[
   ['snake','fluffy','Word Snake','Find a word · '+gameSeconds.snake+'s'],
   ['bolts','fuzzy','Star Patrol','Zap a number · '+gameSeconds.bolts+'s'],
@@ -142,8 +127,12 @@ function miniGames(){
 // Objective: Run independent story and practice sessions.
 // Expected output: A game selection or a playable, resumable round.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-SEVEN
 function startArcade(){
  if(!params.has('game'))return miniGames();
+ const standalone=miniShelf.find(g=>g.id===params.get('game'));
+ if(standalone)return startMiniRound(standalone);
  if(params.get('game')==='chips')return startChips();
  if(params.get('game')==='pairs')return startPairs();
  const mini=params.get('mini')==='1';
@@ -152,10 +141,9 @@ function startArcade(){
  let total=boss?6:5;
  const slot=(mini?'mini-':'')+id;
  const arcade=data.arcade??={};
- let run=arcade[slot],lane=1,motion=0,dir=0,route=[],locked=false,waiting=true,paused=false;
- let q,food=[],fall=0,body=[],animation,wrong='',gesture,swiped=false;
+ let run=arcade[slot],lane=1,locked=false,waiting=true,paused=false;
+ let q,snake,drawSnake,cells,noticeUntil,animation,wrong='',gesture,stopClock;
  const base=mini?'games/trail/index.html':'index.html';
- let rows=9,waypoint=null,stopClock,wordInFlight=false;
  // Objective: Keep navigation consistent during play.
  // Expected output: A header with pause, back and home controls.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
@@ -165,9 +153,10 @@ function startArcade(){
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
  const storeRun=()=>{arcade[slot]=run;if(!mini)data.story=id;save()};
  // Objective: Cancel the previous question’s work.
- // Expected output: Movement, route and countdown cleared.
+ // Expected output: Motion, pointer gestures and countdown cleared.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
- const stop=()=>{clearInterval(motion);stopClock?.();dir=0;route=[];waypoint=null;wordInFlight=false};
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
+ const stop=()=>{stopClock?.();stopClock=null;gesture=null};
  // Objective: Respect pause and reduced motion.
  // Expected output: A bounded frame sequence and a completion callback.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
@@ -190,18 +179,19 @@ function startArcade(){
   };
   animation=requestAnimationFrame(frame)
  };
- const instructions=isSnake?'You have '+gameSeconds.snake+' seconds to find each missing word. Eat it to grow!':shooter?'Tap the answer in '+gameSeconds.bolts+' seconds. Three in a row without a retry earns a super spell!':'Answer a question, then choose a kitty spell. Break all six links in the curse!';
+ const instructions=isSnake?'Pop the bubble with the missing word. Missed it? It comes back! Dodge rocks and bombs. If another snake hits your tail, you get a shield.':shooter?'Find the answer on a star. Shoot it before it hits your kitty! A miss costs one heart.':'Get one answer right. Pick a kitty to cast a spell. Six spells bring back the sun!';
  // Objective: Explain timing and controls before play.
  // Expected output: Settings and a choice to start or resume.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
  const drawStart=()=>{
-  app.innerHTML=nav(t.name,base)+`<section class="sheet playstart"><div class="encounter ${id}">${picture(isSnake?'fluffy':shooter?'fuzzy':'furry')+picture(isSnake?'shadow_beast':shooter?'hollow':'dark_wizard')}</div>
+  app.innerHTML=nav(t.name,base)+`<section class="sheet playstart"><div class="encounter ${id}">${picture(isSnake?'fluffy':shooter?'fuzzy':'furry')+sceneFriend(isSnake?'snake':shooter?'hollow':'dark_wizard')}</div>
    <h1>${t.name}</h1><p>${instructions}</p>
    ${shooter?`<label>Times table <select id="tablepick"><option value="">Mixed</option>${Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label>
-    <label class="toggle"><input type="checkbox" id="relax" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'checked':''}> Keep targets still</label>`:''}
+    <label class="toggle"><input type="checkbox" id="relax" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'checked':''}> Keep stars still</label>`:''}
     ${mini&&!boss?'<label>Round length <select id="roundsize"><option value="5">5 questions</option><option value="10">10 questions</option></select></label>':''}
    ${run?act('Continue · '+run.pos+' / '+run.questions.length,'resumeGame')+act('Start again','newGame','plain'):act('Play','newGame')}
-   <small>${isSnake?'Tap a spot to lead the snake, or tap a word.':shooter?'Or aim with the arrow keys and press Space.':'There’s time to read. Mistakes give you a clue.'}</small></section>`
+   <small>${isSnake?'Your green snake keeps moving. Swipe, tap or use the arrow keys to turn. 30 seconds per word.':shooter?'Slide to aim and lift to fire, or use ← → and Space. 20 seconds per wave.':'There’s time to read. Mistakes give you a clue.'}</small></section>`
  };
  // Objective: Initialise the selected round.
  // Expected output: An active question or the next saved step.
@@ -214,88 +204,103 @@ function startArcade(){
   }
   total=run.questions.length;active=true;waiting=false;storeRun();if(run.solved)finishTurn(false);else play()
  };
- // Objective: Show the current body and destination.
- // Expected output: A refreshed grid overlay.
+ // Objective: Move independently of taps and keep arcade collisions separate from grading.
+ // Expected output: One turn per cell, shield or heart loss on impact and one grade per word.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
- const drawSnake=()=>{
-  const spot=$('#spot');
-  if(spot){
-   spot.hidden=waypoint===null;
-   if(waypoint!==null){
-    spot.style.left=(waypoint%9+.5)*100/9+'%';
-    spot.style.top=(Math.floor(waypoint/9)+.5)*100/rows+'%'
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
+ const snakeMove=elapsed=>{
+  const steps=elapsed/snakeStep;
+  while(cells<Math.floor(steps)){
+   const {word,impact,defeated,blast}=advanceSnake(snake,q.options.indexOf(q.key));
+   cells++;
+   if(blast){
+    const board=$('.snakeboard');
+    board.querySelector('.sparks')?.remove();
+    sprinkle(board,50,50,'flame_red')
+   }
+   if(impact||defeated){
+    const hurt=impact&&impact!=='Blocked';
+    if(hurt){
+     run.hearts--;
+     $('.hearts').outerHTML=patrolHearts(run.hearts);storeRun()
+    }
+    const notice=$('.snake-notice');
+    notice.textContent=hurt?impact+'! −1 ♥':defeated?'Rival out! +1 shield':'Shield saved you!';
+    notice.classList.toggle('hurt',!!hurt);
+    noticeUntil=elapsed+1450;
+    if(!run.hearts){
+     drawSnake(0);stop();locked=true;wrong='Bump!';
+     dialog('<h2>Take a breather!</h2><p>You kept your words. Steer clear of the other snakes, rocks and bombs.</p>'+act('Refill hearts and retry','retryGame'));
+     return
+    }
+   }
+   if(word>=0){
+    if(q.options[word]===q.key)$('#tail').insertAdjacentHTML('beforeend','<i class="segment"></i>');
+    drawSnake(0);
+    app.querySelectorAll('.food')[word].hidden=true;
+    return answer(word)
+   }
+   if(passedWords(snake)){
+    placeSnakeWords(snake);
+    drawSnake(0,q.options)
    }
   }
-  const trace=body.map(p=>(p%9+.5)+','+(Math.floor(p/9)+.5)).join(' ');
-  const cord='<svg class="snakecord" viewBox="0 0 9 '+rows+'" preserveAspectRatio="none"><polyline points="'+trace+'" fill="none" stroke="#70b944" stroke-width=".51" stroke-linejoin="round"/></svg>';
-  $('#tail').innerHTML=cord+body.map((pos,i)=>`<i class="segment ${i?'':'snout'}" style="left:${(pos%9+.5)*100/9}%;top:${(Math.floor(pos/9)+.5)*100/rows}%;z-index:${16-i}">${i?'':'<b></b>'}</i>`).join('')
+  if(elapsed>=noticeUntil&&noticeUntil){$('.snake-notice').textContent='';noticeUntil=0}
+  drawSnake(steps-cells)
  };
- // Objective: Advance one safe grid step.
- // Expected output: Updated position or a single answer at the food tile.
+ // Objective: Move the kitty to the currently aimed lane.
+ // Expected output: An aligned cat, sight and target for keyboard or touch.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
- const snakeMove=()=>{
-  if(paused||document.hidden||popup.open||locked||!dir&&!route.length)return;
-  if(route.length)dir=route.shift();
-  const next=body[0]+dir;
-  if(!insideGrid(body[0],next,rows)){dir=0;wordInFlight=false;return}
-  const collision=body.slice(0,-1).indexOf(next);
-  if(collision>0){if(collision===1&&!route.length){body.reverse();drawSnake()}dir=0;route=[];wordInFlight=false;return}
-  const eaten=food.findIndex(f=>f.includes(next));
-  body.unshift(next);if(eaten<0||q.options[eaten]!==q.key)body.pop();
-  if(waypoint===next){dir=0;route=[];waypoint=null}
-  drawSnake();
-  if(eaten>=0){app.querySelectorAll('.food')[eaten].hidden=true;answer(eaten)}
- };
- // Objective: Highlight the keyboard target.
- // Expected output: A bounded active lane.
- // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
  const aim=i=>{
+  const previous=lane;
   lane=Math.max(0,Math.min(q.options.length-1,i));
+  $('.sky').style.setProperty('--lane',12.5+lane*25+'%');
+  if(previous!==lane)$('#pilot').style.setProperty('--face',lane<previous?-1:1);
   app.querySelectorAll('.invader').forEach((b,n)=>b.classList.toggle('aimed',n===lane))
  };
- // Objective: Commit the star selection before the deadline.
+ // Objective: Lock a shot to the selected star before the deadline.
  // Expected output: One launch with the countdown stopped.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
  const fire=()=>{
-  cancelAnimationFrame(animation);
-  if(!run.still&&fall<entryDuration){
-   fall=entryDuration;
-   drawWave(fall,false)
-  }
-  locked=true;clearInterval(motion);stopClock?.();
+  locked=true;stop();
   const combo=run.streak===2&&q.options[lane]===q.key;
   launchPatrol(app.querySelectorAll('.invader')[lane],combo,animate,()=>answer(lane))
  };
  // Objective: Start or retry a prompt.
- // Expected output: A fresh board and the appropriate clock.
+ // Expected output: An updated board and timer, keeping the live snake field between bubbles.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
- const play=(grow=false)=>{
-  stop();q=run.questions[run.pos];lane=1;fall=0;locked=false;wrong='';
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
+ const play=(keepField=false)=>{
+  stop();q=run.questions[run.pos];lane=1;locked=false;wrong='';
   const left=total-run.pos;
   let stage='';
+  if(!boss&&!run.hearts)run.hearts=3;
   if(isSnake){
-   if(!grow){
-    rows=innerHeight>innerWidth*1.45?11:9;
-    const middle=9*Math.floor(rows/2),tailLength=3+run.pos;
-    body=Array.from({length:tailLength},(_,i)=>i<6?middle+5-i:middle+9+i-6)
+   snakeChoices(q);
+   if(!keepField)snake=newSnake(run.pos);
+   placeSnakeWords(snake);
+   cells=0;noticeUntil=keepField?1800:0;
+   storeRun();
+   if(keepField){
+    // Keep the field, rivals, body and any queued turns alive between pickups.
+    $('.prompt').textContent=q.prompt;
+    $('.roundline strong').textContent=run.pos+' / '+total;
+    $('.steps').children[run.pos-1]?.classList.add('lit');
+    $('.game-clock b').textContent=gameSeconds.snake+'s';
+    $('.game-clock').classList.remove('urgent');
+    const prev=run.questions[run.pos-1],notice=$('.snake-notice');
+    notice.classList.toggle('hurt',!!run.tries);
+    notice.textContent=run.tries?q.hint:prev.prompt.replace('___',prev.key);
+    drawSnake(0,q.options);
+    stopClock=gameCountdown(gameSeconds.snake,()=>paused||locked,()=>answer(-1),snakeMove);
+    return
    }
-   const spots=shuffle([1,Math.floor(rows/2),rows-2].flatMap(y=>[0,3,6].map(x=>9*y+x)));
-   food=[];
-   for(const pos of spots){
-    const cells=[pos,pos+1,pos+2];
-    if(cells.some(cell=>body.includes(cell))||food.some(group=>Math.abs(group[0]-pos)===3))continue;
-    const trial=[...food,cells];
-    if(trial.every((_,i)=>snakeRoute(body,i,trial,rows).length))food=trial;
-    if(food.length===3)break
-   }
-   if(food.length!==3){
-    const middle=9*Math.floor(rows/2);
-    body=Array.from({length:3+run.pos},(_,i)=>i<6?middle+5-i:middle+9+i-6);
-    food=[[9,10,11],[15,16,17],[rows*9-15,rows*9-14,rows*9-13]]
-   }
-   stage=`<div class="snakeboard board" style="--rows:${rows}"><i id="spot" hidden></i><div id="tail"></div>${q.options.map((v,i)=>`<button class="food" style="left:${(food[i][0]%9)*100/9+1}%;top:${Math.floor(food[i][0]/9)*100/rows}%" data-game="word" data-i="${i}">${esc(v)}</button>`).join('')}</div>`;
+   stage=snakeScene(q,snake)
   }else if(shooter){
-   fillWave(q);storeRun();
+   fillWave(q);
+   storeRun();
    stage=flyingScene(q,patrolKitties[run.pos%3],run.still)
   }else{
    stage=wizardArena(left,total)+`
@@ -303,32 +308,26 @@ function startArcade(){
   }
   const streak=shooter?'<span class="streak" aria-label="Super spell '+(run.streak||0)+' of 3">'+[0,1,2].map(i=>'<i class="'+(i<run.streak?'full':'')+'">'+icon('star',23)+'</i>').join('')+'</span>':'';
   app.className=boss?'battlefield':'fullscreen '+id;
-  app.innerHTML=controls()+`<section class="sheet arcade"><div class="roundline"><strong>${run.pos} / ${total}</strong><div class="steps">${run.questions.map((_,i)=>'<i class="'+(i<run.pos?'lit':'')+'"></i>').join('')}</div>${streak}${boss?'':timeBadge(gameSeconds[id])}</div>
+  app.innerHTML=controls()+`<section class="sheet arcade"><div class="roundline"><strong>${run.pos} / ${total}</strong><div class="steps">${run.questions.map((_,i)=>'<i class="'+(i<run.pos?'lit':'')+'"></i>').join('')}</div>${boss?'':patrolHearts(run.hearts)+streak+timeBadge(gameSeconds[id])}</div>
    <h1 class="prompt">${esc(q.prompt)}</h1>${stage}<div id="verdict" role="status"></div>
-   <small>${boss?'Choose the answer to charge a spell.':isSnake?'Tap a spot or a word to lead the snake.':'Tap the answer to send your kitty!'}</small></section>`;
-  if(isSnake){drawSnake();motion=setInterval(snakeMove,195)}
-  if(shooter)drawWave(0,run.still);
+   <small>${boss?'Choose the answer to charge a spell.':isSnake?'Swipe or tap to turn the green snake.':'Slide to aim. Lift to fire!'}</small></section>`;
+  if(isSnake){
+   drawSnake=snakeCamera(snake);drawSnake(0,q.options)
+  }
+  if(shooter){aim(lane);drawWave(0,run.still)}
   if(!boss){
-   const moving=shooter&&!run.still;
-   // Objective: Wait until targets are visible.
-   // Expected output: One countdown shared with the wave.
-   // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
-   const startClock=()=>{
-    stopClock=gameCountdown(gameSeconds[id],()=>paused||locked||wordInFlight,()=>answer(-1),
-     moving?ms=>{fall=entryDuration+ms;drawWave(fall,false)}:null)
-   };
-   if(moving){
-    animate(entryDuration,ms=>{fall=ms;drawWave(fall,false)},startClock)
-   }else startClock()
+   stopClock=gameCountdown(gameSeconds[id],()=>paused||locked,()=>answer(-1),
+    isSnake?snakeMove:ms=>drawWave(ms,run.still))
   }
   if(boss&&run.charged)chooseSpell()
  };
  // Objective: Advance after feedback.
  // Expected output: Next question or a completion star and summary.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
- const finishTurn=(grow=true)=>{
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
+ const finishTurn=(keepField=true)=>{
   run.pos++;run.tries=0;run.charged=false;run.solved=false;
-  if(run.pos<total){storeRun();play(grow);return}
+  if(run.pos<total){storeRun();play(keepField);return}
   active=false;waiting=true;delete arcade[slot];if(!mini)data.story=nextStop(id);stamp(slot);
   app.className='';
   app.innerHTML=nav(t.name,base)+`<section class="sheet playstart"><div class="score">${icon('star',52)} ${total} solved</div>
@@ -347,20 +346,26 @@ function startArcade(){
  // Objective: Grade a single attempt.
  // Expected output: Recorded result, hint or success transition.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
  const answer=i=>{
   stop();locked=true;const ok=q.options[i]===q.key;
   chime(ok);
   data.attempts.push({type:'check',level:t.name,prompt:q.prompt,answer:q.options[i]??'Time ran out',ok,help:run.tries>0,repeat:data.attempts.some(a=>a.prompt===q.prompt),when:Date.now()});
   if(!ok){
-   run.tries++;run.streak=0;storeRun();
+   run.tries++;run.streak=0;
+   if(isSnake&&i>=0)return play(true);
+   if(shooter)run.hearts--;
+   storeRun();
    // Objective: Explain an incorrect or expired attempt.
    // Expected output: A dialog offering another try at the same task.
    // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+   // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
    const retry=()=>{
-    wrong=i<0?'Time’s up!':'Try again.';
-    dialog(`<h2>${wrong}</h2><p>${esc(q.hint)}</p>${act('Try again','retryGame')}${shooter&&!run.still?act('Keep targets still','holdStars','plain'):''}`)
+    wrong=shooter&&!run.hearts?'Rest your kitty!':i<0?'Time’s up!':'Try again.';
+    dialog(`<h2>${wrong}</h2><p>${esc(q.hint)}</p>${act(shooter&&!run.hearts?'Refill hearts and retry':'Try again','retryGame')}${shooter&&!run.still?act('Keep stars still','holdStars','plain'):''}`)
    };
    if(boss)wizardCounter(animate,retry);
+   else if(shooter)patrolInjury(lane,run.hearts,animate,retry);
    else retry();
    return
   }
@@ -369,17 +374,18 @@ function startArcade(){
    run.charged=true;storeRun();chooseSpell();
    return
   }
-  $('.board').classList.add('win');
+  if(!isSnake||run.pos+1===total)$('.board').classList.add('win');
   if(shooter){
    const b=app.querySelectorAll('.invader')[i];
    b.classList.add('burst');
-   $('.arcade>small').textContent='You caught it!';
-   sprinkle($('.board'),parseFloat(b.style.left),parseFloat(b.style.top),$('.combo')?flames[$('#pilot').dataset.hero]:'vfx_star');
+   $('.arcade>small').textContent='Great shot!';
+   sprinkle($('.board'),parseFloat(b.style.left),parseFloat($('.sky').style.getPropertyValue('--row')),$('.combo')?flames[$('#pilot').dataset.hero]:'vfx_star');
    const chain=run.tries===0?(run.streak||0)+1:0;
    run.streak=chain%3;
    app.querySelectorAll('.streak i').forEach((el,n)=>el.classList.toggle('full',n<chain));
   }
   run.solved=true;storeRun();
+  if(isSnake&&run.pos+1<total)return finishTurn();
   const solved=isSnake?q.prompt.replace('___',q.key):q.prompt.replace('?',q.key);
   $('#verdict').innerHTML='<p class="feedback yes">'+($('.combo')?'Super spell! ':'')+esc(solved)+'</p>';
   animate(1000,null,finishTurn)
@@ -395,28 +401,11 @@ function startArcade(){
  // Objective: Route keyboard and pointer actions.
  // Expected output: A valid game move while input is enabled.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
  const control=(action,n)=>{
-  if(waiting||paused||locked||popup.open||wordInFlight)return;
-  if(action==='steer'){
-   waypoint=null;
-   if(n===body[1]-body[0]){body.reverse();drawSnake()}
-   dir=n;route=[];snakeMove()
-  }
-  if(action==='spot'){
-   const foodAt=food.findIndex(f=>f.includes(n));
-   if(foodAt>=0)return control('word',foodAt);
-   dir=0;route=snakeRoute(body,[n],food,rows);
-   waypoint=route.length?n:null;
-   drawSnake();snakeMove()
-  }
-  if(action==='word'){waypoint=null;route=snakeRoute(body,n,food,rows);
-   if(!route.length){body.reverse();drawSnake();route=snakeRoute(body,n,food,rows)}
-   if(!route.length){play();return}
-   dir=0;wordInFlight=true;snakeMove()}
-  if(action==='aim'){
-   if(Math.abs(n)===1&&Math.floor((lane+n)/3)!==Math.floor(lane/3))return;
-   if(lane+n>=0&&lane+n<q.options.length)aim(lane+n)
-  }
+  if(waiting||paused||locked||popup.open)return;
+  if(action==='steer')steerSnake(snake,n);
+  if(action==='aim')aim(lane+n);
   if(action==='zap'){aim(n);fire()}
   if(action==='shoot')fire();
   if(action==='spell')answer(n);
@@ -424,7 +413,6 @@ function startArcade(){
  };
  document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.game==='word'&&swiped){swiped=false;return}
   if(b.dataset.game)return control(b.dataset.game,+b.dataset.i);
   if(b.dataset.act==='newGame'||b.dataset.act==='resumeGame')return begin(b.dataset.act==='resumeGame');
   if(b.dataset.act==='holdStars'){run.still=true;storeRun()}
@@ -432,26 +420,42 @@ function startArcade(){
  });
  document.addEventListener('keydown',e=>{
   if(waiting||popup.open||boss||e.altKey||e.metaKey||e.ctrlKey)return;
-  const d={ArrowUp:-9,ArrowLeft:-1,ArrowRight:1,ArrowDown:9}[e.key];
-  if(isSnake&&d){e.preventDefault();if(!e.repeat)control('steer',d)}
-  if(shooter&&(d||e.code==='Space')){
+  const d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);
+  if(isSnake&&d>=0){e.preventDefault();if(!e.repeat)control('steer',d)}
+  if(shooter&&(d===1||d===3||e.code==='Space')){
    e.preventDefault();
-   const shift=Math.abs(d)===9?d/3:d;
-   if(!e.repeat)control(d?'aim':'shoot',shift)
+   if(!e.repeat)control(d<0?'shoot':'aim',d===1?1:-1)
   }
  });
- app.onpointerdown=e=>{if(isSnake&&!locked&&!waiting&&e.target.closest('.snakeboard')){swiped=false;gesture=[e.clientX,e.clientY]}};
+ // Objective: Use the whole sky for touch aiming, including below the moving row.
+ // Expected output: A lane index before clamping at the edges.
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-ARCADE
+ const targetLane=e=>{
+  const rect=gesture.board.getBoundingClientRect();
+  return Math.floor((e.clientX-rect.left)*q.options.length/rect.width)
+ };
+ app.onpointerdown=e=>{
+  const board=e.target.closest('.board');
+  if(!board||!e.isPrimary||e.button!==0||waiting||locked||paused||popup.open)return;
+  gesture={board,id:e.pointerId,x:e.clientX,y:e.clientY};
+  board.setPointerCapture(e.pointerId);
+  if(shooter)aim(targetLane(e))
+ };
+ app.onpointermove=e=>{
+  if(gesture?.id===e.pointerId&&shooter&&!paused&&!locked&&!popup.open)aim(targetLane(e))
+ };
  app.onpointerup=e=>{
-  if(!gesture||!isSnake)return;
-  const x=e.clientX-gesture[0],y=e.clientY-gesture[1];gesture=null;
-  if(Math.max(Math.abs(x),Math.abs(y))>15){
-   swiped=true;control('steer',Math.abs(x)>Math.abs(y)?Math.sign(x):9*Math.sign(y))
-  }else if(!e.target.closest('button')&&!locked){
-   const board=$('.snakeboard'),area=board.getBoundingClientRect();
-   const x=Math.floor((e.clientX-area.left-board.clientLeft)*9/board.clientWidth);
-   const y=Math.floor((e.clientY-area.top-board.clientTop)*rows/board.clientHeight);
-   if(x>=0&&x<9&&y>=0&&y<rows)control('spot',y*9+x)
+  if(gesture?.id!==e.pointerId)return;
+  if(shooter){
+   const index=targetLane(e);gesture=null;return control('zap',index)
   }
+  const rect=gesture.board.getBoundingClientRect();
+  let x=e.clientX-gesture.x,y=e.clientY-gesture.y;gesture=null;
+  if(Math.max(Math.abs(x),Math.abs(y))<15){
+   x=e.clientX-rect.left-rect.width/2;y=e.clientY-rect.top-rect.height/2;
+   if(Math.max(Math.abs(x),Math.abs(y))<8)return
+  }
+  control('steer',Math.abs(x)>Math.abs(y)?(x>0?1:3):(y>0?2:0))
  };
  app.onpointercancel=()=>{gesture=null};
  document.addEventListener('visibilitychange',()=>{paused=document.hidden});

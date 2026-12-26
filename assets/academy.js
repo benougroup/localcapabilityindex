@@ -2,8 +2,9 @@
 // Objective: Introduce a guide.
 // Expected output: A short scene and a link to that guide’s lesson.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
 function meet(n){
- let [k,name,copy]=[['fuzzy','Fuzzy','I bring the lightning! Let’s balance some numbers.'],['furry','Furry','I’m the fire kitty. Help me get Daddy to school on time!'],['fluffy','Fluffy','I use ice magic. Let’s find Daddy’s glasses together.'],['frizzy','Frizzy','I’m the sisters’ new friend. I use earth magic to help things grow!']][n];
+ let [k,name,copy]=[['fuzzy','Fuzzy','I bring the lightning! Let’s balance some numbers.'],['furry','Furry','I’m the fire kitty. Help me fix the clock and bring back the sun!'],['fluffy','Fluffy','I use ice magic. Let’s find Daddy’s glasses together.'],['frizzy','Frizzy','I’m the sisters’ new friend. I use earth magic to help things grow!']][n];
  dialog(picture(k,'portrait')+'<h2>'+name+'</h2><p>'+copy+'</p>'+link('Play together',storyPath(['scale','day','words','plants'][n])))
 }
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
