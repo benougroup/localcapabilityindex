@@ -12,6 +12,12 @@ Source review
 - General Studies Term 1 News 1 to 9, individual news item numbers in the cards.
 - Section 5 and New Science 2A workbook transcription, chapters 1 to 3. Use observation prompts to apply the school concepts.
 
+## Teaching clock · NK-20261226-CLOCK
+
+In **Teach time → My day**, drag a hand or slide the timeline. Both time formats follow the same clock. Compare a 24-hour day with two 12-hour rows. The dots mark the daily events. Previous day and Next day keep the time, and event buttons use the day currently shown.
+
+Try **23:59** and tap **+1 min**. Today ends at 24:00 when tomorrow begins at 00:00. Tap **−1 min** to go back. In **60 min**, try **07:59** and move to 60. The clock shows 08:00. The marker stays at 60 so the child can compare it with the new hour's 00 minutes.
+
 ## Mini Games
 
 The small wizard tile shared a selector with the cave map. The duel was a shallow strip, and the static strike pose obscured the running animation. Give all six games equal entries. Fill the play space and keep the question readable in portrait and landscape. Use existing directional sprite frames, crouches, specific spell art and the wizard’s counterattack. Keep new artwork local to the learning site.

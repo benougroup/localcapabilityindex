@@ -68,23 +68,97 @@ body[data-page=""]{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .tooltabs{display:flex;gap:5px;background:#ebe5d6;border-radius:18px;max-width:480px;margin:8px auto 14px;padding:4px}
 .tooltabs>a,.tooltabs>.btn{flex:1;display:grid;place-items:center;margin:0;padding:7px 4px;border-radius:15px;min-height:44px;font:600 19px var(--head)}
 .tooltabs [aria-current],.tooltabs [aria-pressed=true]{background:#177c70;color:white;box-shadow:0 2px #115851}
-.teachgrid{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:15px}
-.dial{width:100%;max-width:370px;touch-action:none;user-select:none;-webkit-user-select:none;display:block;margin:auto;cursor:grab}
+.dial{width:100%;touch-action:none;user-select:none;-webkit-user-select:none;display:block;margin:auto;cursor:grab}
 .dial:active{cursor:grabbing}
 .dial text{fill:#263d59;font:600 16px var(--head);text-anchor:middle}
-.dial .mins{fill:#ae4026;font:600 11px var(--head)}
-#daypart{color:#167468}
-.taps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.taps button{font-size:18px;min-height:46px;width:100%;margin:0;padding:5px 2px}
-.controlbox p{font-size:17px;margin:6px auto 10px}
-.daystrip{margin:16px 0 4px}
-.dayrail{position:relative;height:17px;border-radius:10px;margin:11px 10px 0;background:linear-gradient(90deg,#474281 0%,#917ac5 22%,#ffae73 30%,#ffd853 42%,#ffd853 63%,#f99460 76%,#665498 88%,#474281)}
-.dayrail i{width:5px;top:5px;height:7px;position:absolute;background:#fff;border-radius:5px}
-#pointer{width:5px;position:absolute;top:-7px;bottom:-7px;background:#122d46;border-radius:3px;box-shadow:0 0 0 2px white}
-#dayline{width:100%;height:40px;accent-color:#137e70;cursor:ew-resize;margin:0}
-.dayevents{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.dayevents .btn{padding:5px 2px;font-size:clamp(13px,3.7vw,18px);margin:0;display:block;width:100%;min-height:56px}
-.dayevents small{font-size:14px;margin-top:5px}
+.clockroom .hour{--hand:#205e9e;--tint:#e1f0ff}
+.clockroom .minute{--hand:#ad4019;--tint:#ffead8}
+.clockpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.clockpair .now{grid-column:1/-1;line-height:1.15}
+#daypart{color:#147063;font:600 clamp(16px,3vw,20px) var(--head)}
+.clockroom h1{font-size:clamp(26px,6.5vw,36px);font-variant-numeric:tabular-nums}
+#watch24{color:#205e9e}
+.clockroom .face{color:var(--hand);font:600 clamp(17px,3.6vw,22px) var(--head)}
+.clockroom .dial{max-width:302px;margin:4px auto}
+.clockroom .dial text{font-size:19px}
+.clockroom .dial .outer{fill:var(--hand);font-size:16px}
+.face.hour [data-arm=minute],.face.minute [data-arm=hour]{opacity:.38}
+.clockroom .face small{color:var(--hand);font:800 clamp(13px,2.65vw,17px)/1.2 Nunito,sans-serif}
+.daystrip{display:grid;gap:10px;margin-top:14px;min-width:0}
+.timebar{background:white;border:2px solid var(--tint);border-radius:18px;padding:7px 12px 2px;color:var(--hand)}
+.barhead,.crossing,.equation{display:flex;align-items:center;gap:7px}
+.barhead b,.crossing b{font:600 clamp(17px,3.2vw,21px) var(--head)}
+.barhead span{flex:1;font-size:clamp(13px,2.5vw,16px);line-height:1.15;text-wrap:balance}
+.barhead .btn,.crossing .btn{font-size:17px;min-width:46px;min-height:44px;margin:0;padding:5px 10px;border-radius:14px;color:var(--hand);background:var(--tint);border:0;box-shadow:0 2px color-mix(in srgb,var(--hand) 36%,white)}
+.daynav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:5px 12px 0;gap:3px}
+.daynav .btn{margin:0;width:100%;min-height:44px;padding:3px 0;font-size:clamp(14px,3vw,18px);border-radius:12px;color:#4b6079}
+.daynav .btn[aria-pressed=true]{background:var(--hand);color:#fff}
+.timebar .scale{position:relative;height:60px}
+.stripe{position:absolute;left:12px;right:12px;bottom:15px;height:13px;border-radius:12px;background:linear-gradient(90deg,#534688,#aa97d3 22%,#ffbe72 32%,#ffdf80 50%,#ffbe72 70%,#907dbd 85%,#534688) 0 0/33.33333% 100%}
+.stripe i{position:absolute;transform:translateX(-50%);top:3px;width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 0 1px #253c5477}
+.minute .stripe{background:linear-gradient(90deg,#ffd7a8,#f67645)}
+.stripe .tick{position:absolute;bottom:100%;padding-bottom:11px;transform:translateX(-50%);font:600 clamp(13px,2.6vw,17px) var(--head);white-space:nowrap}
+.stripe .tick:after{content:"";position:absolute;bottom:2px;left:50%;width:1px;height:4px;background:#8998a7;border-radius:3px;transform:translateX(-50%)}
+.stripe .major:after{height:8px;width:2px;background:var(--hand)}
+.timebar input{appearance:none;-webkit-appearance:none;position:absolute;left:0;bottom:0;width:100%;height:44px;cursor:ew-resize;margin:0;background:transparent;touch-action:pan-y}
+.timebar input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:25px;height:25px;border-radius:50%;background:var(--hand);border:3px solid white;box-shadow:0 0 0 2px var(--hand)}
+.timebar input::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:var(--hand);border:3px solid white;box-shadow:0 0 0 2px var(--hand)}
+.timebar input::-moz-range-track{background:transparent}
+#bridge{--tint:white;--hand:#116557;border-radius:18px;background:#e2f4ed;color:var(--hand);padding:8px 14px 12px}
+#bridge.arrived{--hand:#77510d;background:#ffedac}
+.crossing{justify-content:space-between}
+.crossing .btn{min-width:82px}
+.crossing .btn[aria-pressed=true]{background:var(--hand);color:white}
+.equation{justify-content:space-evenly;align-items:end;font:600 clamp(19px,3.8vw,26px) var(--head);margin-top:5px}
+.equation small{color:inherit;font-size:clamp(14px,2.8vw,17px);margin-bottom:2px}
+.dayevents{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+.dayevents .btn{padding:5px 1px;font-size:clamp(13px,3.7vw,18px);margin:0;display:block;width:100%;min-height:56px}
+.dayevents small{font-size:14px;margin-top:4px}
+@media(max-width:620px){
+ .clockroom .daystrip{gap:7px;margin-top:9px}
+ .timebar{padding:4px 7px 0}
+ .daynav{margin-top:3px}
+ .barhead{gap:4px}
+ .barhead .btn{min-width:44px;padding:4px 6px;font-size:16px}
+ .timebar .scale{height:56px}
+ .clockroom .dayevents{margin-top:11px}
+}
+@media(max-width:365px){
+ .clockroom .dayevents{gap:3px}
+ .dayevents .btn{font-size:12px}
+ .clockroom .face small{font-size:12px}
+ .barhead span,.stripe .tick{font-size:12px}
+ .barhead{gap:2px}
+ .barhead b{font-size:15px}
+ .barhead .btn{padding-inline:3px}
+ .daynav .btn{font-size:13px}
+}
+@media(min-width:735px) and (orientation:landscape){
+ .sheet.clockroom{display:grid;width:100%;grid-template-columns:1.05fr 1fr;align-content:start;align-items:center;gap:10px 18px}
+ .clockroom>nav{width:100%;margin:0 auto}
+ .clockroom .daystrip{grid-column:2;grid-row:1/4;margin:0}
+ .clockroom .dayevents{margin-top:4px}
+ .clockroom .dayevents .btn{font-size:15px}
+ .clockroom>.btn{grid-column:1}
+ .clockroom .dial{max-width:min(30svh,260px)}
+ .clockroom .barhead span,.clockroom .stripe .tick,.clockroom .face small{font-size:14px}
+}
+@media(min-width:735px) and (max-height:550px){
+ .sheet.clockroom{gap:6px 10px;align-items:start}
+ .clockroom .daystrip{gap:6px}
+ .timebar{padding:3px 6px 0}
+ .timebar .scale{height:52px}
+ .daynav{margin-top:0}
+ .barhead .btn{min-width:44px;padding-inline:4px}
+ .clockroom .barhead span{font-size:12px}
+ .clockroom .barhead b,.clockroom .daynav .btn,.clockroom .face{font-size:16px}
+ .clockroom h1{font-size:25px}
+ .clockroom .dial{max-width:clamp(132px,36svh,200px)}
+ .clockroom .face small{font-size:13px}
+ #bridge{padding:5px 10px}
+ .equation{font-size:19px;margin-top:1px}
+ .equation small{font-size:14px}
+}
 .givens{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
 .givens fieldset{border:2px solid #cbdcd6;padding:7px 10px 12px;margin:0;border-radius:16px;min-width:0}
 .givens select{padding:7px;min-height:44px;font-size:19px;background:#fff;color:#204c6a}
@@ -105,11 +179,8 @@ body[data-page=""]{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 #pathwork .feedback{display:grid;gap:5px}#pathwork .feedback br{display:none}
 .teaching .actions .btn{min-width:100px;font-size:18px;padding-inline:9px}
 @media(max-width:620px){
- .teachgrid{display:block}.teaching .tooltabs{margin:4px auto 8px}
+ .teaching .tooltabs{margin:4px auto 8px}
  .dial{width:min(74vw,35svh);max-width:288px}
- .controlbox h1{font-size:29px}.controlbox p{font-size:15px}.controlbox .tooltabs{max-width:255px}
- .taps{grid-template-columns:repeat(6,1fr);gap:4px}.taps button{font-size:14px;border-radius:12px}
- .daystrip{margin-top:11px}.teaching .timeends{font-size:14px}
  .givens{gap:5px}.givens fieldset{width:100%;padding:3px 3px 7px}.givens legend{font-size:16px}
  .demojump .dial{width:102px}.demojump b{font-size:24px}
  .teaching .actions{gap:7px}.teaching .actions .btn{font-size:16px;padding-inline:6px;min-width:90px}

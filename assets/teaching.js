@@ -15,93 +15,217 @@ const eventTimes=[[0,'Midnight'],[455,'Wake up'],[720,'Noon'],[1080,'Dinner'],[1
 function teachingTabs(which){
  return `<nav class="tooltabs">${[['clock','My day'],['duration','Time jumps']].map(([id,t])=>`<a href="teach/${id}/index.html" ${which===id?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`
 }
-// Objective: Represent time using actual hand angles.
-// Expected output: An SVG face with accessible time and optional minute labels.
+// Objective: Draw a clock with the movable hand in front and a colour-matched scale.
+// Expected output: Linked teaching faces or the small, unlabelled outer rim for Time jumps.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
-function dial(minutes,small=false){
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-LINKED
+function dial(minutes,small=false,hand='minute'){
+ const hours=hand==='hour',blue='#2366ac',orange='#cf4d25';
  let ticks='',numbers='';
  for(let i=0;i<60;i++){
   const a=i*Math.PI/30;
   ticks+=`<path transform="rotate(${i*6})" d="M0 -90v${i%5?4:7}" stroke="${i%5?'#a7bdc6':'#153950'}" stroke-width="${i%5?1.1:2}"/>`;
-  if(i%5===0){
-   numbers+=`<text x="${69*Math.sin(a)}" y="${-69*Math.cos(a)+5}">${i/5||12}</text>`;
-   if(!small)numbers+=`<text class="mins" x="${108*Math.sin(a)}" y="${-108*Math.cos(a)+4}">${String(i).padStart(2,'0')}</text>`
+  if(i%5)continue;
+  const hour=i/5||12;
+  numbers+=`<text x="${69*Math.sin(a)}" y="${-69*Math.cos(a)+5}">${hour}</text>`;
+  if(!small){
+   const label=hours?(i?hour+12:'00 / 24'):(i?String(i).padStart(2,'0'):'00 / 60');
+   numbers+=`<text class="outer" x="${109*Math.sin(a)}" y="${-109*Math.cos(a)+5}">${label}</text>`
   }
  }
- return `<svg viewBox="${small?'-100 -100 200 200':'-120 -120 240 240'}" class="dial" role="img" aria-label="${readTime(minutes)}">
- <circle r="94" fill="#fffefa" stroke="#197971" stroke-width="4"/>${ticks+numbers}
- <g transform="rotate(${minutes/2})" data-arm="hour"><path d="M0 6V-47" stroke="#283e5c" stroke-width="8" stroke-linecap="round"/><path d="M0 3V-48" stroke="transparent" stroke-width="20"/></g>
- <g transform="rotate(${minutes*6})" data-arm="minute"><path d="M0 11V-77" stroke="#e85e3d" stroke-width="5" stroke-linecap="round"/><path d="M0 0V-80" stroke="transparent" stroke-width="16"/></g>
+ const hourArm=`<g transform="rotate(${minutes/2})" data-arm="hour"><path d="M0 6V-47" stroke="${small?'#283e5c':blue}" stroke-width="9" stroke-linecap="round"/></g>`;
+ const minuteArm=`<g transform="rotate(${minutes*6})" data-arm="minute"><path d="M0 11V-77" stroke="${small?'#e85e3d':orange}" stroke-width="6" stroke-linecap="round"/></g>`;
+ return `<svg viewBox="${small?'-100 -100 200 200':'-124 -124 248 248'}" class="dial" role="img" aria-label="${readTime(minutes)}">
+ ${small?'':'<circle r="122" fill="var(--tint)"/>'}
+ <circle r="94" fill="#fffefa" stroke="${small?'#197971':'var(--hand)'}" stroke-width="4"/>${ticks+numbers}
+ ${hours?minuteArm+hourArm:hourArm+minuteArm}
  <circle r="6" fill="#254054"/><circle r="2.5" fill="white"/></svg>`
 }
-// Objective: Demonstrate time passing through daily events.
-// Expected output: Hands, readout and timeline kept in sync.
-// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
-function teachingClock(){
- let minute=455,unit=60;
- app.innerHTML=nav('Teach time')+`<section class="sheet teaching">${teachingTabs('clock')}
- <div class="teachgrid"><div id="demo">${dial(minute)}</div>
- <div class="controlbox"><h1 id="watch"></h1><strong id="daypart"></strong>
- <div class="tooltabs">${act('Hours','arm','', 'data-hand="720"')+act('Minutes','arm','','data-hand="60"')}</div>
- <p id="turntip"></p>
- <div class="taps">${[-60,-5,-1,1,5,60].map(v=>act((v>0?'+':'−')+elapsedText(Math.abs(v)),'shift','plain','data-shift="'+v+'"')).join('')}</div></div></div>
- <div class="daystrip"><div class="timeends"><span>Midnight</span><b>Noon</b><span>Midnight</span></div>
- <div class="dayrail">${eventTimes.map(([m])=>`<i style="left:${m/14.4}%"></i>`).join('')}<b id="pointer"></b></div>
- <input type="range" min="0" max="1439" step="1" aria-label="Time of day" id="dayline">
- <div class="dayevents">${eventTimes.map(([m,t])=>act(t+'<small>'+time(m,false)+'</small>','jumpTime','event','data-event="'+m+'"')).join('')}</div></div>
- ${link('How long did I sleep?','teach/duration/index.html?sleep=1','text')}</section>`;
- const face=$('#demo svg');
- // Objective: Reflect the current minute and day.
- // Expected output: Updated hands, timeline and day labels.
- // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
- const show=()=>{
-  const m=inDay(minute),d=Math.floor(minute/1440);
-  $('#watch').textContent=time(m);
-  $('#daypart').textContent=(d===0?'Today':d===1?'Tomorrow':d===-1?'Yesterday':Math.abs(d)+' days '+(d>0?'later':'earlier'))+' · '+
-    (eventTimes.find(([v])=>v===m)?.[1]||(m<360||m>=1200?'Night':m<720?'Morning':m<1080?'Afternoon':'Evening'));
-  $('#turntip').textContent=unit===60?'Turn the long red hand. One full turn is 60 minutes.':'Turn the short blue hand. One full turn is 12 hours.';
-  face.setAttribute('aria-label',time(m));
-  $('[data-arm=hour]').setAttribute('transform','rotate('+m/2+')');
-  $('[data-arm=minute]').setAttribute('transform','rotate('+m*6+')');
-  $('#dayline').value=m;$('#dayline').setAttribute('aria-valuetext',time(m));
-  $('#pointer').style.left=(m/14.4)+'%';
-  app.querySelectorAll('[data-event]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.event===m));
-  app.querySelectorAll('[data-hand]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.hand===unit))
- };
- $('#dayline').oninput=e=>{minute+=Number(e.target.value)-inDay(minute);show()};
- app.querySelector('.teaching').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.hand)unit=+b.dataset.hand;
-  if(b.dataset.shift)minute+=+b.dataset.shift;
-  if(b.dataset.event)minute=+b.dataset.event;
-  show()
- };
+// Objective: Show the same instant in the 24-hour system, including before the starting day.
+// Expected output: A zero-padded time from 00:00 through 23:59.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CLOCK
+function clock24(minute){
+ const m=inDay(minute);
+ return [Math.floor(m/60),m%60].map(n=>String(n).padStart(2,'0')).join(':')
+}
+// Objective: Distinguish the days either side of midnight without tying the lesson to a date.
+// Expected output: A child-readable name for any signed day index.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CLOCK
+function clockDay(index){
+ return ['Yesterday','Today','Tomorrow'][index+1]||Math.abs(index)+' days '+(index>0?'later':'earlier')
+}
+// Objective: Keep each endpoint on its original scale during a drag.
+// Expected output: The signed start of that interval, also valid before today.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CLOCK
+function clockOrigin(minute,span,keepEnd){
+ return Math.floor((minute-(keepEnd?1:0))/span)*span
+}
+// Objective: Keep the hour and minute controls independent while sharing one instant.
+// Expected output: The new signed minute after an hour or minute selection on the given scale.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-LINKED
+function clockSelection(hand,value,start,minute){
+ return hand==='hour'?start+value*60+inDay(minute)%60:start+value
+}
+// Objective: Show today between its neighbours and allow travel beyond the three visible days.
+// Expected output: First day in the strip, keeping yesterday, today and tomorrow until we leave them.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-LINKED
+function firstClockDay(day){
+ return day< -1?day:day>1?day-2:-1
+}
+// Objective: Make adjacent days, both halves of each day and the full hour visible together.
+// Expected output: Two labelled, keyboard-accessible time bars and separate step controls.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CLOCK
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Rewritten | NK-20261226-LINKED
+function clockRulers(){
+ return ['hour','minute'].map(hand=>{
+  const hours=hand==='hour',length=hours?72:60;
+  const ticks=Array.from({length:length+1},(_,n)=>{
+   const major=n%(hours?12:5)===0;
+   let label=String(n).padStart(2,'0');
+   if(hours)label=n===0?'00':n===72?'24':n%24?'12':'24 / 00';
+   return `<span style="left:${100*n/length}%" class="tick${major?' major':''}">${major?label:''}</span>`
+  }).join('');
+  const days=hours?`<div class="daynav">${[0,1,2].map(i=>act('','stepDay','','data-day="'+i+'"')).join('')}</div>`:'';
+  const events=hours?[0,1,2].map(day=>eventTimes.filter(([m])=>m>0&&m!==720)
+   .map(([m])=>`<i style="left:${100*(day+m/1440)/3}%"></i>`).join('')).join(''):'';
+  const jumps=hours?[-60,60]:[-5,-1,1,5];
+  return `<section class="timebar ${hand}">
+   <div class="barhead"><b>${hours?'Hours':'Minutes'}</b>
+   <span>${hours?'12 h + 12 h = 24 h':'60 min = 1 hour'}</span>
+   ${jumps.map(v=>act((v>0?'+':'−')+(hours?'1 h':Math.abs(v)),'shift','plain','data-shift="'+v+'" aria-label="'+(v>0?'Add ':'Subtract ')+Math.abs(hours?1:v)+(hours?' hour':Math.abs(v)===1?' minute':' minutes')+'"')).join('')}</div>
+   ${days}
+   <div class="scale">
+    <div class="stripe" aria-hidden="true">${ticks+events}</div>
+    <input id="${hours?'dayline':'minuteline'}" type="range" min="0" max="${length}" step="1" aria-label="${hours?'Hour across three days':'Minutes past the hour'}">
+   </div>
+  </section>`
+ }).join('')
+}
+// Objective: Let each dial move its own hand, even if the hands overlap at midnight.
+// Expected output: Continuous forward or backward turns in one-hour or one-minute steps.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-LINKED
+function turnClock(face,hours,move){
  let drag;
  // Objective: Measure rotation around the dial centre.
  // Expected output: A fraction of a turn or null near the pivot.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Moved | NK-20261226-LINKED
  const angle=e=>{
   const r=face.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
   return Math.hypot(x,y)<r.width*.055?null:Math.atan2(x,-y)/(2*Math.PI)
  };
  face.onpointerdown=e=>{
-  if(drag)return;
-  const arm=e.target.closest('[data-arm]')?.dataset.arm;
-  if(arm)unit=arm==='hour'?720:60;
-  drag={id:e.pointerId,last:angle(e),sum:0,start:minute,unit};
-  face.setPointerCapture(e.pointerId);show()
+  if(drag||!e.isPrimary||e.button!==0)return;
+  drag={id:e.pointerId,last:angle(e),sum:0,steps:0};
+  face.setPointerCapture(e.pointerId)
  };
  face.onpointermove=e=>{
   if(!drag||drag.id!==e.pointerId)return;
   const a=angle(e);
   if(a!==null&&drag.last!==null){
    drag.sum+=((a-drag.last+1.5)%1)-.5;
-   minute=drag.start+Math.round(drag.sum*drag.unit/(drag.unit===720?60:1))*(drag.unit===720?60:1);
-   show()
+   const steps=Math.round(drag.sum*(hours?12:60));
+   if(steps!==drag.steps)move((steps-drag.steps)*(hours?60:1));
+   drag.steps=steps
   }
   drag.last=a
  };
- face.onlostpointercapture=face.onpointercancel=face.onpointerup=e=>{if(drag?.id===e.pointerId)drag=null};
+ face.onlostpointercapture=face.onpointercancel=face.onpointerup=e=>{if(drag?.id===e.pointerId)drag=null}
+}
+// Objective: Demonstrate a shared time on two clocks and across both sides of midnight.
+// Expected output: Synchronized hands, hours, minutes, day labels and equivalent midnight readings.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CLOCK
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Rewritten | NK-20261226-LINKED
+function teachingClock(){
+ let minute=455,first=-1,hourStart=420;
+ app.innerHTML=nav('Teach time')+`<section class="sheet teaching clockroom">${teachingTabs('clock')}
+ <div class="clockpair">
+  <div class="now" role="status" aria-atomic="true">
+   <strong id="daypart"></strong>
+   <h1><span id="watch24"></span> = <span id="watch"></span></h1>
+  </div>
+  ${['hour','minute'].map((hand,i)=>`<div class="face ${hand}" id="${hand}Clock">
+   <b>${i?'Minute hand':'Hour hand'}</b>
+   ${dial(minute,false,hand)}
+   <small>${i?'1 turn = 60 minutes':'1 turn = 12 hours'}</small>
+  </div>`).join('')}
+ </div>
+ <div class="daystrip">
+  ${clockRulers()}
+  <section id="bridge">
+   <div class="crossing">
+    ${act('23:59','edge','plain','data-edge="-1"')}
+    <b>Midnight</b>
+    ${act('00:00','edge','plain','data-edge="0"')}
+   </div>
+   <div class="equation"><span><small id="beforeDay"></small>24:00</span>
+    <b>=</b><span><small id="afterDay"></small>00:00</span><b>=</b><span>12:00 a.m.</span></div>
+  </section>
+ </div>
+ <div class="dayevents">${eventTimes.map(([m,t])=>act(t+'<small>'+clock24(m)+'</small>','jumpTime','event','data-event="'+m+'"')).join('')}</div>
+ ${link('How long did I sleep?','teach/duration/index.html?sleep=1','text')}</section>`;
+ const room=$('.clockroom'),hourBar=$('#dayline'),minuteBar=$('#minuteline');
+ const faces=room.querySelectorAll('.dial');
+ let midnight;
+ // Objective: Show the selected instant in both formats and keep the midnight example on the crossing.
+ // Expected output: Both hands and scales agree, with the active slider anchored until released.
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CLOCK
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-LINKED
+ const show=(activeBar=null)=>{
+  const m=inDay(minute),d=Math.floor(minute/1440),dayName=clockDay(d);
+  if(activeBar!==hourBar)first=firstClockDay(d);
+  if(activeBar!==minuteBar)hourStart=clockOrigin(minute,60,false);
+  midnight=(d+(m===0?0:1))*1440;
+  $('#watch').textContent=time(m);
+  $('#watch24').textContent=clock24(m);
+  $('#daypart').textContent=dayName+' · '+
+    (eventTimes.find(([v])=>v===m)?.[1]||(m<360||m>=1200?'Night':m<720?'Morning':m<1080?'Afternoon':'Evening'));
+  faces.forEach((face,i)=>{
+   face.setAttribute('aria-label',(i?'Minute':'Hour')+' hand, '+dayName+' '+time(m));
+   face.querySelector('[data-arm=hour]').setAttribute('transform','rotate('+m/2+')');
+   face.querySelector('[data-arm=minute]').setAttribute('transform','rotate('+m*6+')')
+  });
+  room.querySelectorAll('[data-day]').forEach((b,i)=>{
+   b.textContent=clockDay(first+i);
+   b.setAttribute('aria-pressed',d===first+i)
+  });
+  hourBar.value=Math.floor(minute/60)-first*24;
+  minuteBar.value=minute-hourStart;
+  for(const bar of [hourBar,minuteBar])bar.setAttribute('aria-valuetext',dayName+' '+clock24(m)+', '+time(m));
+  $('#beforeDay').textContent=clockDay(midnight/1440-1);
+  $('#afterDay').textContent=clockDay(midnight/1440);
+  $('#bridge').classList.toggle('arrived',m===0);
+  room.querySelectorAll('[data-edge]').forEach(b=>{
+   const t=midnight+Number(b.dataset.edge);
+   b.setAttribute('aria-label','Go to '+clockDay(Math.floor(t/1440))+' '+clock24(t));
+   b.setAttribute('aria-pressed',minute===t)
+  });
+  room.querySelectorAll('[data-event]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.event===m))
+ };
+ // Objective: Move either hand across hours and days without discarding the signed date.
+ // Expected output: The new minute reflected on both clocks.
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-LINKED
+ const move=delta=>{minute+=delta;show()};
+ faces.forEach((face,i)=>turnClock(face,i===0,move));
+ hourBar.oninput=()=>{
+  minute=clockSelection('hour',+hourBar.value,first*1440,minute);
+  show(hourBar)
+ };
+ minuteBar.oninput=()=>{
+  minute=clockSelection('minute',+minuteBar.value,hourStart,minute);
+  show(minuteBar)
+ };
+ hourBar.onchange=minuteBar.onchange=()=>show();
+ room.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.shift)return move(Number(b.dataset.shift));
+  if(b.dataset.event)minute=minute-inDay(minute)+Number(b.dataset.event);
+  if(b.dataset.day)minute=(first+Number(b.dataset.day))*1440+inDay(minute);
+  if(b.dataset.edge)minute=midnight+Number(b.dataset.edge);
+  show()
+ };
  show()
 }
 // Build jumps in the direction of travel, landing on hour boundaries before grouping whole hours.
