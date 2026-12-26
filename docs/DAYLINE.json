@@ -1,0 +1,17 @@
+{
+  "change_id": "NK-20261226-DAYLINE",
+  "date_hkt": "2026-12-26",
+  "original_commit": "10764c7",
+  "state": "PREPARED_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "assets/teaching.js",
+    "assets/cave.css",
+    "scripts/clock.test.mjs"
+  ],
+  "verification": {
+    "build": "python3 scripts/build_site.py and git diff --check passed",
+    "node": "node scripts/clock.test.mjs passed, including 2161 minute positions, 37 hour labels and 4320 linked selections",
+    "browser": "Headless WebKit, 320, 390, 820 and 1024 px. Checked both endpoints, both midnights, noon and school button. Physical devices and live site untested."
+  }
+}

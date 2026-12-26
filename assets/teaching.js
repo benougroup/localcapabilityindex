@@ -27,13 +27,84 @@ function schoolActivity(minute){
  if(m>=1200&&m<1260)return [1200,'Homework'];
  return [null,m<720?'Morning':m<1080?'Afternoon':'Evening']
 }
+// The long ruler spans 36 hours. Position everything by signed minutes from today's midnight.
+const schoolStart=-4*60,schoolEnd=1440+8*60;
+// Objective: Locate a minute on the fixed school-day ruler.
+// Expected output: Percentage from the left edge, or null outside the visible interval.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-DAYLINE
+function schoolPosition(minute){
+ if(minute<schoolStart||minute>schoolEnd)return null;
+ return (minute-schoolStart)*100/(schoolEnd-schoolStart)
+}
+// Objective: Relate activities to the same positions as the hour labels.
+// Expected output: Duration bands for known intervals and single points for other events.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-DAYLINE
+function activityBands(){
+ const [,wake,school,,leave,tutorial,finish,shower,dinner,work,done,bed]=eventTimes.map(e=>e[0]);
+ const periods=[
+  [work-1440,done-1440,'study','Homework'],[bed-1440,wake,'sleep','Sleep'],
+  [school,leave,'class','School'],[tutorial,finish,'lesson','Tutorial'],
+  [shower,shower,'bath','Shower'],[dinner,dinner,'meal','Dinner'],
+  [work,done,'study','Homework'],[bed,1440+wake,'sleep','Sleep']
+ ];
+ return periods.map(([start,end,kind,name])=>{
+  const label=`${name} · ${readTime(start)}${start===end?'':' – '+readTime(end)}`;
+  const width=schoolPosition(end)-schoolPosition(start);
+  return `<i class="day-${kind}${width?'':' point'}" style="left:${schoolPosition(start)}%;width:${width}%" title="${label}">${width>10?name:''}</i>`
+ }).join('')
+}
+// Objective: Pair the two hour formats above the child's routine.
+// Expected output: A full-width selectable ruler with grey shoulders and a minute-accurate thumb.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-DAYLINE
+function schoolTimeline(){
+ const labels=Array.from({length:37},(_,i)=>{
+  const minute=schoolStart+i*60,h=inDay(minute)/60;
+  const name=clockDay(Math.floor(minute/1440))+' '+clock24(minute)+', '+readTime(minute);
+  return `<button type="button" data-hour-at="${minute}" aria-label="${name}"
+   class="hour-mark ${i%2?'odd':i%4?'even':'main-tick'}${minute<0||minute>=1440?' muted':''}" style="left:${schoolPosition(minute)}%">
+   <b>${clock24(minute).slice(0,2)}</b><span>${h%12||12}</span></button>`
+ }).join('');
+ return `<div class="school-line">
+  <div class="line-now"><strong id="lineActivity"></strong><span id="lineReading"></span></div>
+  <div class="line-axis">
+   <div class="line-days"><span>Yesterday</span><strong>Today</strong><span>Tomorrow</span></div>
+   <div class="line-key"><b>24-hour</b><span>12-hour</span></div>
+   <div class="line-marks">${labels}</div>
+   <div class="line-halves"><span>p.m.</span><b>a.m.</b><b>p.m.</b><span>a.m.</span></div>
+   <div class="line-track"><div class="line-sky"></div>
+    <input id="schoolLine" type="range" min="${schoolStart}" max="${schoolEnd}" step="1" aria-label="School day from yesterday at 8 p.m. to tomorrow at 8 a.m.">
+   </div>
+   <div class="line-life" aria-hidden="true"><b>My day</b>${activityBands()}</div>
+   <i class="line-pointer"></i>
+  </div>
+ </div>`
+}
+// Objective: Reflect the shared time without wrapping distant days back onto today.
+// Expected output: Updated local reading, selection and marker, hidden when outside the scale.
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-DAYLINE
+function updateTimeline(minute,dayName,activity){
+ const line=$('#schoolLine'),pos=schoolPosition(minute);
+ const label=clock24(minute)+' = '+readTime(minute);
+ $('#lineActivity').textContent=dayName+' · '+activity;
+ $('#lineReading').textContent=label;
+ line.value=minute;
+ line.setAttribute('aria-valuetext',pos===null?'Outside the timeline, '+dayName+' '+label:dayName+' '+label);
+ const axis=line.closest('.line-axis');
+ axis.classList.toggle('off-scale',pos===null);
+ axis.style.setProperty('--at',(pos??0)+'%');
+ const hour=minute-inDay(minute)%60;
+ axis.querySelector('[aria-pressed=true]')?.removeAttribute('aria-pressed');
+ if(pos!==null)axis.querySelector('[data-hour-at="'+hour+'"]')?.setAttribute('aria-pressed','true')
+}
 // Objective: Compare 24-hour and 12-hour times at each step of the daily routine.
 // Expected output: One button per event, including the ends of tutorial and homework.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-ROUTINE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-DAYLINE
 function routinePanel(){
  return `<section class="routine" id="routine" aria-labelledby="routineTitle">
  <div class="routineTop"><h2 id="routineTitle" tabindex="-1">My school day</h2>
  ${link('How long did I sleep?','teach/duration/index.html?sleep=1','text')}</div>
+ ${schoolTimeline()}
  <div class="dayevents">${eventTimes.map(([m,t])=>act(
   `<b>${t}</b><span>${clock24(m)}</span><small>${time(m)}</small>`,
   'jumpTime','routineEvent','data-event="'+m+'"')).join('')}</div></section>`
@@ -169,6 +240,7 @@ function turnClock(face,hours,move){
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CLOCK
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Rewritten | NK-20261226-LINKED
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ROUTINE
+// Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-DAYLINE
 function teachingClock(){
  let minute=455,first,hourStart;
  app.innerHTML=nav('Teach time')+`<section class="sheet teaching clockroom">${teachingTabs('clock')}
@@ -211,6 +283,7 @@ function teachingClock(){
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CLOCK
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-LINKED
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ROUTINE
+ // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-DAYLINE
  const show=(activeBar=null)=>{
   const m=inDay(minute),d=Math.floor(minute/1440),dayName=clockDay(d);
   if(activeBar!==hourBar)first=firstClockDay(d);
@@ -219,6 +292,7 @@ function teachingClock(){
   $('#watch').textContent=time(m);
   $('#watch24').textContent=clock24(m);
   const [activeTime,activity]=schoolActivity(m);
+  updateTimeline(minute,dayName,activity);
   $('#whichDay').textContent=dayName;
   $('#activity').textContent=activity;
   faces.forEach((face,i)=>{
@@ -251,6 +325,7 @@ function teachingClock(){
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-LINKED
  const move=delta=>{minute+=delta;show()};
  faces.forEach((face,i)=>turnClock(face,i===0,move));
+ $('#schoolLine').oninput=e=>{minute=Number(e.target.value);show()};
  hourBar.oninput=()=>{
   minute=clockSelection('hour',+hourBar.value,first*1440,minute);
   show(hourBar)
@@ -271,6 +346,7 @@ function teachingClock(){
    return $('#routine').scrollIntoView({block:'start'})
   }
   if(b.dataset.shift)return move(Number(b.dataset.shift));
+  if(b.dataset.hourAt!==undefined)minute=Number(b.dataset.hourAt);
   if(b.dataset.event)minute=minute-inDay(minute)+Number(b.dataset.event);
   if(b.dataset.day)minute=(first+Number(b.dataset.day))*1440+inDay(minute);
   if(b.dataset.edge)minute=midnight+Number(b.dataset.edge);

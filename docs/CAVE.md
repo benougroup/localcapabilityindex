@@ -20,6 +20,12 @@ Tap **23:59** and then **+1** under Minutes. The end of one day at 24:00 is the 
 
 Tap the current activity to find **My school day**. Each button shows both time formats and sets both clocks on the chosen day. Wake-up is at 07:35, school runs from 08:30 to 15:00, and tutorial from 16:00 to 17:00. Shower is at 18:00, dinner around 19:00, homework from 20:00 to 21:00 and bedtime at 22:00. The sleep example still spans 9 hours and 35 minutes.
 
+### One school day · NK-20261226-DAYLINE
+
+The small hour bar covers three whole days. To compare the two ways of telling time, **My school day** adds a full-width view from yesterday at 20:00 to tomorrow at 08:00. Today occupies the middle 24 hours. Grey areas show the four hours before today and the eight hours after. Each printed hour pairs its 24-hour and 12-hour numbers. Narrow screens show fewer labels over the same time span.
+
+Pick an hour or move the marker to set the linked clocks. The activity strip shows the length of sleep, school, tutorial and homework, with separate markers for shower and dinner. Use the activity buttons underneath for exact times on the selected day. The detailed view stays fixed when the clocks go outside it. The [change record](DAYLINE.json) lists checks and sources. Restore those files from 10764c7 to remove this view. No save data changes.
+
 Run `node scripts/clock.test.mjs` to check time conversion, both scales and the activity times. The linked clock replaces the separate scale tabs from NK-20261226-CLOCK. The angle helper in `assets/teaching.js` moved from `teachingClock` to `turnClock`.
 
 ## Mini Games

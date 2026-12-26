@@ -2,6 +2,7 @@
  * Expected output: A failing assertion for a wrong time, boundary, activity or control.
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CLOCK
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ROUTINE
+ * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-DAYLINE
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -62,4 +63,12 @@ for(const [minute,activity] of [
 ]){
  for(const offset of [-1440,0,1440])assert.equal(schoolActivity(minute+offset)[1],activity);
 }
-console.log('PASS · Linked clocks, 4,320 minute selections, both bars and school-day activities.');
+const {schoolPosition,schoolTimeline}=clock;
+for(const m of [-241,1921])assert.equal(schoolPosition(m),null);
+for(let m=-240;m<=1920;m++)assert.ok(Math.abs(schoolPosition(m)-(m+240)/21.6)<1e-10);
+const ruler=schoolTimeline();
+assert.deepEqual([...ruler.matchAll(/data-hour-at="(-?\d+)"/g)].map(m=>+m[1]),Array.from({length:37},(_,i)=>60*(i-4)));
+assert.match(ruler,/Today 00:00, 12:00 a.m./);
+assert.match(ruler,/Today 12:00, 12:00 p.m./);
+assert.match(ruler,/Tomorrow 00:00, 12:00 a.m./);
+console.log('PASS · 36-hour timeline, linked clocks, 4,320 minute selections, both bars and school-day activities.');
