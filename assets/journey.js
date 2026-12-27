@@ -63,11 +63,12 @@ function trailLink(t,resume=false){
  const l=(resume&&last)||chapter.levels.find(l=>!data.stars.includes(l.id))||chapter.levels[0];
  return storyPath(l.id)
 }
-// Objective: Link both clock demonstrations.
+// Objective: Link the three clock demonstrations.
 // Expected output: Teacher navigation markup.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-PAST
 function teachingMenu(){
- return '<h2>Teach time</h2>'+row('My day','Turn the hands and explore a day',badge('clock'),'teach/clock/index.html')+row('Time jumps','Start, finish and duration',badge('clock'),'teach/duration/index.html')
+ return '<h2>Teach time</h2>'+row('My day','Turn the hands and explore a day',badge('clock'),'teach/clock/index.html')+row('Time jumps','Start, finish and duration',badge('clock'),'teach/duration/index.html')+row('Past &amp; to','Say the time in words',badge('clock'),'teach/words/index.html')
 }
 // Objective: Expose all standalone games from the stage list.
 // Expected output: A link to the game picker.

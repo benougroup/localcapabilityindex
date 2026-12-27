@@ -1,0 +1,17 @@
+{
+  "change_id": "NK-20261227-HOURFIRST",
+  "date_hkt": "2026-12-27",
+  "original_commit": "cdb51dc",
+  "state": "PREPARED_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "assets/teaching.js",
+    "assets/cave.css",
+    "scripts/clock.test.mjs"
+  ],
+  "verification": {
+    "build": "python3 scripts/build_site.py and git diff --check passed",
+    "node": "node scripts/clock.test.mjs passed. 14,410 intervals checked in both directions, including the 10:45 example and midnight.",
+    "browser": "Local WebKit at 320, 390, 768 and 1024 px. Both methods and the 11:45 marker checked, including colour split alignment. Also checked reverse and overnight jumps, 0, 30, 60 and 1440 minutes. Physical devices and live domain untested."
+  }
+}

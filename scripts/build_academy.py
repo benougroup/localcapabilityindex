@@ -1,7 +1,7 @@
 """Generate lightweight entry points for the shared touch player."""
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-pages = {'teach/clock':'My day', 'teach/duration':'Time jumps', 'games/trail':'Cave games',
+pages = {'teach/clock':'My day', 'teach/duration':'Time jumps', 'teach/words':'Past and to', 'games/trail':'Cave games',
          'learn/humanities':'Humanities', 'learn/science':'New Science', '': 'Learning Quest', 'stages': 'Choose a stage', 'learn/time': 'Time',
          'learn/equations': 'Equations', 'learn/english': 'English',
          'questions': 'Questions', 'quizzes': 'Quizzes', 'play': 'Play',
@@ -39,4 +39,3 @@ for slug, title in pages.items():
 <script src="assets/academy.js"></script>
 </body></html>
 """, encoding='utf-8')
-

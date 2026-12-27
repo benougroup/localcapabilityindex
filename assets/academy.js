@@ -61,11 +61,13 @@ document.addEventListener('click',e=>{
 // Objective: Select the activity from the generated page identifier.
 // Expected output: One active page, including standalone games and teaching tools.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-PAST
 function boot(){
  switch(page){
  case '':return home();
  case 'teach/clock':return teachingClock();
  case 'teach/duration':return durationPage();
+ case 'teach/words':return wordClock();
  case 'games/trail':return startArcade();
  case 'stages':return stages();
  case 'progress':return progress();

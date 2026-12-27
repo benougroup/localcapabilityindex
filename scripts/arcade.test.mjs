@@ -2,6 +2,7 @@
  * Expected output: A nonzero exit for an invalid move, countdown or generated board.
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
+ * Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-RIVALS
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -98,10 +99,13 @@ for(let table=0;table<=10;table++){
   assert.deepEqual(card.options,order);
  }
 }
-const {newSnake,steerSnake,advanceSnake,placeSnakeWords,meadowPoint,moveRivals,snakeWordAt}=context;
+const {newSnake,steerSnake,advanceSnake,placeSnakeWords,meadowPoint,planRivals,snakeWordAt}=context;
 for(const card of context.wordCards()){
  context.snakeChoices(card);
- assert.equal(new Set(card.options).size,2);
+ assert.equal(new Set(card.options).size,3);
+ card.options=[card.key,card.options.find(w=>w!==card.key)];
+ context.snakeChoices(card);
+ assert.equal(new Set(card.options).size,3);
  assert.ok(card.options.includes(card.key));
 }
 const demo=newSnake(0);
@@ -123,21 +127,36 @@ assert.equal(demo.heading,1);
 advanceSnake(demo,0);
 assert.equal(demo.heading,2);
 
-// Try both forks across all ten prompts, with the live opponents and hazards.
+// Check every bubble's answer index and wrap edges independently of the moving rivals.
+for(let d=0;d<4;d++)for(let index=0;index<6;index++){
+ const s=newSnake(0);
+ s.heading=d;s.rivals=[];s.hazards=[];
+ s.body=[[0,0]];
+ placeSnakeWords(s);
+ assert.equal(new Set(s.food.map(p=>p.join(','))).size,6);
+ assert.deepEqual([...s.picks].sort(),[0,0,1,1,2,2]);
+ for(const side of [0,1])assert.equal(new Set(s.picks.filter((_,i)=>i%2===side)).size,3);
+ const [x,y]=s.food[index];
+ s.heading=0;s.body=[meadowPoint([x,y],0,2)];
+ const result=advanceSnake(s,s.picks[index]);
+ assert.equal(result.word,s.picks[index]);
+ assert.equal(s.body.length,2);
+}
+// Try both front approaches over ten consecutive prompts, with the fixed hazards.
 for(let pattern=0;pattern<1024;pattern++){
- const player=newSnake(0);
+ const player=newSnake(0);player.rivals=[];
  for(let i=0;i<10;i++){
   const pick=(pattern>>i)&1;
   placeSnakeWords(player);
-  assert.equal(player.food.length,2);
+  assert.equal(player.food.length,6);
   let result;
   for(let step=1;step<=10;step++){
    if(step===8)steerSnake(player,(player.heading+(pick?3:1))%4);
-   result=advanceSnake(player,pick);
+   result=advanceSnake(player,player.picks[pick]);
    assert.equal(result.impact,'','Blocked path in round '+pattern+' step '+i);
    if(result.word>=0)break
   }
-  assert.equal(result.word,pick);
+  assert.equal(result.word,player.picks[pick]);
   assert.equal(player.body.length,8+i);
  }
 }
@@ -158,13 +177,23 @@ assert.equal(hurt.grace,6);
 assert.equal(advanceSnake(hurt,0).impact,'');
 assert.equal(hurt.body.length,7);
 const cut=newSnake(0);
-cut.rivals=[{body:[[25,27],[26,27]],heading:3}];
-assert.equal(moveRivals(cut),true);
+cut.rivals=[{body:[[25,27],[26,27]],heading:3,plan:{next:[24,27],heading:3}}];
+assert.ok(advanceSnake(cut,0).defeated);
 assert.equal(cut.shield,true);
 assert.ok(cut.rivals[0].respawn);
-cut.hazards=[{at:[24,23],type:'rock'}];
+cut.hazards=[{at:[24,22],type:'rock'}];
 assert.equal(advanceSnake(cut,0).impact,'Blocked');
 assert.equal(cut.shield,false);
+const attack=newSnake(0);
+attack.rivals=[{body:[[25,23],[26,23]],heading:3}];
+planRivals(attack);
+assert.ok(!attack.rivals[0].plan);
+attack.clear=0;
+planRivals(attack);
+assert.equal(attack.rivals[0].plan.distance,0);
+assert.equal(advanceSnake(attack,0).impact,'Rival');
+assert.equal(attack.grace,6);
+assert.ok(attack.rivals[0].respawn);
 const collision=newSnake(0);
 collision.body=[[5,5],[5,6],[4,6],[4,5],[4,4],[5,4],[6,4]];
 collision.hazards=[];

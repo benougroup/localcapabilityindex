@@ -1,5 +1,5 @@
 'use strict';
-// The wizard uses all three options. Snake keeps the key and one distractor.
+// The wizard and Word Snake use all three choices.
 const wordPairs=[
  ['She ___ a red kite.','has','have','is','One girl has a kite.'],
  ['The kittens ___ home.','run','runs','is','The kittens are “they”. They run.'],
@@ -129,6 +129,7 @@ function miniGames(){
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-SEVEN
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-RIVALS
 function startArcade(){
  if(!params.has('game'))return miniGames();
  const standalone=miniShelf.find(g=>g.id===params.get('game'));
@@ -179,7 +180,7 @@ function startArcade(){
   };
   animation=requestAnimationFrame(frame)
  };
- const instructions=isSnake?'Pop the bubble with the missing word. Missed it? It comes back! Dodge rocks and bombs. If another snake hits your tail, you get a shield.':shooter?'Find the answer on a star. Shoot it before it hits your kitty! A miss costs one heart.':'Get one answer right. Pick a kitty to cast a spell. Six spells bring back the sun!';
+ const instructions=isSnake?'Find the missing word. Each word floats in two bubbles. Eat either one! Dodge bombs, rocks and rival snakes. Let a rival hit your tail to win a shield.':shooter?'Find the answer on a star. Shoot it before it hits your kitty! A miss costs one heart.':'Get one answer right. Pick a kitty to cast a spell. Six spells bring back the sun!';
  // Objective: Explain timing and controls before play.
  // Expected output: Settings and a choice to start or resume.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
@@ -208,6 +209,7 @@ function startArcade(){
  // Expected output: One turn per cell, shield or heart loss on impact and one grade per word.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
+ // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-RIVALS
  const snakeMove=elapsed=>{
   const steps=elapsed/snakeStep;
   while(cells<Math.floor(steps)){
@@ -220,6 +222,9 @@ function startArcade(){
    }
    if(impact||defeated){
     const hurt=impact&&impact!=='Blocked';
+    if(hurt&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     $('.snakeboard').animate([{boxShadow:'inset 0 0 42px 12px #ff5351'},{boxShadow:'inset 0 0 0 transparent'}],{duration:480})
+    }
     if(hurt){
      run.hearts--;
      $('.hearts').outerHTML=patrolHearts(run.hearts);storeRun()
@@ -237,11 +242,12 @@ function startArcade(){
    if(word>=0){
     if(q.options[word]===q.key)$('#tail').insertAdjacentHTML('beforeend','<i class="segment"></i>');
     drawSnake(0);
-    app.querySelectorAll('.food')[word].hidden=true;
+    popSnakeWords();
     return answer(word)
    }
    if(passedWords(snake)){
-    placeSnakeWords(snake);
+    popSnakeWords();
+    placeSnakeWords(snake,q.options.length);
     drawSnake(0,q.options)
    }
   }
@@ -272,6 +278,7 @@ function startArcade(){
  // Expected output: An updated board and timer, keeping the live snake field between bubbles.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
+ // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-RIVALS
  const play=(keepField=false)=>{
   stop();q=run.questions[run.pos];lane=1;locked=false;wrong='';
   const left=total-run.pos;
@@ -280,7 +287,7 @@ function startArcade(){
   if(isSnake){
    snakeChoices(q);
    if(!keepField)snake=newSnake(run.pos);
-   placeSnakeWords(snake);
+   placeSnakeWords(snake,q.options.length);
    cells=0;noticeUntil=keepField?1800:0;
    storeRun();
    if(keepField){
@@ -347,7 +354,9 @@ function startArcade(){
  // Expected output: Recorded result, hint or success transition.
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
  // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ARCADE
+ // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-RIVALS
  const answer=i=>{
+  if(isSnake&&i<0)popSnakeWords();
   stop();locked=true;const ok=q.options[i]===q.key;
   chime(ok);
   data.attempts.push({type:'check',level:t.name,prompt:q.prompt,answer:q.options[i]??'Time ran out',ok,help:run.tries>0,repeat:data.attempts.some(a=>a.prompt===q.prompt),when:Date.now()});

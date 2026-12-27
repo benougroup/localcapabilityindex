@@ -109,11 +109,12 @@ function routinePanel(){
   `<b>${t}</b><span>${clock24(m)}</span><small>${time(m)}</small>`,
   'jumpTime','routineEvent','data-event="'+m+'"')).join('')}</div></section>`
 }
-// Objective: Switch between the free clock and duration.
+// Objective: Switch between the three teaching clocks.
 // Expected output: Links with the current page marked.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-PAST
 function teachingTabs(which){
- return `<nav class="tooltabs">${[['clock','My day'],['duration','Time jumps']].map(([id,t])=>`<a href="teach/${id}/index.html" ${which===id?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`
+ return `<nav class="tooltabs">${[['clock','My day'],['duration','Time jumps'],['words','Past &amp; to']].map(([id,t])=>`<a href="teach/${id}/index.html" ${which===id?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`
 }
 // Objective: Draw a clock with the movable hand in front and a colour-matched scale.
 // Expected output: Linked teaching faces or the small, unlabelled outer rim for Time jumps.
@@ -418,13 +419,46 @@ function jumpGroups(amounts){
  const whole=amounts.reduce((sum,n)=>sum+(n%60===0?n/60:0),0);
  return {pieces,minutes,whole,extra:Math.floor(minutes/60),left:minutes%60}
 }
+// Objective: Express a duration in whole hours followed by any minutes.
+// Expected output: An equation term for each non-empty part.
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-HOURFIRST
+function jumpTerms(span){
+ const hours=Math.floor(span/60),minutes=span%60;
+ return [hours?hours+(hours===1?' hour':' hours'):'',minutes||!hours?minutes+' min':''].filter(Boolean)
+}
+// Objective: Jump by whole hours without changing the minute reading, then use the remaining minutes.
+// Expected output: Signed clock times in the order of travel, including midnight crossings.
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-HOURFIRST
+function hoursFirst(start,end,back){
+ const from=back?end:start,to=back?start:end;
+ const middle=from+Math.trunc((to-from)/60)*60;
+ return [...new Set([from,middle,to])]
+}
+// Objective: Pair the clocks with the hours-first method in the direction of travel.
+// Expected output: Clock labels separated by arrows with durations, keeping both days explicit across midnight.
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-HOURFIRST
+function hourRoute(start,end,back){
+ const stops=hoursFirst(start,end,back);
+ if(stops.length<2)return '';
+ const overnight=Math.floor(start/1440)!==Math.floor(end/1440);
+ const items=stops.map((at,i)=>{
+  const n=i?Math.abs(at-stops[i-1]):0;
+  const arrow=n?`<span class="route-step ${n%60?'piece':'whole'}">
+    <b>${back?'−':'+'}${jumpTerms(n)[0]}</b><i aria-hidden="true"></i></span>`:'';
+  return arrow+`<span class="route-time">${clock24(at)}${overnight?`<small>${jumpDay(at)}</small>`:''}</span>`
+ });
+ const share=100*Math.abs(stops[1]-stops[0])/(end-start);
+ return `<div style="--share:${share}%" class="hour-route${back?' going-back':''}">${items.join('')}</div>`
+}
 // Objective: Compare minute jumps against one hour, then show the whole trip in equal hour units.
 // Expected output: Two aligned strips for regrouping and a proportional duration strip.
 // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-CARRY
-function minutePicture(amounts,mode){
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-HOURFIRST
+function minutePicture(amounts,mode,start){
  const {pieces,minutes,whole,extra,left}=jumpGroups(amounts);
  const total=whole*60+minutes;
  if(!total)return '';
+ const back=mode==='start';
  const regroup=mode==='length'&&minutes>0;
  const scale=Math.max(60,minutes);
  const need=60-(pieces[0]||0);
@@ -438,16 +472,18 @@ function minutePicture(amounts,mode){
   <h2>${pieces.join(' min + ')} min${pieces.length>1?' = '+minutes+' min':''}</h2>
   <div class="minute-pair" style="--cut:${6000/scale}%">
    <div class="time-strip" aria-hidden="true">${pieces.map((n,i)=>part(n,scale,i?'second-bit':'first-bit',n+' min')).join('')}${extra?`<i class="fill-gap" style="width:${100*need/scale}%"></i>`:''}</div>
-   <div class="time-strip" aria-hidden="true">${extra?part(60,scale,'new-hour','60 min = 1 h'):''}${part(left,scale,'second-bit',left+' min')}</div>
+   <div class="time-strip" aria-hidden="true">${extra?part(60,scale,'new-hour','60 min = 1 h'):''}${part(left,scale,'minute-result',left+' min')}</div>
   </div>
   <small>${tip}</small>
  </div>`:'';
- const fullScale=Math.max(total,60);
+ const fullScale=total;
  const hours=Array.from({length:whole+extra},(_,i)=>part(60,fullScale,regroup&&i===whole?'new-hour':'old-hour','1 h')).join('');
  return `<section class="time-picture" aria-label="Minutes and hours">${minuteBars}
-  <div class="total-demo"><h2>All ${total} min${total>=60?' = '+elapsedText(total):''}</h2>
-   <div class="time-strip" aria-hidden="true">${hours}${part(left,fullScale,'second-bit',left+' min')}</div>
-   <small>${regroup&&extra?'Yellow adds 1 hour. ':total>=60?'Each blue block is 1 hour. ':''}${left?`Orange shows ${left} min.`:''}</small>
+  <div class="total-demo">
+   <h2>${total>=60?'Hours first':'Minutes only'}</h2>
+   ${hourRoute(start,start+total,back)}
+   <div class="time-strip${back?' going-back':''}" aria-hidden="true">${hours}${part(left,fullScale,'minute-result',left+' min')}</div>
+   <small>All ${total} min${total>=60?' = '+elapsedText(total):''}${regroup&&extra?' · Stripes show the extra hour.':''}</small>
   </div></section>`
 }
 // Objective: Count on from the starting clock and regroup a full 60 minutes.
@@ -515,9 +551,10 @@ function jumpWorking(mode,example){
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
 // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Rewritten | NK-20261227-JUMPS
 // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-CARRY
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-HOURFIRST
 function durationPage(){
  const sleep=params.has('sleep');
- let mode=sleep?'length':'end',start=sleep?1320:705,end=sleep?455:795,span=sleep?575:90;
+ let mode=sleep?'length':'end',start=sleep?1320:645,end=sleep?455:735,span=sleep?575:90;
  const modes={end:'Add time',start:'Take away',length:'Time between'};
  app.innerHTML=nav('Teach time')+`<section class="sheet teaching jump-room">${teachingTabs('duration')}
   <div class="tooltabs jump-modes">${Object.entries(modes).map(([id,label])=>act(label,'solve','','data-mode="'+id+'"')).join('')}</div>
@@ -537,13 +574,14 @@ function durationPage(){
   </div>
   <label id="overnight" hidden><input type="checkbox"> Finish the next day</label>
   <div id="pathwork" aria-live="polite" aria-atomic="true"></div>
-  <div class="jump-examples">${act('55 + 35 min','carry','plain')+act('Add 90 min','add90','plain')+act('Take away 90 min','minus90','plain')+act('Sleep example','sleep','plain')+act('Cross the hour','cross','plain')}</div>
+  <div class="jump-examples">${act('55 + 35 min','carry','plain')+act('10:45 + 90 min','add90','plain')+act('Take away 90 min','minus90','plain')+act('Sleep example','sleep','plain')+act('Cross the hour','cross','plain')}</div>
  </section>`;
  const room=$('.jump-room');
  // Objective: Refresh the example without replacing the focused controls.
  // Expected output: Updated selectors, clock readings, number line, equation and working.
  // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-JUMPS
  // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-CARRY
+ // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-HOURFIRST
  const render=(editing=null)=>{
   const ex=jumpExample(mode,start,end,span);
   span=ex.span;start=inDay(ex.start);end=inDay(ex.end);
@@ -567,8 +605,8 @@ function durationPage(){
   $('#overnight input').checked=span===1440;
   const first=clock24(start),last=clock24(end);
   const finish=last+(ex.end>=1440?' tomorrow':''),begin=first+(ex.start<0?' yesterday':'');
-  const eq=mode==='end'?`${first} + ${span} min = ${finish}`:
-   mode==='start'?`${last} − ${span} min = ${begin}`:`${finish} − ${first} = ${elapsedText(span)}`;
+  const eq=mode==='end'?`${first} + ${jumpTerms(span).join(' + ')} = ${finish}`:
+   mode==='start'?`${last} − ${jumpTerms(span).join(' − ')} = ${begin}`:`${finish} − ${first} = ${elapsedText(span)}`;
   const back=mode==='start';
   const points=timeJumps(ex.start,ex.end);
   const amounts=points.slice(1).map((v,i)=>v-points[i]);
@@ -581,7 +619,7 @@ function durationPage(){
    ${night?'<small class="night-note">Midnight · 24:00 = 00:00 = 12:00 a.m.</small>':''}
    ${note?`<small>${note}</small>`:''}</div>
    ${mode==='length'?elapsedWorking(amounts):jumpWorking(mode,ex)}
-   ${minutePicture(amounts,mode)}`
+   ${minutePicture(amounts,mode,ex.start)}`
  };
  room.onchange=e=>{
   const el=e.target;
@@ -608,11 +646,95 @@ function durationPage(){
    case 'sleep':mode='length';start=1320;end=455;break;
    case 'cross':mode='length';start=585;end=610;break;
    case 'carry':mode='length';start=785;end=995;break;
-   case 'add90':mode='end';start=705;span=90;break;
+   case 'add90':mode='end';start=645;span=90;break;
    case 'minus90':mode='start';end=795;span=90;break;
    default:return
   }
   render()
  };
  render()
+}
+
+// Objective: Name the numbers used when saying the time.
+// Expected output: Lower-case words from one to thirty.
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-PAST
+function clockNumber(n){
+ const words=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+ return n===30?'thirty':n>20?'twenty-'+words[n-20]:words[n]
+}
+// Objective: Choose the hour we name and count the shorter arc to or from twelve.
+// Expected output: The spoken phrase, counted minutes, hour and direction.
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-PAST
+function clockPhrase(minute){
+ const m=inDay(minute),mark=m%60,to=mark>30,count=to?60-mark:mark;
+ const hour=(Math.floor(m/60)+Number(to))%12||12;
+ const lead=count===15?'a quarter':count===30?'half':clockNumber(count)+(count===1?' minute':' minutes');
+ const phrase=count?lead+(to?' to ':' past ')+clockNumber(hour):clockNumber(hour)+' o’clock';
+ return {phrase,count,hour,to,mark}
+}
+// Objective: Teach spoken time from the minute hand and the named hour.
+// Expected output: A draggable clock, its reading and a live worked explanation.
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-PAST
+function wordClock(){
+ let minute=72;
+ const examples=[[0,'O’clock'],[12,'12 past'],[15,'Quarter past'],[30,'Half past'],[45,'Quarter to'],[48,'12 to']];
+ app.innerHTML=nav('Teach time')+`<section class="sheet teaching word-room">${teachingTabs('words')}
+  <div class="say-grid">
+   <div class="say-face"><div id="spokenDial">${dial(minute,false,'minute')}</div>
+    <small>Turn the long hand or tap a minute.</small>
+   </div>
+   <div class="say-body">
+    <div class="say-card" role="status" aria-atomic="true">
+     <b id="say-digital"></b><h1 id="say-phrase"></h1>
+     <div id="say-rule"></div><p id="say-help"></p>
+    </div>
+    <div class="say-steps">${[-60,-1,1,60].map(n=>act((n<0?'−':'+')+(Math.abs(n)===60?'1 hour':'1 min'),'wordStep','plain','data-change="'+n+'"')).join('')}</div>
+    <div class="say-picks">${examples.map(([m,name])=>act(name,'wordMark','plain','data-mark="'+m+'"')).join('')}</div>
+   </div>
+  </div></section>`;
+ const room=$('.word-room'),face=$('#spokenDial svg');
+ face.querySelectorAll('.outer').forEach(el=>{const n=+el.dataset.number;el.textContent=Math.min(n,60-n)});
+ face.querySelector('circle:nth-of-type(2)').insertAdjacentHTML('afterend','<path class="say-sector"/><path class="say-arc"/>');
+ // Objective: Update the words and coloured arc together.
+ // Expected output: The current hour for past, the next for to, and no arc on the hour.
+ // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-PAST
+ const show=()=>{
+  const {phrase,count,hour,to,mark}=clockPhrase(minute);
+  room.classList.toggle('towards',to);
+  $('#say-digital').textContent=time(minute,false);
+  $('#say-phrase').textContent='It’s '+phrase+'.';
+  $('#say-rule').textContent=!count?'On the hour':to?'To · next hour':'Past · this hour';
+  const unit=count===1?'minute':'minutes';
+  $('#say-help').textContent=!count?'The long hand points to 12. Read the short hand.':
+   (count===15?'A quarter is 15 minutes. ':count===30?'Half an hour is 30 minutes. ':'')+
+   (to?`Count from the long hand to 12. ${count} ${unit} until ${clockNumber(hour)}.`:`Count from 12 to the long hand. ${count} ${unit} after ${clockNumber(hour)}.`);
+  face.setAttribute('aria-label',phrase);
+  face.querySelector('[data-arm=hour]').setAttribute('transform','rotate('+minute/2+')');
+  face.querySelector('[data-arm=minute]').setAttribute('transform','rotate('+mark*6+')');
+  face.querySelectorAll('text').forEach((el,i)=>el.classList.toggle('say-hit',i%2?count>0&&+el.dataset.number===mark:+el.textContent===hour));
+  const angle=mark*Math.PI/30;
+  const point=84*Math.sin(angle)+' '+(-84*Math.cos(angle));
+  const arc=to?`M${point} A84 84 0 0 1 0 -84`:`M0 -84 A84 84 0 0 1 ${point}`;
+  face.querySelector('.say-sector').setAttribute('d',count?arc+' L0 0Z':'');
+  face.querySelector('.say-arc').setAttribute('d',count?arc:'');
+  room.querySelectorAll('[data-mark]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mark===mark))
+ };
+ let tapped=false;
+ face.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)tapped=true});
+ turnClock(face,false,n=>{tapped=false;minute=inDay(minute+n);show()});
+ face.addEventListener('pointerup',e=>{
+  if(!tapped||!e.isPrimary)return;
+  tapped=false;
+  const r=face.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+  if(Math.hypot(x,y)<r.width*.18)return;
+  const mark=(Math.round(Math.atan2(x,-y)*30/Math.PI)+60)%60;
+  minute=minute-minute%60+mark;show()
+ });
+ room.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.change)minute=inDay(minute+Number(b.dataset.change));
+  if(b.dataset.mark!==undefined)minute=minute-minute%60+Number(b.dataset.mark);
+  show()
+ };
+ show()
 }

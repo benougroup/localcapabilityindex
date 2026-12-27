@@ -5,6 +5,8 @@
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-DAYLINE
  * Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-JUMPS
  * Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-CARRY
+ * Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-HOURFIRST
+ * Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-PAST
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,6 +17,18 @@ vm.runInContext(fs.readFileSync(new URL('../assets/lessons.js',import.meta.url),
 vm.runInContext(fs.readFileSync(new URL('../assets/teaching.js',import.meta.url),'utf8'),clock);
 const {clock24,clockDay,clockOrigin,clockRulers,firstClockDay,clockSelection,schoolActivity,dial}=clock;
 
+for(const [minute,spoken] of [
+ [0,'twelve o’clock'],[1,'one minute past twelve'],[72,'twelve minutes past one'],
+ [75,'a quarter past one'],[90,'half past one'],[91,'twenty-nine minutes to two'],
+ [105,'a quarter to two'],[108,'twelve minutes to two'],[719,'one minute to twelve'],
+ [720,'twelve o’clock'],[765,'a quarter to one'],[1439,'one minute to twelve'],
+ [1440,'twelve o’clock'],[-1,'one minute to twelve']
+])assert.equal(clock.clockPhrase(minute).phrase,spoken);
+for(let minute=0;minute<1440;minute++){
+ const {count,hour,to}=clock.clockPhrase(minute);
+ assert.ok(count>=0&&count<=30&&hour>=1&&hour<=12);
+ assert.equal((hour*60+(to?-count:count))%720,minute%720);
+}
 for(const [minute,day,reading] of [
  [-1440,'Yesterday','00:00'],[-1,'Yesterday','23:59'],[0,'Today','00:00'],
  [455,'Today','07:35'],[479,'Today','07:59'],[480,'Today','08:00'],
@@ -93,6 +107,14 @@ for(const start of [0,5,59,60,455,705,720,795,1320,1439]){
    assert.equal(mode==='length'?result:result%1440,mode==='end'?end:mode==='start'?start:span);
    assert.ok(ex.mins>=0&&ex.mins<60);
   }
+  for(const back of [false,true]){
+   const route=clock.hoursFirst(start,start+span,back);
+   const from=back?start+span:start;
+   assert.equal(route[0],from);
+   assert.equal(route.at(-1),back?start:start+span);
+   if(span>=60)assert.equal(route[1],from+(back?-1:1)*60*Math.floor(span/60));
+   assert.equal(route.length,1+Number(span>=60)+Number(span%60!==0));
+  }
   const jumps=[...timeJumps(start,start+span)];
   const group=clock.jumpGroups(jumps.slice(1).map((v,i)=>v-jumps[i]));
   assert.equal(group.whole+group.extra,Math.floor(span/60));
@@ -117,11 +139,25 @@ assert.doesNotMatch(clock.elapsedWorking([55,120,4]),/carry-hour/);
 assert.match(clock.elapsedWorking([55,120,5]),/60 min = 1 h/);
 console.log('PASS · the timeline and carried minutes agree for all 14,410 durations.');
 
-const picture=clock.minutePicture([55,120,35],'length');
+const picture=clock.minutePicture([55,120,35],'length',785);
 assert.match(picture,/Take 5 min/);
 assert.match(picture,/All 210 min = 3 h 30 min/);
 assert.equal(picture.match(/class="old-hour"/g).length,2);
 assert.equal(picture.match(/class="new-hour"/g).length,2);
-assert.match(clock.minutePicture([55,5],'length'),/60 min = 1 h/);
-assert.doesNotMatch(clock.minutePicture([55,4],'length'),/class="new-hour"/);
-assert.equal(clock.minutePicture([],'length'),'');
+assert.match(clock.minutePicture([55,5],'length',785),/60 min = 1 h/);
+assert.doesNotMatch(clock.minutePicture([55,4],'length',785),/class="new-hour"/);
+assert.equal(clock.minutePicture([],'length',785),'');
+
+assert.deepEqual([...timeJumps(645,735)],[645,660,720,735]);
+assert.deepEqual([...clock.hoursFirst(645,735,false)],[645,705,735]);
+assert.deepEqual([...clock.hoursFirst(-15,75,true)],[75,15,-15]);
+assert.equal(clock.jumpTerms(90).join(' + '),'1 hour + 30 min');
+assert.equal(clock.jumpTerms(0).join(' + '),'0 min');
+assert.match(picture,/13:05.*16:05.*16:35/s);
+console.log('PASS · forward and backward hours-first routes over 14,410 intervals.');
+
+const twoQuarters=clock.minutePicture([15,60,15],'length',645);
+assert.equal(twoQuarters.match(/class="first-bit"/g).length,1);
+assert.equal(twoQuarters.match(/class="second-bit"/g).length,1);
+assert.equal(twoQuarters.match(/class="minute-result"/g).length,2);
+assert.match(picture,/class="minute-result"/);

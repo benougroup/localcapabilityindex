@@ -1,0 +1,18 @@
+{
+  "change_id": "NK-20261227-RIVALS",
+  "date_hkt": "2026-12-27",
+  "original_commit": "cdb51dc",
+  "state": "PREPARED_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "assets/arcade.js",
+    "assets/snake.js",
+    "assets/cave.css",
+    "scripts/arcade.test.mjs"
+  ],
+  "verification": {
+    "build": "python3 scripts/build_site.py and git diff --check passed. 19 pages validated.",
+    "node": "Arcade, mini-game and RPG engine tests passed. All six pickups and 1,024 sequences of ten front approaches tested independently of moving opponents. Also checked head strikes, protection, shields and older question pairs. Updated the passedWords comment to describe the larger set. The passing condition is unchanged.",
+    "browser": "Local WebKit. Completed five questions with live rivals including a retry. Checked pause, touch, keyboard, one heart for an opponent strike without an English error, story and mini-game entry, time expiry and six bubbles at 320, 390, 667 and 768 px. Physical devices and live domain untested."
+  }
+}

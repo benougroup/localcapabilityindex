@@ -1,0 +1,22 @@
+{
+  "change_id": "NK-20261227-PAST",
+  "date_hkt": "2026-12-27",
+  "original_commit": "cdb51dc",
+  "state": "PREPARED_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "assets/teaching.js",
+    "assets/cave.css",
+    "assets/academy.js",
+    "assets/journey.js",
+    "scripts/build_academy.py",
+    "scripts/validate_site.py",
+    "scripts/clock.test.mjs",
+    "teach/words/index.html"
+  ],
+  "verification": {
+    "build": "python3 scripts/build_site.py and git diff --check passed. 19 pages validated.",
+    "node": "node scripts/clock.test.mjs passed. Checked the named hour and minute count at all 1,440 minutes and wording at quarter, half and hour boundaries.",
+    "browser": "Local WebKit at 320, 390, 667 and 1024 px. Tested minute taps, dragging, hour boundary, the change in wording at 31 minutes, half and quarter examples and links to the existing tools. Physical devices and live domain untested."
+  }
+}
