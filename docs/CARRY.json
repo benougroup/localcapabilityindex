@@ -1,0 +1,18 @@
+{
+  "change_id": "NK-20261227-CARRY",
+  "date_hkt": "2026-12-27",
+  "original_commit": "866faf3",
+  "state": "PREPARED_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "assets/teaching.js",
+    "assets/cave.css",
+    "scripts/clock.test.mjs"
+  ],
+  "verification": {
+    "build": "python3 scripts/build_site.py and git diff --check passed",
+    "node": "node scripts/clock.test.mjs passed, including 14,410 intervals, minute carry and remainder checks",
+    "browser": "Local WebKit at 320, 390 and 1024 px. Tested the 13:05 to 16:35 example, 59 and 60 minute sums, plus existing addition, subtraction and overnight examples. No physical device or deployment tested.",
+    "visualBar": "Local WebKit at 320, 390 and 1024 px. Verified that the 30-minute segment is half as wide as an hour. Node tests cover the split, zero time and both sides of the hour threshold."
+  }
+}

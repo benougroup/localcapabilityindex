@@ -409,12 +409,69 @@ function jumpExample(mode,start,end,span){
 function jumpDay(m){
  return m<0?'Yesterday':m>=1440?'Tomorrow':'Today'
 }
+// Objective: Group the exact jumps drawn on the timeline by unit.
+// Expected output: Whole hours, minute pieces and any hour that can be made from the pieces.
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-CARRY
+function jumpGroups(amounts){
+ const pieces=amounts.filter(n=>n%60!==0);
+ const minutes=pieces.reduce((sum,n)=>sum+n,0);
+ const whole=amounts.reduce((sum,n)=>sum+(n%60===0?n/60:0),0);
+ return {pieces,minutes,whole,extra:Math.floor(minutes/60),left:minutes%60}
+}
+// Objective: Compare minute jumps against one hour, then show the whole trip in equal hour units.
+// Expected output: Two aligned strips for regrouping and a proportional duration strip.
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-CARRY
+function minutePicture(amounts,mode){
+ const {pieces,minutes,whole,extra,left}=jumpGroups(amounts);
+ const total=whole*60+minutes;
+ if(!total)return '';
+ const regroup=mode==='length'&&minutes>0;
+ const scale=Math.max(60,minutes);
+ const need=60-(pieces[0]||0);
+ const tip=extra?`Take ${need} min from the ${pieces[1]} min to make 60.${left?' '+left+' min are left.':''}`:
+  `${60-minutes} more min would fill an hour.`;
+ // Objective: Keep short pieces to scale without squeezing text into them.
+ // Expected output: A bar segment with a label only when there is room.
+ // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-CARRY
+ const part=(n,size,color,label)=>n?`<span class="${color}" style="width:${100*n/size}%"><b>${label}</b></span>`:'';
+ const minuteBars=regroup?`<div class="minute-demo">
+  <h2>${pieces.join(' min + ')} min${pieces.length>1?' = '+minutes+' min':''}</h2>
+  <div class="minute-pair" style="--cut:${6000/scale}%">
+   <div class="time-strip" aria-hidden="true">${pieces.map((n,i)=>part(n,scale,i?'second-bit':'first-bit',n+' min')).join('')}${extra?`<i class="fill-gap" style="width:${100*need/scale}%"></i>`:''}</div>
+   <div class="time-strip" aria-hidden="true">${extra?part(60,scale,'new-hour','60 min = 1 h'):''}${part(left,scale,'second-bit',left+' min')}</div>
+  </div>
+  <small>${tip}</small>
+ </div>`:'';
+ const fullScale=Math.max(total,60);
+ const hours=Array.from({length:whole+extra},(_,i)=>part(60,fullScale,regroup&&i===whole?'new-hour':'old-hour','1 h')).join('');
+ return `<section class="time-picture" aria-label="Minutes and hours">${minuteBars}
+  <div class="total-demo"><h2>All ${total} min${total>=60?' = '+elapsedText(total):''}</h2>
+   <div class="time-strip" aria-hidden="true">${hours}${part(left,fullScale,'second-bit',left+' min')}</div>
+   <small>${regroup&&extra?'Yellow adds 1 hour. ':total>=60?'Each blue block is 1 hour. ':''}${left?`Orange shows ${left} min.`:''}</small>
+  </div></section>`
+}
+// Objective: Count on from the starting clock and regroup a full 60 minutes.
+// Expected output: Colour-matched steps that explain the carried hour and the final duration.
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-CARRY
+function elapsedWorking(amounts){
+ const {pieces,minutes,whole,extra,left}=jumpGroups(amounts);
+ const add=pieces.length===2?`${pieces.join(' + ')} = ${minutes} min`:`${minutes} min`;
+ const split=extra?`<b>${minutes} − 60 = ${left} min</b>
+   <small><span class="carry-hour">60 min = 1 h</span><br>${left} min left</small>`:
+   `<small>${minutes?'Less than 60 min. Keep all '+minutes+' min.':'No extra minutes.'}</small>`;
+ const hours=extra?`${whole} h + <span class="carry-hour">1 h</span> = ${whole+1} h`:`${whole} h`;
+ return `<div class="jump-work count-on">
+  <div class="piece"><h2>1. Minutes</h2><b>${add}</b>${split}</div>
+  <div class="whole"><h2>2. Hours</h2>${extra?'<small>Add the extra hour.</small>':''}
+   <b>${hours}</b><strong class="jump-total">${elapsedText((whole+extra)*60+left)}</strong></div>
+ </div>`
+}
 // Objective: Show whole-hour cuts without hiding minute fragments or reversing the clocks.
 // Expected output: A labelled number line with direction arrows and a duration sum.
 // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-JUMPS
-function jumpLine(start,end,back){
- const points=timeJumps(start,end);
- const amounts=points.slice(1).map((v,i)=>v-points[i]);
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-CARRY
+function jumpLine(points,amounts,mode){
+ const end=points.at(-1),start=points[0],back=mode==='start';
  if(!amounts.length)return '<p class="no-jumps">The clocks show the same time. No time has passed.</p>';
  const sign=back?'−':'+';
  const parts=amounts.map((n,i)=>{
@@ -427,10 +484,10 @@ function jumpLine(start,end,back){
    <i></i></div>`
  }).join('');
  const last=inDay(end)===0?'Midnight':inDay(end)===720?'Noon':'';
- const terms=amounts.map(n=>`<span class="${n%60?'piece':'whole'}">${n} min</span>`);
+ const terms=amounts.map(n=>`<span class="${n%60?'piece':'whole'}">${mode==='length'?elapsedText(n):n+' min'}</span>`);
  if(back)terms.reverse();
  return `<div class="jump-line ${back?'reverse':''}">${parts}<span class="jump-mark last"><b>${clock24(end)}</b><small>${last}</small></span></div>
-  ${amounts.length>1?`<div class="jump-sum">${terms.join(' + ')} = <b>${end-start} min</b></div>`:''}`
+  ${amounts.length>1?`<div class="jump-sum">${terms.join(' + ')}${mode==='length'?'':` = <b>${end-start} min</b>`}</div>`:''}`
 }
 // Objective: Teach grouping and trading in sixties, including the hour used during subtraction.
 // Expected output: Two explicit lines of working and any day adjustment.
@@ -457,6 +514,7 @@ function jumpWorking(mode,example){
 // Expected output: Always-visible clocks, a split timeline and live working, including overnight examples.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CAVE
 // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Rewritten | NK-20261227-JUMPS
+// Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-CARRY
 function durationPage(){
  const sleep=params.has('sleep');
  let mode=sleep?'length':'end',start=sleep?1320:705,end=sleep?455:795,span=sleep?575:90;
@@ -479,12 +537,13 @@ function durationPage(){
   </div>
   <label id="overnight" hidden><input type="checkbox"> Finish the next day</label>
   <div id="pathwork" aria-live="polite" aria-atomic="true"></div>
-  <div class="jump-examples">${act('Add 90 min','add90','plain')+act('Take away 90 min','minus90','plain')+act('Sleep example','sleep','plain')+act('Cross the hour','cross','plain')}</div>
+  <div class="jump-examples">${act('55 + 35 min','carry','plain')+act('Add 90 min','add90','plain')+act('Take away 90 min','minus90','plain')+act('Sleep example','sleep','plain')+act('Cross the hour','cross','plain')}</div>
  </section>`;
  const room=$('.jump-room');
  // Objective: Refresh the example without replacing the focused controls.
  // Expected output: Updated selectors, clock readings, number line, equation and working.
  // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Created | NK-20261227-JUMPS
+ // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-CARRY
  const render=(editing=null)=>{
   const ex=jumpExample(mode,start,end,span);
   span=ex.span;start=inDay(ex.start);end=inDay(ex.end);
@@ -511,15 +570,18 @@ function durationPage(){
   const eq=mode==='end'?`${first} + ${span} min = ${finish}`:
    mode==='start'?`${last} − ${span} min = ${begin}`:`${finish} − ${first} = ${elapsedText(span)}`;
   const back=mode==='start';
+  const points=timeJumps(ex.start,ex.end);
+  const amounts=points.slice(1).map((v,i)=>v-points[i]);
   const crossed=Math.floor(ex.end/60)-Math.floor(ex.start/60);
   const note=span===90&&crossed===2?'The hour hand moves past two numbers in 1 h 30 min.':'';
   const night=ex.start<0||ex.end>=1440;
   $('#pathwork').innerHTML=`<h1>${eq}</h1>
    <div class="jump-path"><strong>${back?'← Count back from the end':'Count on from the start →'}</strong>
-   ${jumpLine(ex.start,ex.end,back)}
+   ${jumpLine(points,amounts,mode)}
    ${night?'<small class="night-note">Midnight · 24:00 = 00:00 = 12:00 a.m.</small>':''}
    ${note?`<small>${note}</small>`:''}</div>
-   ${jumpWorking(mode,ex)}`
+   ${mode==='length'?elapsedWorking(amounts):jumpWorking(mode,ex)}
+   ${minutePicture(amounts,mode)}`
  };
  room.onchange=e=>{
   const el=e.target;
@@ -545,6 +607,7 @@ function durationPage(){
    case 'solve':mode=b.dataset.mode;break;
    case 'sleep':mode='length';start=1320;end=455;break;
    case 'cross':mode='length';start=585;end=610;break;
+   case 'carry':mode='length';start=785;end=995;break;
    case 'add90':mode='end';start=705;span=90;break;
    case 'minus90':mode='start';end=795;span=90;break;
    default:return

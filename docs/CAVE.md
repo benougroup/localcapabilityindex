@@ -24,6 +24,8 @@ Tap the current activity to find **My school day**. Each button shows both time 
 
 Use **Add time**, **Take away** or **Time between** to teach a complete example. Both clocks, their two readings, the answer and the working stay visible. The timeline groups whole hours between the first and last hour marks. Omit empty parts. Count backwards from the end for subtraction. A number line uses 24-hour labels to make noon clear. The working shows how 60 minutes make an hour and how to trade an hour for 60 minutes when subtracting.
 
+**Time between** adds the orange minute jumps before combining them with the blue whole hours. At 60 minutes or more, carry one hour and keep the remaining minutes. For 13:05 to 16:35 the two minute jumps make 90 minutes. Move 60 minutes to the 2 hours and keep 30 minutes. The total is 3 h 30 min. The two minute strips use one scale to show the jump lengths and how 60 minutes fill one hour. The bottom strip shows every full hour and the remaining minutes in proportion to the complete duration. Gold marks the hour made from the minute jumps. The [carry checks](CARRY.json) cover this change from direct subtraction. Restore its sources from 866faf3 to revert it.
+
 The old step-by-step reveal in `durationPage.draw.render` and its jump buttons are replaced by the live example. The sleep link, same-time choice of zero or a full day and the My day controls remain available. No progress or question data changes. See the [verification record](JUMPS.json). Restore its sources from b5cfb8b to revert this change.
 
 ### One school day · NK-20261226-DAYLINE

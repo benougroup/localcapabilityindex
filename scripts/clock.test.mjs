@@ -4,6 +4,7 @@
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ROUTINE
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-DAYLINE
  * Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-JUMPS
+ * Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-CARRY
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -93,6 +94,10 @@ for(const start of [0,5,59,60,455,705,720,795,1320,1439]){
    assert.ok(ex.mins>=0&&ex.mins<60);
   }
   const jumps=[...timeJumps(start,start+span)];
+  const group=clock.jumpGroups(jumps.slice(1).map((v,i)=>v-jumps[i]));
+  assert.equal(group.whole+group.extra,Math.floor(span/60));
+  assert.equal(group.left,span%60);
+  assert.equal(group.extra,Number(group.minutes>=60));
   assert.ok(jumps.length<=4);
   assert.equal(jumps[0],start);
   assert.equal(jumps.at(-1),start+span);
@@ -101,3 +106,22 @@ for(const start of [0,5,59,60,455,705,720,795,1320,1439]){
  }
 }
 console.log('PASS · three time modes, whole-hour cuts and regrouping from zero to 24 hours.');
+
+assert.deepEqual([...timeJumps(785,995)],[785,840,960,995]);
+const example=clock.elapsedWorking([55,120,35]);
+assert.match(example,/55 \+ 35 = 90 min/);
+assert.match(example,/90 − 60 = 30 min/);
+assert.match(example,/2 h \+ .*1 h.* = 3 h/);
+assert.match(example,/3 h 30 min/);
+assert.doesNotMatch(clock.elapsedWorking([55,120,4]),/carry-hour/);
+assert.match(clock.elapsedWorking([55,120,5]),/60 min = 1 h/);
+console.log('PASS · the timeline and carried minutes agree for all 14,410 durations.');
+
+const picture=clock.minutePicture([55,120,35],'length');
+assert.match(picture,/Take 5 min/);
+assert.match(picture,/All 210 min = 3 h 30 min/);
+assert.equal(picture.match(/class="old-hour"/g).length,2);
+assert.equal(picture.match(/class="new-hour"/g).length,2);
+assert.match(clock.minutePicture([55,5],'length'),/60 min = 1 h/);
+assert.doesNotMatch(clock.minutePicture([55,4],'length'),/class="new-hour"/);
+assert.equal(clock.minutePicture([],'length'),'');
