@@ -198,32 +198,110 @@ body[data-page=""]{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  .equation{grid-column:2;font-size:19px;align-items:center}
  .equation small{font-size:14px}
 }
-.givens{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.givens fieldset{border:2px solid #cbdcd6;padding:7px 10px 12px;margin:0;border-radius:16px;min-width:0}
-.givens select{padding:7px;min-height:44px;font-size:19px;background:#fff;color:#204c6a}
-.givens legend{padding:0 8px;color:#16695e}
-.givens label{width:100%}
-.demojump{display:flex;align-items:center;justify-content:center;gap:17px;margin:14px auto}
-.demojump b{font:600 28px var(--head)}
-.demojump .dial{width:128px;margin:0;cursor:auto;touch-action:auto}
-.jumpsheet{background:white;border-radius:20px;padding:15px;max-width:460px;margin:auto;box-shadow:0 3px #d8e3ed}
-.hop{opacity:.75;display:grid;grid-template-columns:50% 50%;align-items:end;min-height:50px;color:#48677d}
-.hop:first-child{min-height:20px}.hop.lit{color:#136960;opacity:1}
-.hop>div{border-right:4px dotted #acb6c2;align-self:stretch;text-align:right;padding:4px 17px 0 0;position:relative}
-.lit>div{border-color:#218573}
-.hop em{background:#e0f5f4;font-style:normal;border-radius:10px;padding:4px 7px;display:inline-block}
-.hop strong{position:relative;text-align:left;padding-left:20px;grid-column:2;line-height:1.15}
-.hop strong:before{position:absolute;content:'';left:-10px;top:20%;width:12px;height:12px;border:2px solid white;background:currentColor;border-radius:50%;box-shadow:0 0 0 1px}
-.hop strong small{font-size:14px}
-#pathwork .feedback{display:grid;gap:5px}#pathwork .feedback br{display:none}
-.teaching .actions .btn{min-width:100px;font-size:18px;padding-inline:9px}
+/* NK-20261227-JUMPS · the two clock readings and each part of the school method */
+.sheet.jump-room{width:min(100%,840px);--mins:#a7441d;--hours:#205e9e;--sea:#11685d;--space:clamp(6px,1.6vw,14px)}
+.jump-modes{max-width:100%;background:#e1ebf5;margin:0 auto var(--space)}
+.jump-modes [aria-pressed=true]{background:var(--hours);box-shadow:0 2px #113d68}
+.jump-clocks,.jump-work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space)}
+.jump-face{padding:8px 4px;border:2px solid #e9dfce;background:white;border-radius:20px}
+.jump-face h2,.jump-work h2{font-size:clamp(18px,3vw,22px);margin:0}
+.jump-face h2 small{display:inline;color:#52657b;font-size:.78em}
+.jump-room .dial{width:min(88%,22svh,196px);margin:6px auto;cursor:auto;touch-action:pan-y}
+.jump-room .dial text{font-size:18px}
+.jump-reading{display:grid;gap:2px;font:600 clamp(20px,4vw,26px)/1.1 var(--head)}
+.jump-reading b,.jump-room .whole{color:var(--hours)}
+.jump-room .piece{color:var(--mins)}
+.jump-pickers:not([hidden]),.jump-duration,.jump-examples{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin-top:var(--space)}
+.jump-pickers select,.jump-duration input{border-radius:10px;min-height:42px;border:2px solid #c0d6eb;background:#f5faff;color:#184d7e;padding:3px 5px;text-align:center;font-size:17px}
+.jump-duration{padding:6px;border-radius:16px;background:#e0f3ed;color:var(--sea);font:600 clamp(16px,3vw,20px) var(--head)}
+.jump-duration label{white-space:nowrap}
+.jump-duration input{width:3.3em;appearance:textfield}
+.jump-duration input::-webkit-inner-spin-button{appearance:none}
+.jump-duration #totalMin{width:4.3em}
+.jump-duration input:disabled{opacity:1;background:transparent;border:0;min-height:0;width:auto;max-width:1.6em;color:inherit;-webkit-text-fill-color:currentColor;padding:0}
+.jump-duration #totalMin:disabled{max-width:2.6em}
+.jump-duration input:invalid{border-color:#b93a2c}
+#overnight{font-size:16px}
+#pathwork h1{font-size:clamp(21px,4.5vw,32px);margin:var(--space) auto;line-height:1.3;text-wrap:balance}
+.jump-path{background:white;border:2px solid #dceae5;border-radius:18px;padding:10px 4px;color:var(--sea);font:600 clamp(16px,2.8vw,20px) var(--head)}
+.jump-line{display:flex;position:relative;margin:6px 7% 2px;padding-bottom:42px}
+.jump-part{position:relative;flex-basis:0;min-width:24%;border-bottom:3px solid currentColor}
+.jump-part svg{display:block;width:100%;height:clamp(24px,4.5vw,38px);stroke:currentColor;stroke-width:3px;fill:none;overflow:visible}
+.jump-part i{position:absolute;bottom:4px;right:3px;border:solid currentColor;border-width:0 3px 3px 0;width:10px;height:10px;rotate:-15deg}
+.reverse .jump-part i{left:3px;right:auto;rotate:105deg}
+.jump-mark{position:absolute;top:100%;left:0;translate:-50%;color:var(--ink);white-space:nowrap;padding-top:8px;line-height:1.05}
+.jump-mark.last{left:100%;top:calc(100% - 45px)}
+.jump-mark:before{content:'';position:absolute;top:-3px;left:50%;translate:-50%;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.jump-path small,.jump-mark small{font-size:clamp(13px,2vw,16px);line-height:1.2}
+.jump-path>small{margin:5px 6px 0;font-family:Nunito,sans-serif}
+.jump-sum{color:var(--ink);margin-top:6px;text-wrap:balance}
+.jump-work{margin-top:var(--space)}
+.jump-work>div{border-radius:16px;background:#ffead8;padding:10px 5px;font-size:clamp(16px,2.8vw,22px)}
+.jump-work .whole{background:#e1f0ff}
+.jump-work small{color:inherit;line-height:1.25;font-size:clamp(14px,2.3vw,17px);margin:4px auto 0}
+.jump-work b{display:block;font-weight:900}
+.jump-examples .btn{font-size:17px;margin:0;padding:6px 12px;min-height:44px}
 @media(max-width:620px){
- .teaching .tooltabs{margin:4px auto 8px}
- .givens{gap:5px}.givens fieldset{width:100%;padding:3px 3px 7px}.givens legend{font-size:16px}
- .demojump .dial{width:102px}.demojump b{font-size:24px}
- .teaching .actions{gap:7px}.teaching .actions .btn{font-size:16px;padding-inline:6px;min-width:90px}
- .teaching .tooltabs>*{font-size:17px}
+ .jump-room .tooltabs{margin:4px auto 8px;gap:2px}
+ .jump-room .tooltabs>*{font-size:clamp(14px,4vw,17px);padding:4px 0}
+ .jump-pickers:not([hidden]){gap:2px;flex-wrap:nowrap}
+ .jump-pickers select{min-width:0;appearance:none;font-size:16px;padding:4px 2px;font-weight:800}
+ .jump-pickers select:nth-child(-n+2){width:25%}
+ .jump-pickers select:last-child{width:39%}
+ .jump-duration{font-size:15px;gap:4px;padding:4px 0}
+ .jump-duration input{width:2.3em;padding:2px;font-size:16px}
+ .jump-duration #totalMin{width:3.2em}
+ .jump-line{margin-inline:9%}
+ .jump-part strong,.jump-sum{font-size:clamp(13px,3.9vw,16px)}
+ .jump-examples .btn{font-size:15px;padding-inline:8px}
+ .jump-room .dial{width:min(80%,145px)}
 }
+@media(min-width:650px) and (max-height:550px){
+ .jump-room .dial{width:118px}
+ .jump-face{display:grid;align-items:center;grid-template-columns:auto 1fr}
+ .jump-face>div[id$=Dial]{grid-column:1;grid-row:1/4}
+ .jump-pickers select{padding:2px;min-width:0;font-size:16px}
+ .jump-pickers:not([hidden]){flex-wrap:nowrap;gap:2px}
+}
+/* Leave space for both steps of the arithmetic beside the timeline on tablets. */
+@media(min-width:800px) and (orientation:landscape){
+ .sheet.jump-room{width:100%;--space:9px}
+ .jump-face{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;padding:6px 10px;gap:2px}
+ .jump-face>div[id$=Dial]{grid-column:1;grid-row:1/3}
+ .jump-face h2{grid-column:2;align-self:end}
+ .jump-face .jump-reading{grid-column:1;grid-row:3;font-size:20px;gap:0}
+ .jump-face .jump-pickers{grid-row:2}
+ .jump-face:has([hidden]) h2{grid-row:1/4;align-self:center}
+ .jump-pickers:not([hidden]){flex-wrap:nowrap;gap:2px;margin-top:2px}
+ .jump-pickers select{min-width:0;padding:2px}
+ .jump-room .dial{width:min(100%,19svh);margin:0 auto}
+
+ #pathwork{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;align-items:stretch}
+ #pathwork h1{grid-column:1/-1;margin:8px 0 0;font-size:27px}
+ .jump-path{align-content:center}
+ .jump-line{margin-inline:9%}
+ .jump-work{margin:0;gap:8px}
+ .jump-work>div{font-size:18px;align-content:center}
+ .jump-work small{font-size:16px}
+ .jump-part strong,.jump-sum{font-size:17px}
+ .jump-room .jump-modes{margin-bottom:8px}
+}
+@media(max-width:620px),(orientation:landscape) and (max-height:850px){
+ body[data-page="teach/duration"] .top{padding:6px 0;min-height:60px}
+ body[data-page="teach/duration"] .top strong{visibility:hidden}
+ .jump-room>nav{position:absolute;top:calc(env(safe-area-inset-top) + 3px);width:min(400px,100% - 146px);margin:0!important;left:50%;transform:translateX(-50%)}
+ .jump-room>nav a{white-space:nowrap;font-size:clamp(15px,4.3vw,18px)}
+}
+@media(max-width:620px){
+ .jump-room .dial{width:min(80%,16svh)}
+ .jump-room .jump-modes{margin:0 auto 6px}
+ .jump-room .jump-face{padding:6px 4px}
+ .jump-work>div{padding:7px 4px}
+}
+.jump-work .trade{display:block;font-size:.91em}
+.jump-work .trade s{text-decoration-color:#b63d23;text-decoration-thickness:2px}
+.jump-duration input:disabled{text-align:right}
+.jump-path .night-note{color:#554679}
 
 
 .playstart .encounter{max-width:360px;margin:auto auto 20px}

@@ -1,0 +1,17 @@
+{
+  "change_id": "NK-20261227-JUMPS",
+  "date_hkt": "2026-12-27",
+  "original_commit": "b5cfb8b",
+  "state": "PREPARED_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "assets/teaching.js",
+    "assets/cave.css",
+    "scripts/clock.test.mjs"
+  ],
+  "verification": {
+    "node": "node scripts/clock.test.mjs passed. 43230 time calculations covering all three modes, every duration from zero to 1440 minutes for ten start times, plus the existing clock and school-day tests.",
+    "build": "python3 scripts/build_site.py and git diff --check passed.",
+    "browser": "Local WebKit at 320, 390, 667, 820 and 1024 px. Checked the 90-minute example in both directions, duration controls, crossing noon and midnight, the sleep link, zero and 24-hour choices. Physical devices and hosted site untested."
+  }
+}

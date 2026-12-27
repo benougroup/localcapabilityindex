@@ -20,6 +20,12 @@ Tap **23:59** and then **+1** under Minutes. The end of one day at 24:00 is the 
 
 Tap the current activity to find **My school day**. Each button shows both time formats and sets both clocks on the chosen day. Wake-up is at 07:35, school runs from 08:30 to 15:00, and tutorial from 16:00 to 17:00. Shower is at 18:00, dinner around 19:00, homework from 20:00 to 21:00 and bedtime at 22:00. The sleep example still spans 9 hours and 35 minutes.
 
+### Time jumps · NK-20261227-JUMPS
+
+Use **Add time**, **Take away** or **Time between** to teach a complete example. Both clocks, their two readings, the answer and the working stay visible. The timeline groups whole hours between the first and last hour marks. Omit empty parts. Count backwards from the end for subtraction. A number line uses 24-hour labels to make noon clear. The working shows how 60 minutes make an hour and how to trade an hour for 60 minutes when subtracting.
+
+The old step-by-step reveal in `durationPage.draw.render` and its jump buttons are replaced by the live example. The sleep link, same-time choice of zero or a full day and the My day controls remain available. No progress or question data changes. See the [verification record](JUMPS.json). Restore its sources from b5cfb8b to revert this change.
+
 ### One school day · NK-20261226-DAYLINE
 
 The small hour bar covers three whole days. To compare the two ways of telling time, **My school day** adds a full-width view from yesterday at 20:00 to tomorrow at 08:00. Today occupies the middle 24 hours. Grey areas show the four hours before today and the eight hours after. Each printed hour pairs its 24-hour and 12-hour numbers. Narrow screens show fewer labels over the same time span.

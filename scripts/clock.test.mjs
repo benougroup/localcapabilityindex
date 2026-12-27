@@ -3,6 +3,7 @@
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Created | NK-20261226-CLOCK
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-ROUTINE
  * Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-DAYLINE
+ * Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-JUMPS
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -72,3 +73,31 @@ assert.match(ruler,/Today 00:00, 12:00 a.m./);
 assert.match(ruler,/Today 12:00, 12:00 p.m./);
 assert.match(ruler,/Tomorrow 00:00, 12:00 a.m./);
 console.log('PASS · 36-hour timeline, linked clocks, 4,320 minute selections, both bars and school-day activities.');
+
+const {timeJumps,jumpExample}=clock;
+assert.deepEqual([...timeJumps(705,795)],[705,720,780,795]);
+assert.deepEqual([...timeJumps(795,705)],[795,780,720,705]);
+assert.deepEqual([...timeJumps(585,610)],[585,600,610]);
+assert.deepEqual([...timeJumps(585,595)],[585,595]);
+assert.deepEqual([...timeJumps(600,600)],[600]);
+for(const start of [0,5,59,60,455,705,720,795,1320,1439]){
+ for(let span=0;span<=1440;span++){
+  const end=(start+span)%1440;
+  for(const mode of ['end','start','length']){
+   const ex=jumpExample(mode,start,end,span);
+   assert.equal(ex.end-ex.start,span);
+   assert.equal(clock24(ex.start),clock24(start));
+   assert.equal(clock24(ex.end),clock24(end));
+   const result=ex.hours*60+ex.mins;
+   assert.equal(mode==='length'?result:result%1440,mode==='end'?end:mode==='start'?start:span);
+   assert.ok(ex.mins>=0&&ex.mins<60);
+  }
+  const jumps=[...timeJumps(start,start+span)];
+  assert.ok(jumps.length<=4);
+  assert.equal(jumps[0],start);
+  assert.equal(jumps.at(-1),start+span);
+  assert.ok(jumps.slice(1,-1).every(n=>n%60===0));
+  assert.ok(jumps.slice(1).every((v,i)=>v>jumps[i]));
+ }
+}
+console.log('PASS · three time modes, whole-hour cuts and regrouping from zero to 24 hours.');
