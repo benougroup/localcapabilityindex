@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Multiplication patterns · Ninja Kitties</title>
+<style>
+/* NK-20270102-PATTERNS · self-contained teaching page */
+:root{--ink:#1f3853;--teal:#0d756b;--line:#e8dfcf;--muted:#50637b;--sky:#e7f2ff;--title:ui-rounded,"Arial Rounded MT Bold","Avenir Next",sans-serif;color:var(--ink);background:#fffaf0;font:650 18px/1.35 "Avenir Next",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+body{padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+main{max-width:1100px;margin:auto}
+header,nav,button,header a,#tools,.mp-range,.mp-key,.mp-key span,.guide,.fact-head,.pairs,.digits,.more-shapes div{display:flex;align-items:center}
+header{gap:14px;padding:13px 0 16px}
+h1,h2,button,select{font-family:var(--title);font-weight:800}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.1;letter-spacing:-.035em;flex:1}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.2;letter-spacing:-.025em}
+button,a,select,input,summary{cursor:pointer;color:inherit;touch-action:manipulation}
+button,header a,select{font-size:17px;background:white;justify-content:center;gap:8px;border:2px solid var(--line);padding:7px 13px;border-radius:14px;min-height:44px;user-select:none;-webkit-user-select:none}
+header a{border-radius:50%;width:46px;height:46px;padding:0}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #1267bb;outline-offset:3px}
+button[aria-pressed=true],#play{background:var(--teal);color:white;border-color:var(--teal)}
+button:active:not(:disabled,.grid button){transform:translateY(1px)}
+nav{border-radius:19px;max-width:735px;margin:0 auto 17px;background:#eee7d9;padding:4px;gap:3px}
+nav button{background:transparent;border:0;flex:1}
+.work{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:20px;align-items:start}
+.work>*{min-width:0}
+.canvas,#discovery{background:white;border-radius:24px;border:2px solid var(--line);box-shadow:0 4px var(--line);padding:18px}
+#tools{flex-wrap:wrap;gap:8px 12px;justify-content:space-between;margin-bottom:12px}
+select{appearance:none;min-height:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%2321568c' stroke-width='2.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;min-width:0;max-width:100%;color:#21568c;border-color:#b7d2ef;background-color:#edf6ff;padding:6px 34px 6px 10px}
+.mp-range{font-size:16px;gap:6px;flex:1 1 260px}
+.mp-range button{width:40px;padding:0;min-height:42px;background:#e8f2ff;border:0;color:#225f96;font-size:22px}
+.mp-range input{accent-color:var(--teal);min-width:45px;flex:1;width:60px;height:38px;margin:0 3px}
+.mp-range output{font-weight:800;white-space:nowrap;text-align:center;padding-left:2px;min-width:25px}
+.mp-range output[for=n]{min-width:65px}
+.mp-range label{margin-right:3px;white-space:nowrap}
+.grid-box{width:min(100%,max(430px,100svh - 274px));margin:auto;container-type:inline-size}
+.grid{--pitch:calc(100cqw / var(--size));width:100%;display:grid;grid-template-columns:repeat(var(--size),minmax(0,1fr));gap:clamp(1px,calc(var(--pitch) * .055),4px);user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+.grid button,.grid span{min-height:0;display:grid;place-items:center;aspect-ratio:1;width:100%;min-width:0;padding:0;line-height:1;letter-spacing:-.02em;gap:0;border:none;position:relative;border-radius:clamp(3px,calc(var(--pitch)*.19),12px);font:800 clamp(7px,calc(var(--pitch)*.425),26px)/1 var(--title);font-variant-numeric:tabular-nums}
+.grid button{touch-action:none}
+.grid.dense button{font-size:clamp(9px,calc(var(--pitch)*.429),18px);letter-spacing:-.045em}
+.grid span{background:#eff3f8;color:#3e5773}
+.grid .corner{background:#203b5b;color:white}
+.grid span.lit{background:#126d65;color:white}
+.grid .trace:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #123b6440}
+.grid .same:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 clamp(2px,calc(var(--pitch)*.07),4px) #126658,inset 0 0 0 clamp(3px,calc(var(--pitch)*.1),6px) #effffc}
+.grid .picked:before,.grid .over:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 clamp(2px,calc(var(--pitch)*.08),4px) #1b2b4e,inset 0 0 0 clamp(3px,calc(var(--pitch)*.12),6px) #fff}
+.grid .over:not(.picked){transform:scale(1.06);z-index:1}
+.grid .picked:after{content:"";position:absolute;top:-1%;right:0;width:18%;height:18%;border:1px solid #142846;background:#ffce42;border-radius:50%}
+.grid button:focus-visible{z-index:1}
+.mp-key{min-height:30px;gap:9px 19px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:16px;margin-top:13px;text-align:center}
+.mp-key span{gap:6px}
+.mp-key i{border-radius:6px;width:19px;height:19px}
+.mp-key b{height:16px;border-radius:10px;flex:1;max-width:300px}
+.guide{gap:12px;margin-bottom:14px;padding:11px 15px;background:#fff0c4;border-radius:19px;line-height:1.3;color:#614021;font-size:17px}
+.guide svg{flex:none}
+.fact-head{justify-content:space-between;gap:5px}
+#flip{font-size:16px;border:0;background:var(--sky);color:#205680;padding:7px 12px}
+.rectangle,.demo-art{display:grid;place-items:center}
+.rectangle{height:clamp(95px,16svh,175px);margin:13px auto 6px}
+.mp-tiles{display:block;max-width:100%;max-height:100%;height:100%}
+.caption{text-align:center;color:#345778;font-size:16px}
+.pairs-label{margin:16px 0 9px}
+.pairs,.digits{gap:8px;flex-wrap:wrap}
+.pairs button{font-size:16px;padding:6px 11px;flex:auto;min-width:69px}
+.more-shapes{margin-top:12px;font-size:15px;color:var(--muted)}
+.more-shapes summary{padding:6px 0}
+.more-shapes div{gap:8px;margin:8px 0}
+.more-shapes div b{min-width:72px}
+.more-shapes div span{flex:1;min-height:3px;background-image:linear-gradient(to right,#fff 1px,transparent 1px),linear-gradient(to bottom,#fff 1px,transparent 1px);background-color:#38afa4}
+.wonder{margin-top:14px;padding:14px 16px;border-radius:17px;background:#edf3fe;color:#203f64}
+.wonder summary{list-style:none;line-height:1.3;font-size:18px}
+.wonder summary::-webkit-details-marker{display:none}
+.wonder summary span,.wonder summary b{display:block;font-size:15px;color:#225e99;font-weight:800}
+.wonder summary span{margin-bottom:6px}
+.wonder summary b{margin-top:8px;color:var(--teal)}
+.wonder summary i{font-style:normal}
+.wonder[open] summary b{display:none}
+#discovery p:not(.caption){margin-top:12px;color:var(--muted);font-size:17px}
+.wonder[open] p{border-top:1px solid #c7d7ec;padding-top:12px}
+.demo-art{height:clamp(295px,52svh,480px);margin-top:15px;grid-template-rows:minmax(0,1fr)}
+.rectangle{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.demo-art.grow{padding:13px}
+.equation{font-weight:800;font-size:26px;margin-top:14px}
+.equation b,.equation em{padding:4px 8px;border-radius:10px;background:#b6e3ff;font-style:normal}
+.equation em{background:#ffce88}
+.series{background:#f5f8fc;padding:15px;border-radius:12px}
+.digits{margin-top:16px}
+.digits span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.wheel{max-width:100%;height:100%;width:100%}
+.demo-art.bars{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:40px}
+.mp-bar strong{font-size:24px}
+.mp-bar div{display:flex;margin-top:6px}
+.mp-bar span{background:#b8dcff;flex:1;min-width:0;display:grid;place-items:center;min-height:60px;font-size:clamp(14px,1.7vw,20px);border-radius:min(7px,1vw);overflow:hidden}
+.mp-bar:nth-child(2) span{background:#86decb}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(min-width:941px){
+ #tools .mp-range:only-child{max-width:460px}
+}
+@media(max-width:940px){
+ .work{gap:12px;grid-template-columns:minmax(0,1.6fr) minmax(252px,1fr)}
+ .canvas,#discovery{padding:12px}
+ .mp-range button{width:36px}
+ #tools{gap:6px}
+ .mp-range{flex-basis:225px;font-size:15px;gap:4px}
+ select{font-size:16px;padding-left:8px}
+ .guide{font-size:16px;padding:9px;gap:6px}
+ .guide svg{width:45px}
+ .fact-head h2{font-size:22px}
+ #flip{padding:4px 9px;gap:4px}
+ .mp-key{gap:6px 9px;font-size:15px}
+ .pairs button{font-size:15px}
+ .wonder{padding:12px}
+}
+@media(max-width:710px){
+ .work{display:flex;flex-direction:column;align-items:stretch}
+ header{gap:8px}
+ h1{font-size:21px}
+ header a{width:44px}
+ #hide{font-size:14px;padding-inline:8px}
+ nav{margin-bottom:11px}
+ nav button{font-size:15px;padding:6px 2px}
+ nav svg{display:none}
+ .mp-range{flex-basis:100%}
+ #tools select{flex:1}
+ #tools #play{width:100%}
+ .guide svg{height:46px}
+ .guide{margin-bottom:9px}
+ .grid.dense button{font-size:clamp(7px,calc(var(--pitch)*.44),15px)}
+ .mp-key{margin-top:8px}
+ .rectangle{height:125px}
+ .demo-art{height:295px}
+
+}
+@media(max-width:380px){nav button{font-size:13px}h1{font-size:18px}.canvas{padding:9px}}
+
+.wide .grid-box{width:100%}
+.wide .grid.dense button{font-size:clamp(9px,calc(var(--pitch) * .44),17px);letter-spacing:-.04em}
+.wide .grid.dense .same:before,.wide .grid.dense .picked:before,.wide .grid.dense .over:before{box-shadow:0 0 0 1.5px #0d4b48;z-index:1}
+.wide .grid.dense .picked:before{box-shadow:0 0 0 2px #15233c}
+.wide .grid.dense .picked:after{z-index:2}
+@media(max-width:975px){
+ .wide .work{display:block}
+ .wide aside{margin-top:14px}
+ .wide .grid-box{max-width:740px}
+ .wide .guide{display:none}
+ .wide .grid{gap:1px}
+ .wide .canvas{padding:10px}
+}
+@media(max-width:710px){
+ .wide .grid.dense button{font-size:clamp(5px,calc(var(--pitch)*.42),12px)}
+ .wide .grid span{font-size:calc(var(--pitch)*.48)}
+ .wide .grid{gap:.5px}
+ .wide .grid.dense button{border-radius:2px}
+ .wide .canvas{padding:7px}
+}
+@media(min-width:711px) and (max-height:810px){
+ header{padding:8px 0 10px}
+ nav{margin-bottom:12px}
+ .canvas,#discovery{padding:13px}
+ .guide{padding-block:7px}
+ .pairs-label{margin-top:10px}
+}
+
+@media(max-width:710px){.mp-bar span{font-size:13px}}
+.mp-bar span+span{box-shadow:inset 1px 0 #fff}
+
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <a href="teach/review/index.html?subject=maths" aria-label="Back to Maths"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M13 5 6 12l7 7M6 12h14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.4"/></svg></a>
+  <h1>Multiplication patterns</h1>
+  <button id="hide">Hide answers</button>
+ </header>
+ <nav aria-label="Explore patterns"></nav>
+ <div class="work">
+  <section class="canvas" aria-label="Explore">
+   <div id="tools"></div>
+   <div id="board"></div>
+  </section>
+  <aside aria-label="What do you notice?">
+   <div class="guide">
+    <svg aria-hidden="true" width="58" height="62" viewBox="0 0 76 76" fill="none" stroke="#633e1d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+     <path fill="#ffb339" d="M10 31 7 8l21 11Q37 16 48 19L68 8l-3 24 7 11-5 1 4 6-8-1Q57 65 38 65T12 49l-8 1 5-7-5-1Z"/>
+     <path fill="#f38b7a" stroke="none" d="m13 16 11 6-10 6zm49 0-11 6 10 6Z"/>
+     <path fill="#fff7db" stroke="none" d="M16 48Q38 29 59 48 56 62 38 63T16 48"/>
+     <path fill="#ffe975" d="M10 25Q38 18 65 25v8q-28-6-55 0Z"/>
+     <path fill="#ffcf26" d="M38 13h9l-7 10h7L32 37l3-10h-6Z"/>
+     <path d="M22 42q3-8 7 0m18 0q4-8 7 0M32 50q2 4 6 0 4 4 6 0m-8-4h4l-2 2Z"/>
+     <path d="m10 45 8 2m-7 5 8-1m48-6-8 2m6 5-8-1"/>
+     <path fill="#ffe293" d="M13 65q-2-11 9-11t10 11q-8 7-19 0Zm31 0q-1-11 10-11t10 11q-9 7-20 0Z"/>
+    </svg>
+    <p id="hint"></p>
+   </div>
+   <div id="discovery"></div>
+  </aside>
+ </div>
+ <output id="fact" class="sr"></output>
+</main>
+<script>
+'use strict';
+const patternModes={
+ parity:'Even and odd', shade:'Small to big', five:'Bands of 5', ten:'Bands of 10',
+ mirror:'Mirror pairs', squares:'Square numbers', divide:'Divides evenly', digit:'Last digit', count:'How many ways?'
+};
+const patternDigits=['#f6bc78','#a9d6ff','#9de3ce','#efb5dc','#b5b4ff','#ffe07a','#68c3ec','#ff9f91','#cadf87','#d2adf6'];
+
+// Objective: Find ordered facts in the visible table.
+// Expected output: Each product maps to all row and column pairs that make it.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function productMap(n){
+ const map=new Map();
+ for(let a=1;a<=n;a++)for(let b=1;b<=n;b++){
+  if(!map.has(a*b))map.set(a*b,[]);
+  map.get(a*b).push([a,b])
+ }
+ return map
+}
+
+// Objective: Treat rotations as one shape, even when a side is outside the visible grid.
+// Expected output: All whole-number rectangles with the requested area, short side first.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function factorShapes(product){
+ const pairs=[];
+ for(let i=1;i*i<=product;i++)if(product%i===0)pairs.push([i,product/i]);
+ return pairs
+}
+
+// Objective: Start each colour band at 1, 6, 11 or the equivalent for the chosen width.
+// Expected output: A zero-based index independent of the location of the product.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function bandOf(value,width){return Math.floor((value-1)/width)}
+
+// Objective: Shade every step between a definite sky blue and navy, adjusting text to the background.
+// Expected output: Accessible foreground and background colours in the same order for all table sizes.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function patternBlue(step,last){
+ const ratio=last?step/last:0;
+ const rgb=[161,217,253].map((v,j)=>Math.round(v+([22,62,141][j]-v)*ratio));
+ const light=rgb.reduce((sum,c,i)=>sum+[.2126,.7152,.0722][i]*((c/255+.055)/1.055)**2.4,0);
+ return [`rgb(${rgb.join(',')})`,light>.18?'#000':'#fff']
+}
+
+// Objective: Colour by the selected rule while keeping the value independent of the paint.
+// Expected output: A background and legible text colour for any ordered pair.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function cellPaint(mode,a,b,size,divisor,ways,maxWays){
+ const p=a*b;
+ const ink='#17334e';
+ switch(mode){
+  case 'parity':return [p%2?'#ffcd89':'#a9dcfa',ink];
+  case 'shade':case 'five':case 'ten':{
+   const width=mode==='five'?5:mode==='ten'?10:1;
+   return patternBlue(bandOf(p,width),bandOf(size*size,width))
+  }
+  case 'mirror':return [a===b?'#ffcf6f':a<b?'#9aded6':'#cbbcf9',ink];
+  case 'squares':return [a===b?'#ffce63':'#deebfa',ink];
+  case 'divide':return [p%divisor?'#e6eafa':'#7cddc3',ink];
+  case 'digit':return [patternDigits[p%10],ink];
+  case 'count':return patternBlue(ways-1,maxWays-1)
+ }
+}
+
+// Objective: Generate the repeating units digits without including a second copy of the start.
+// Expected output: A cycle ending in zero for every positive table.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function digitCycle(table){
+ const cycle=[];
+ do{cycle.push((cycle.length+1)*table%10)}while(cycle.at(-1)!==0);
+ return cycle
+}
+
+// Objective: Describe a square growing by one row and one column sharing a corner.
+// Expected output: Previous area, new border and total area.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function growth(side){return [(side-1)**2,2*side-1,side**2]}
+
+// Objective: Draw a tiled rectangle without generating hundreds of nodes for a large product.
+// Expected output: An SVG with equal-sized tiles, optionally marking the two new edges.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function tilePicture(rows,cols,border=false){
+ const pitch=16,w=pitch*cols,h=pitch*rows;
+ const fill=border?'#ffb657':'#38afa4';
+ const cell=`<rect width="14" height="14" x="1" y="1" rx="2.5"/>`;
+ return `<svg class="mp-tiles" role="img" aria-label="${rows} rows of ${cols} tiles" viewBox="0 0 ${w} ${h}" style="width:min(100%,${cols*(border?54:38)}px)">
+   <defs><pattern id="new-tile" width="16" height="16" patternUnits="userSpaceOnUse" fill="${fill}">${cell}</pattern>
+   <pattern id="old-tile" width="16" height="16" patternUnits="userSpaceOnUse" fill="#6ebbf1">${cell}</pattern></defs>
+   <rect width="${w}" height="${h}" fill="url(#new-tile)"/>
+   ${border?`<rect width="${w-pitch}" height="${h-pitch}" fill="url(#old-tile)"/>`:''}</svg>`
+}
+
+// Objective: Give the four views their own visual symbols.
+// Expected output: Small decorative drawings with visible text labels supplied by the caller.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function patternIcon(view){
+ const parts={
+  table:'<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M9 2v20m6-20v20M2 9h20M2 15h20"/>',
+  grow:'<path d="M3 3h18v18H3z M3 15h12V3M3 9h6V3"/>',
+  wheel:'<circle cx="12" cy="12" r="10"/><path d="m12 2 6 18-16-11h20L6 20Z"/>',
+  compare:'<rect x="2" y="4" width="12" height="6" rx="2"/><rect x="2" y="14" width="20" height="6" rx="2"/>',
+  flip:'<path d="M3 9a9 9 0 0 1 16-3l2 3m0-6v6h-6M21 15a9 9 0 0 1-16 3l-2-3m0 6v-6h6"/>'
+ };
+ return `<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${parts[view]}</svg>`
+}
+
+// Objective: Offer a range that works by dragging, keyboard, or a single small step.
+// Expected output: A labelled, bounded input with a live value.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function patternRange(id,label,val,min,max){
+ return `<div class="mp-range"><label for="${id}">${label}</label>
+ <button data-shift="-1" aria-label="Decrease ${label}">−</button>
+ <input id="${id}" type="range" min="${min}" max="${max}" value="${val}">
+ <button data-shift="1" aria-label="Increase ${label}">+</button>
+ <output for="${id}"></output></div>`
+}
+
+// Objective: Relate the marks in the table to the current visual rule.
+// Expected output: A compact key with symbols, colours or range endpoints.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function patternKey(s){
+ const max=s.n*s.n;
+ const pairs={
+  parity:[['#a9dcfa','Even'],['#ffcd89','Odd']],
+  mirror:[['#9aded6','Above'],['#ffcf6f','Mirror'],['#cbbcf9','Below']],
+  squares:[['#ffce63','Same factors'],['#deebfa','Different factors']],
+  divide:[['#7cddc3',`Divides by ${s.divisor}`],['#e6eafa','Left over']],
+  digit:patternDigits.map((c,i)=>[c,i])
+ };
+ if(pairs[s.mode])return pairs[s.mode].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
+ const width=s.mode==='five'?5:s.mode==='ten'?10:1;
+ const count=s.mode==='count',last=count?s.maxWays-1:bandOf(max,width);
+ const labels=count?['1 way',s.maxWays+' ways']:s.hidden?['Smaller','Bigger']:width===1?['1',max]:
+  [`1–${Math.min(width,max)}`,last*width+1===max?max:`${last*width+1}–${max}`];
+ const stops=Array.from({length:last+1},(_,i)=>`${patternBlue(i,last)[0]} ${100*i/(last+1)}% ${100*(i+1)/(last+1)}%`);
+ return `<span>${labels[0]}</span><b style="background:linear-gradient(to right,${stops.join(',')})"></b>${last?`<span>${labels[1]}</span>`:''}`
+}
+
+// Objective: Explain a pattern using the current factors.
+// Expected output: A child-readable question and the reason for the observation.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function patternQuestion(s){
+ const {a,b,mode,divisor,n}=s,p=a*b,odd=a%2&&b%2;
+ const width=mode==='five'?5:10,low=bandOf(p,width)*width+1;
+ const count=s.map.get(p).length;
+ switch(mode){
+  case 'parity':return odd?['Can two odd numbers make an even answer?', 'No. Pair up the tiles in each row. One is left in each row. An odd number of rows leaves one tile without a partner.']:
+    ['Why is every answer in row 2 even?', 'Row 2 has two equal groups. Match each tile in one group with a partner in the other. None are left over.'];
+  case 'shade':return ['Which corner is darkest?','The two biggest numbers meet at the bottom right. Moving right or down adds another equal group.'];
+  case 'five':case 'ten':return [`Which answers share this shade?`,`This band runs from ${low} to ${low+width-1}. Every group of ${width} numbers gets one colour, starting at 1.`];
+  case 'mirror':return ['What changes when you swap the two numbers?', 'The rows become columns. You still have all the same tiles. Look for the matching place across the gold line.'];
+  case 'squares':return ['Why do the gold tiles form a line?', 'Each row meets its own number once. That spot moves one step to the right each time. The two equal sides make a square.'];
+  case 'divide':return [`Can we pack these tiles in groups of ${divisor}?`,p%divisor?`We can fill ${Math.floor(p/divisor)} whole groups. There would be ${p%divisor} left over.`:`Yes. We can fill ${p/divisor} equal groups of ${divisor}. None are left over.`];
+  case 'digit':return [`What if you add one more group of ${a}?`,`The last digit moves on by ${a} from ${p%10} to ${(p+a)%10}. On the wheel we go back to 0 after 9.`];
+  case 'count':return ['Why are some answers darker?',`We found this answer in ${count} ${count===1?'place':'places'} on this ${n} × ${n} table. More ways mean a darker blue. A turned rectangle counts again if its sides are different.`]
+ }
+}
+
+// Objective: Build a last-digit path starting from zero, one point for each successive multiple.
+// Expected output: A ten-point wheel with a highlighted tip and a visible loop when the step ends in zero.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function numberWheel(table,step){
+ const cycle=digitCycle(table);
+ // Objective: Locate a digit on the dial.
+ // Expected output: Coordinates clockwise from twelve o’clock.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ const point=(d,r)=>[180+Math.sin(Math.PI*d/5)*r,180-Math.cos(Math.PI*d/5)*r];
+ const values=[0,...cycle.slice(0,step)];
+ const tip=values.at(-1);
+ const trace=cycle.length===1&&step?'<circle cx="180" cy="81" r="36" fill="none" stroke="#137f75" stroke-width="5"/>':
+  `<polyline points="${values.map(v=>point(v,135).join(',')).join(' ')}" stroke="#147e79" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`;
+ return `<svg class="wheel" viewBox="0 0 360 360" role="img" aria-label="Last digits from ${values.join(' to ')}">
+   <circle cx="180" cy="180" r="135" stroke="#b7cadd" stroke-width="3" fill="#f5faff"/>
+   ${trace}
+   ${patternDigits.map((c,d)=>{
+    const [x,y]=point(d,135);
+    return `<g transform="translate(${x} ${y})"><circle r="21" stroke="${tip===d?'#183958':'white'}" stroke-width="4" fill="${c}"/><text text-anchor="middle" fill="#17334e" y="7" font-size="22" font-weight="800">${d}</text></g>`
+   }).join('')}</svg>`
+}
+
+// Objective: Draw the same number of equal groups in two tables on one scale.
+// Expected output: Comparable bars segmented into groups, with a shared starting point.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function compareRows(x,y,groups,hidden){
+ return [x,y].map((num,j)=>`<div class="mp-bar">
+  <strong>${num} × ${groups} = ${hidden?'?':num*groups}</strong>
+  <div style="width:${num*100/Math.max(x,y)}%">${Array.from({length:groups},()=>`<span>${hidden||num*13<Math.max(x,y)*groups?'':num}</span>`).join('')}</div></div>`).join('')
+}
+
+// Objective: Open an independent workspace with no saved data or scoring.
+// Expected output: Four linked demonstrations that share a show or hide switch.
+// Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+function patternsRoom(){
+ const root=document.querySelector('main');
+ const s={view:'table',mode:'parity',a:3,b:8,n:10,divisor:3,hidden:false,side:4,table:4,step:5,x:3,y:6,groups:4};
+ const board=document.querySelector('#board'),tools=document.querySelector('#tools'),card=document.querySelector('#discovery');
+ let timer,selected,hovered,lookup,axis;
+ // Objective: Keep the map in step with the visible bounds.
+ // Expected output: All ordered pairs, colour scale and two valid factors.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function resize(){
+  s.map=productMap(s.n);
+  s.maxWays=Math.max(...Array.from(s.map.values(),p=>p.length));
+  s.a=Math.min(s.a,s.n);s.b=Math.min(s.b,s.n)
+ }
+ // Objective: Render a discussion prompt with a reveal the child controls.
+ // Expected output: A short question and optional explanation without a score.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function wonder(question,reason){
+  return `<details class="wonder"><summary><span>Think together</span>${question}<b>See why <i>+</i></b></summary><p>${reason}</p></details>`
+ }
+ // Objective: Describe a product as an array, and give access to other facts in the same table.
+ // Expected output: A selected rectangle, interchangeable sides and equal-product links.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function investigate(){
+  const {a,b,n}=s,p=a*b,ways=s.map.get(p),shapes=factorShapes(p);
+  const outside=shapes.filter(([,long])=>long>n);
+  const count=ways.length;
+  const eq=`${a} × ${b} = ${s.hidden?'?':p}`;
+  card.innerHTML=`<div class="fact-head"><h2>${eq}</h2><button id="flip" ${a===b?'disabled':''} aria-label="Turn the rectangle">${patternIcon('flip')} Turn</button></div>
+    <div class="rectangle">${tilePicture(a,b)}</div>
+    <p class="caption">${a} ${a===1?'row':'rows'} of ${b}</p>
+    <div class="pairs-label">${count} ${count===1?'way':'ways'} on this table</div>
+    <div class="pairs">${ways.map(([r,c])=>`<button data-pair="${r},${c}" aria-pressed="${a===r&&b===c}">${r} × ${c}</button>`).join('')}</div>
+    ${outside.length?`<details class="more-shapes"><summary>More rectangles</summary>
+     <p>These need a longer side than ${n}.</p>${outside.map(([r,c])=>`<div><b>${r} × ${c}</b><span style="aspect-ratio:${c}/${r};background-size:${100/c}% ${100/r}%"></span></div>`).join('')}</details>`:''}
+    ${wonder(...patternQuestion(s))}`;
+  document.querySelector('#fact').textContent=eq;
+ }
+ // Objective: Indicate one row and column while leaving colour bands and matching outlines intact.
+ // Expected output: A reversible focus guide for a mouse, finger or keyboard.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function cross(cell){
+  if(!lookup)return;
+  for(const [tile,on] of [[hovered,false],[cell,true]]){
+   if(!tile)continue;
+   const {r,c}=tile.dataset;
+   axis.r[r].classList.toggle('lit',on);axis.c[c].classList.toggle('lit',on);
+   for(let i=1;i<=s.n;i++){
+    lookup[r][i].classList.toggle('trace',on);
+    lookup[i][c].classList.toggle('trace',on)
+   }
+   tile.classList.toggle('over',on)
+  }
+  hovered=cell
+ }
+ // Objective: Mark a chosen fact and all equal products without disturbing the grid during dragging.
+ // Expected output: A synchronised rectangle and one tab stop.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function choose(a,b){
+  if(selected===lookup[a][b])return;
+  if(selected){
+   selected.tabIndex=-1;selected.classList.remove('picked');
+   selected.setAttribute('aria-pressed','false');
+   for(const [r,c] of s.map.get(s.a*s.b))lookup[r][c].classList.remove('same')
+  }
+  s.a=a;s.b=b;
+  selected=lookup[a][b];selected.tabIndex=0;
+  selected.classList.add('picked');selected.setAttribute('aria-pressed','true');
+  for(const [r,c] of s.map.get(a*b))lookup[r][c].classList.add('same');
+  cross(selected);investigate()
+ }
+ // Objective: Lay out labels and colour-coded products once per size or pattern change.
+ // Expected output: A square grid with readable keys and labelled buttons.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function tableView(){
+  const {n,mode,divisor,hidden}=s;
+  root.classList.toggle('wide',n>15);
+  let cells='<span class="corner">×</span>';
+  for(let c=1;c<=n;c++)cells+=`<span data-col="${c}">${c}</span>`;
+  for(let r=1;r<=n;r++){
+   cells+=`<span data-row="${r}">${r}</span>`;
+   for(let c=1;c<=n;c++){
+    const p=r*c;
+    const [bg,color]=cellPaint(mode,r,c,n,divisor,s.map.get(p).length,s.maxWays);
+    cells+=`<button tabindex="-1" aria-label="${r} times ${c}${hidden?'':' equals '+p}" aria-pressed="false" data-r="${r}" data-c="${c}" style="background-color:${bg};color:${color}">${hidden?'':p}</button>`
+   }
+  }
+  board.innerHTML=`<div class="grid-box"><div class="grid ${n>15?'dense':''}" style="--size:${n+1}" role="group" aria-label="Multiplication table">${cells}</div></div>
+    <div class="mp-key">${patternKey(s)}</div>`;
+  lookup=Array.from({length:n+1},()=>[]);axis={r:[],c:[]};hovered=selected=null;
+  for(const tile of board.querySelectorAll('[data-r]'))lookup[tile.dataset.r][tile.dataset.c]=tile;
+  for(const h of board.querySelectorAll('[data-row]'))axis.r[h.dataset.row]=h;
+  for(const h of board.querySelectorAll('[data-col]'))axis.c[h.dataset.col]=h;
+  choose(s.a,s.b)
+ }
+ // Objective: Connect an L-shaped border to consecutive odd numbers.
+ // Expected output: A square and a matching before-and-after equation.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function squaresView(){
+  const n=s.side,[old,edge,total]=growth(n);
+  const next=2*n+1;
+  board.innerHTML=`<div class="demo-art grow">${tilePicture(n,n,true)}</div>
+    <div class="mp-key"><span><i style="background:#6ebbf1"></i>Old square</span><span><i style="background:#ffb657"></i>New tiles</span></div>`;
+  card.innerHTML=`<h2>${n} × ${n} = ${s.hidden?'?':total}</h2>
+   <p>${n===1?'Start with one tile.':'Add one row along the bottom and one column down the side. Count the corner just once.'}</p>
+   <div class="equation">${s.hidden?'? + ? = ?':`<b>${old}</b> + <em>${edge}</em> = ${total}`}</div>
+   <p class="series">${s.hidden?'How many orange tiles are there?':Array.from({length:n},(_,i)=>2*i+1).join(' + ')+' = '+total}</p>
+   ${wonder('How many new tiles would the next square need?',`${n+1} across the bottom and ${n} more up the side. That makes ${next} new tiles. Each new border has two more tiles than the last one.`)}`
+ }
+ // Objective: Connect repeated additions to the last digit of each product.
+ // Expected output: One cycle on the dial with a prediction prompt.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function wheelView(){
+  const {table,step,hidden}=s,digits=digitCycle(table);
+  const next=digits[step%digits.length];
+  board.innerHTML=`<div class="demo-art">${numberWheel(table,step)}</div>
+   <div class="mp-key">Start at 0. Jump ${table} places clockwise each time.</div>`;
+  card.innerHTML=`<h2>${table} × ${step} = ${hidden?'?':step*table}</h2>
+   <p>Watch the last digit. Every ten steps around the wheel bring you back to the same digit.</p>
+   <div class="digits">${digits.map((d,i)=>`<span style="background:${i<step?patternDigits[d]:'#eef3fa'}">${i<step&&!hidden?d:'?'}</span>`).join('')}</div>
+   <p>${step===digits.length?`Back to 0 after ${step} ${step===1?'jump':'jumps'}!`:'Follow the line to the next dot.'}</p>
+   ${wonder('Where will the next jump land?',`Start at ${step*table%10} and add ${table}. Keep only the last digit. You land on ${next}.`)}`
+ }
+ // Objective: Compare equal group counts with two different group sizes.
+ // Expected output: Matched bars with a reason for the change in totals.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function compareView(){
+  const {x,y,groups,hidden}=s,large=Math.max(x,y),small=Math.min(x,y);
+  const reason=x===y?'Both have the same number of groups and the same number in each group. The bars match.':
+   large%small===0?`${large} is ${large/small} times as much as ${small}. Each group is ${large/small} times as large, so the whole bar is too.`:
+   `Each group of ${large} has ${large-small} more. With ${groups} ${groups===1?'group':'groups'}, that is ${(large-small)*groups} more altogether.`;
+  board.innerHTML=`<div class="demo-art bars">${compareRows(x,y,groups,hidden)}</div><div class="mp-key">One block is one group.</div>`;
+  card.innerHTML=`<h2>${groups} equal ${groups===1?'group':'groups'}</h2>
+   <p>Change the number of groups. Both bars grow or shrink together.</p>
+   <p class="series">${hidden?'Which bar holds more?':`${large*groups} − ${small*groups} = ${(large-small)*groups}`}</p>
+   ${wonder('How are the two bars related?',reason)}`
+ }
+
+ // Objective: Draw the selected workspace and refresh controls in place.
+ // Expected output: Updated bounds, values and accessible playback state.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function draw(){
+  document.querySelector('#divisor')?.closest('.mp-range').toggleAttribute('hidden',s.mode!=='divide');
+  const jump=document.querySelector('#step');if(jump)jump.max=digitCycle(s.table).length;
+  for(const input of tools.querySelectorAll('input')){
+   input.value=s[input.id];
+   const row=input.parentElement;
+   row.querySelector('output').value=input.id==='n'?`${s.n} × ${s.n}`:input.value;
+   row.querySelector('[data-shift="-1"]').disabled=input.value===input.min;
+   row.querySelector('[data-shift="1"]').disabled=input.value===input.max
+  }
+  const toggle=document.querySelector('#hide');
+  toggle.textContent=s.hidden?'Show answers':'Hide answers';
+  toggle.setAttribute('aria-pressed',s.hidden);
+  const play=document.querySelector('#play');
+  if(play)play.textContent=timer?'Ⅱ  Pause':'▶  Play';
+  ({table:tableView,grow:squaresView,wheel:wheelView,compare:compareView})[s.view]()
+ }
+ // Objective: Prevent a demo from continuing after manual intervention or changing views.
+ // Expected output: No active interval.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function stop(){clearInterval(timer);timer=null}
+ // Objective: Run one pass at reading speed then leave the completed shape visible.
+ // Expected output: A cancellable animation with no autoplay.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function animate(){
+  if(timer){stop();draw();return}
+  const key=s.view==='grow'?'side':'step',limit=+document.getElementById(key).max;
+  if(s[key]>=limit)s[key]=+document.getElementById(key).min;
+  timer=setInterval(()=>{s[key]++;if(s[key]===limit)stop();draw()},1100);draw()
+ }
+ // Objective: Only show controls needed for the current demonstration.
+ // Expected output: One selected mode with values retained between visits.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function openView(view){
+  stop();release(true);document.querySelector('#fact').textContent='';root.classList.remove('wide');s.view=view;root.dataset.view=view;
+  for(const tab of root.querySelectorAll('[data-panel]'))tab.setAttribute('aria-pressed',tab.dataset.panel===view);
+  const play='<button id="play">▶ Play</button>';
+  const instructions={
+   table:'Drag across the table. Can you find another way to make the same answer?',
+   grow:'Can you make a bigger square by adding just one border?',
+   wheel:'What shape will the last digits draw?',
+   compare:'What changes if you double the size of each group?'
+  };
+  document.querySelector('#hint').textContent=instructions[view];
+  if(view==='table'){
+   tools.innerHTML=`<select id="mode" aria-label="Colour pattern">${Object.entries(patternModes).map(([key,label])=>`<option value="${key}">${label}</option>`).join('')}</select>
+   ${patternRange('n','Size',s.n,2,25)}${patternRange('divisor','Divide by',s.divisor,2,12)}`;
+   document.querySelector('#mode').value=s.mode
+  }else if(view==='grow')tools.innerHTML=patternRange('side','Side',s.side,1,10)+play;
+  else if(view==='wheel')tools.innerHTML=patternRange('table','Table',s.table,1,12)+patternRange('step','Jumps',s.step,0,digitCycle(s.table).length)+play;
+  else tools.innerHTML=patternRange('x','Blue',s.x,1,12)+patternRange('y','Green',s.y,1,12)+patternRange('groups','Groups',s.groups,1,10);
+  draw()
+ }
+ // Objective: Keep a wheel complete when choosing another table, or stay at the nearest valid step.
+ // Expected output: Valid state following a manual change.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function change(input){
+  stop();
+  const full=s.step===digitCycle(s.table).length;
+  s[input.id]=input.id==='mode'?input.value:+input.value;
+  if(input.id==='n')resize();
+  if(input.id==='table'){
+   const count=digitCycle(s.table).length;
+   s.step=full?count:Math.min(count,s.step)
+  }
+  draw()
+ }
+ tools.oninput=e=>{if(e.target.matches('input'))change(e.target)};
+ tools.onchange=e=>{if(e.target.id==='mode')change(e.target)};
+ root.onclick=e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.panel)openView(b.dataset.panel);
+  if(b.id==='hide'){s.hidden=!s.hidden;draw()}
+  if(b.id==='play')animate();
+  if(b.dataset.shift){
+   const input=b.parentElement.querySelector('input');
+   input.value=+input.value+Number(b.dataset.shift);change(input)
+  }
+  if(b.id==='flip'||b.dataset.pair){
+   const focus=b.matches(':focus-visible');
+   const [a,c]=b.id==='flip'?[s.b,s.a]:b.dataset.pair.split(',').map(Number);
+   choose(a,c);
+   if(focus)selected.focus({preventScroll:true})
+  }
+  if(b.dataset.r&&e.detail===0)choose(+b.dataset.r,+b.dataset.c)
+ };
+ // Objective: Find the table cell under the pointer even while the board holds capture.
+ // Expected output: A cell in this grid or no hit.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function under(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('.grid button')}
+ let pointer=null,start;
+ // Objective: Follow a touch or mouse while preserving the starting fact for cancellation.
+ // Expected output: A moving crosshair and a live rectangle.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function follow(e){
+  if(s.view!=='table')return;
+  const cell=under(e);
+  if(pointer===null){if(e.pointerType==='mouse'&&hovered!==(cell||selected))cross(cell||selected);return}
+  if(pointer===e.pointerId&&cell)choose(+cell.dataset.r,+cell.dataset.c)
+ }
+ // Objective: End tracing and optionally roll back to the initial pair.
+ // Expected output: One selection without stray pointer capture.
+ // Date: 2027-01-02 (Asia/Hong_Kong) | By: Codex | Created | NK-20270102-PATTERNS
+ function release(cancel){
+  if(pointer===null)return;
+  const id=pointer;pointer=null;
+  if(board.hasPointerCapture(id))board.releasePointerCapture(id);
+  if(cancel&&s.view==='table')choose(Math.min(s.n,start[0]),Math.min(s.n,start[1]));
+  if(s.view==='table')cross(selected)
+ }
+ board.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||!e.target.closest('.grid button'))return;
+  start=[s.a,s.b];pointer=e.pointerId;board.setPointerCapture(pointer);follow(e)
+ };
+ board.onpointermove=follow;
+ board.onpointerleave=()=>{if(pointer===null&&s.view==='table')cross(selected)};
+ board.onpointerup=e=>{if(e.pointerId===pointer){follow(e);release(false)}};
+ board.onpointercancel=e=>{if(e.pointerId===pointer)release(true)};
+ board.onlostpointercapture=e=>{if(e.target===board&&e.pointerId===pointer)release(true)};
+ board.onkeydown=e=>{
+  const moves={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]};
+  if(!e.target.dataset.r||!moves[e.key])return;
+  e.preventDefault();const [r,c]=moves[e.key];
+  if(lookup[s.a+r]?.[s.b+c]){choose(s.a+r,s.b+c);selected.focus({preventScroll:true})}
+ };
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')release(true)});
+ window.addEventListener('blur',()=>release(true));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){stop();draw()}});
+ root.querySelector('nav').innerHTML=Object.entries({table:'Table',grow:'Squares',wheel:'Wheel',compare:'Compare'}).map(([k,label])=>`<button data-panel="${k}">${patternIcon(k)}${label}</button>`).join('');
+ resize();openView('table')
+}
+patternsRoom();
+
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 """Generate lightweight entry points for the shared touch player."""
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-pages = {'teach/clock':'My day', 'teach/duration':'Time jumps', 'teach/words':'Past and to', 'games/trail':'Cave games',
+pages = {'teach/clock':'My day', 'teach/duration':'Time jumps', 'teach/words':'Past and to', 'teach/review':'Term 1 lessons', 'games/trail':'Cave games',
          'learn/humanities':'Humanities', 'learn/science':'New Science', '': 'Learning Quest', 'stages': 'Choose a stage', 'learn/time': 'Time',
          'learn/equations': 'Equations', 'learn/english': 'English',
          'questions': 'Questions', 'quizzes': 'Quizzes', 'play': 'Play',
@@ -12,6 +12,9 @@ for slug, title in pages.items():
     base = '../' * len(Path(slug).parts) or './'
     trail_css = '<link rel="stylesheet" href="assets/chips.css">\n<link rel="stylesheet" href="assets/mini-games.css">' if slug == 'games/trail' else ''
     trail_games = '<script src="assets/snake.js"></script>\n<script src="assets/chips.js"></script>\n<script src="assets/mini-rounds.js"></script>\n<script src="assets/mini-games.js"></script>\n' if slug == 'games/trail' else ''
+    if slug == 'teach/review':
+        trail_css = '<link rel="stylesheet" href="assets/review.css">'
+        trail_games = '<script src="assets/review-lessons.js"></script>\n<script src="assets/review-drag.js"></script>\n<script src="assets/review-calendar.js"></script>\n<script src="assets/review-thinking.js"></script>\n<script src="assets/review.js"></script>\n'
     page.write_text(f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">

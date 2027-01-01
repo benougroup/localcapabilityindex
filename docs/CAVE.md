@@ -12,6 +12,36 @@ Source review
 - General Studies Term 1 News 1 to 9, individual news item numbers in the cards.
 - Section 5 and New Science 2A workbook transcription, chapters 1 to 3. Use observation prompts to apply the school concepts.
 
+## Term 1 lessons · NK-20270101-REVIEW
+
+The previous teaching pages model time. Add a separate subject library to Home, Choose Stage and Grown-ups for the January Term 1 exam. Use the exam syllabus as the scope and the reviewed material for what to teach. Keep the earlier story, time tools and question banks available. Each lesson offers a worked example the child can change, a short activity with an explanation and a way to revisit it. No timer or marks. Never infer mastery from a tap.
+
+There are 79 checklist entries and one optional extra. Use `node scripts/review.test.mjs` to check references, examples, activity data and checklist counts.
+
+- Chinese I covers lessons 8, 9, 11, 12, 14 and 15, supplementary and reading exercises 3–5 and a writing model from previous work.
+- General English covers units 3, 4 and 6, word banks, class exercises, tasks 5–10, Little Explorer 2 and 3, grammar 1–11 and writing 1–5. Show Grammar 12 as awaiting material. The omitted audio and game pages are not reconstructed.
+- Mathematics I and II cover units 1–19 using the textbooks, workbook, worksheets and assessments 1–4. Keep solids from Assessment 4 clearly separate from the textbook list.
+- Primary Science covers chapters 4–6, workbook pages 8–19 and Do You Know 7–12. Humanities covers chapters 2–5, workbook pages 4–13 and News 6–9. Leave News 10 pending. Treat news as the supplied reports. Use only course examples for Humanities.
+- This guide groups related skills for revision. The school determines the test format. Keep the evidence map, personal details, documents and scans outside the web tree.
+
+Optional local review marks live under the existing academy save at review[lesson id]. Reset learning progress also clears them. An older save opens with an empty checklist. No stars, exam results, written work or RPG changes. Remove the new page, scripts, menu links and build entries to revert, leaving optional marks harmless. See [checks](REVIEW.json).
+
+### Think together · NK-20270102-THINK
+
+The first version explained a solution after an activity. The parent wants a reason for each choice and different situations to explore together. Offer a short conversation starter in every lesson. Let the child try either explanation without a score, streak, timer or automatic review tick. Keep existing practice answers, free writing, topic links and saves intact. Use the current class material for Humanities. Keep the new prompts separate from the test bank.
+
+Show why subtracting dates measures the jumps between them. Count both endpoints only for a question about all the dates including the first and last. Let the child pick real dates, compare a day event with nights away and work forwards or backwards. Show the first day even for zero jumps. Use calendar dates across month and year boundaries. Make related maths examples changeable so families can compare cases. Reverting this slice restores the previous review scripts, lesson stylesheet, tests and page generator together, followed by a site rebuild. There is no save migration. See [interaction checks](THINK.json).
+
+### Multiplication patterns · NK-20270102-PATTERNS
+
+The review lessons already model one set of equal groups. Add a free teaching page at `multiplication.html` for exploring how the whole table fits together. Link once from the Maths checklist. The standalone page uses no game scripts. Keep topic counts, marks, question banks and saves unchanged. See [pattern checks](PATTERNS.json).
+
+Start at 10 × 10 and let families explore 2 to 25. Use touch or mouse to trace factors and find equal products. Offer colours without answers, ranges of five or ten starting at 1, a visible blue scale and a separate divisibility pattern. Count ordered pairs inside this table and distinguish rectangles that are only turned around. Add a growing square, last-digit paths, a times-table comparison and discussion questions with reasons. Keep all activity local and ungraded. Removing the link and this standalone page requires no migration.
+
+### Hands-on review · NK-20270102-DRAG
+
+The first teaching screens asked for repeated taps. For iPad and Mac, prioritise a workspace with movable objects and the activity in view. Keep the phone layout usable and the tap and keyboard routes available. Match cards to clues in any order, put steps in numbered spaces and drag choices to the question. Let learners revise an arrangement without losing correct work. Allow date ranges to be swept out on the calendar, coins to move between the tray and purse and lesson diagrams to respond directly. Drag cancellation discards the preview. Maintain the ungraded discussions, practice content and explicit review marks. Only teaching pages load the gesture code. Revert the review assets, build entry and tests as a set and rebuild to return to the earlier interaction. See [workspace checks](DRAG.json).
+
 ## Teaching clock · NK-20261226-LINKED and NK-20261226-ROUTINE
 
 In **Teach time → My day**, the blue clock moves in whole hours and the orange clock in minutes. Both show the same time. The 24-hour reading is above the 12-hour reading. Use the hour bar to move from yesterday through today to tomorrow while keeping the minutes. Move the minute bar to 60 to reach the next hour. On release it returns to 00.

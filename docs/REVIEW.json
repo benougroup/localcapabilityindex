@@ -1,0 +1,24 @@
+{
+  "change_id": "NK-20270101-REVIEW",
+  "date_hkt": "2027-01-01",
+  "original_commit": "a511feb",
+  "state": "VERIFIED_LOCAL_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "assets/review.js",
+    "assets/review-lessons.js",
+    "assets/review.css",
+    "assets/journey.js",
+    "assets/cave.css",
+    "assets/academy.js",
+    "scripts/build_academy.py",
+    "scripts/validate_site.py",
+    "scripts/review.test.mjs",
+    "teach/review/index.html"
+  ],
+  "verification": {
+    "build": "Passed build_site.py and validation of 20 pages, 519 learning cards, 158 RPG assets and local links.",
+    "node": "Passed review, clock, mini-games, arcade and RPG engine tests. The review library has 79 checklist entries and one extra.",
+    "browser": "Local WebKit with touch emulation at 320 and 768 px. Checked 80 activities and retries, 273 worked examples, slider ranges, 184 vocabulary entries, local ticks and the unfinished filter. Spot checked layouts at 390 and 1024 px. Physical devices and the live site were not tested."
+  }
+}

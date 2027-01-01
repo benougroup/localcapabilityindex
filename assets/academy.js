@@ -11,11 +11,12 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // Objective: Let children revisit a subject, game or level.
 // Expected output: Open stage choices with progress markers and teaching links.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
+// Date: 2027-01-01 (Asia/Hong_Kong) | By: Codex | Changed | NK-20270101-REVIEW
 function stages(){
  const subject=params.get('subject'), stage=params.get('stage');
  const shown=chapters.filter(c=>c.subject===subject);
  let body;
- if(!shown.length)body='<h1>Choose a subject</h1>'+['Maths','English','New Science','Humanities'].map((s,i)=>row(s,['Time and equations','Sentences and verbs','Living things, animals and plants','Caring, inventions and news'][i],picture(['furry','fluffy','frizzy','fuzzy'][i]),'stages/index.html?subject='+s)).join('')+gameMenu()+teachingMenu();
+ if(!shown.length)body='<h1>Choose a subject</h1>'+row('Term 1 lessons','Review all five subjects',badge('book'),'teach/review/index.html')+['Maths','English','New Science','Humanities'].map((s,i)=>row(s,['Time and equations','Sentences and verbs','Living things, animals and plants','Caring, inventions and news'][i],picture(['furry','fluffy','frizzy','fuzzy'][i]),'stages/index.html?subject='+s)).join('')+gameMenu()+teachingMenu();
  else if(!shown.some(c=>c.id===stage))body='<h1>Choose a stage</h1>'+shown.map(c=>row(c.title,c.levels.length+' levels',badge(c.icon),'stages/index.html?subject='+subject+'&stage='+c.id)).join('');
  else{
   const c=shown.find(ch=>ch.id===stage);
@@ -31,13 +32,14 @@ function row(title,sub,mark,url){
 // Objective: Separate lesson completion from independent practice.
 // Expected output: Stars, recent attempts and optional parent controls.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
+// Date: 2027-01-01 (Asia/Hong_Kong) | By: Codex | Changed | NK-20270101-REVIEW
 function progress(parent=false){
  let html='<h1>'+(parent?'Grown-ups':'My stars')+'</h1>';
  const fresh=data.attempts.filter(a=>a.type==='check');
  if(!parent)html+=picture('frizzy','portrait')+'<h2>'+data.stars.length+' stars collected</h2><p>Earn one star for each lesson and each quiz topic you finish.</p>';
  html+=chapters.map(c=>row(c.title,c.levels.filter(l=>data.stars.includes(l.id)).length+' of '+c.levels.length+' lessons finished',badge(c.icon),'stages/index.html?subject='+c.subject+'&stage='+c.id)).join('');
  if(parent){
-  html+=teachingMenu()+'<h2>Independent checks</h2><p>Stars show completion. A first answer, a retry and an answer after help are recorded separately.</p>';
+  html+=row('Term 1 lessons','See the topic checklist',badge('book'),'teach/review/index.html')+teachingMenu()+'<h2>Independent checks</h2><p>Stars show completion. A first answer, a retry and an answer after help are recorded separately.</p>';
   const written=data.attempts.filter(a=>a.type==='writing');
   html+=written.map(a=>`<article class="review"><strong>${esc(a.prompt)}</strong><p>${esc(a.answer)}</p><p>${esc(a.guide)}</p>${a.grade?'Reviewed · '+esc(a.grade):['Clear','Try again'].map(g=>act(g,'grade','plain',`data-i="${data.attempts.indexOf(a)}" data-grade="${g}"`)).join('')}</article>`).join('');
   html+=fresh.length?fresh.slice(-20).reverse().map(a=>`<article class="review"><strong>${esc(a.level)}</strong><p>${esc(a.prompt)}<br>Answered “${esc(a.answer)}” · ${a.ok?'Correct':'Try again'} · ${a.help?'With help':a.repeat?'Repeat':'First try'}</p></article>`).join(''):'<p>No checks yet.</p>';
@@ -51,7 +53,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
  const a=b.dataset.act;
  if(a==='meet')return meet(+b.dataset.n);
- if(a==='reset')return dialog('<h2>Clear all lessons, stars and quiz results?</h2>'+act('Keep progress','dismiss')+act('Clear learning progress','clearAll','plain'));
+ if(a==='reset')return dialog('<h2>Clear all lessons, review ticks, stars and quiz results?</h2>'+act('Keep progress','dismiss')+act('Clear learning progress','clearAll','plain'));
  if(a==='clearAll'){data=empty();save();popup.close();return progress(true)}
  if(a==='grade'){data.attempts[+b.dataset.i].grade=b.dataset.grade;save();return progress(true)}
  if(page.startsWith('learn/')&&lessonAction(a,b))return;
@@ -62,9 +64,11 @@ document.addEventListener('click',e=>{
 // Expected output: One active page, including standalone games and teaching tools.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261226-CAVE
 // Date: 2026-12-27 (Asia/Hong_Kong) | By: Codex | Changed | NK-20261227-PAST
+// Date: 2027-01-01 (Asia/Hong_Kong) | By: Codex | Changed | NK-20270101-REVIEW
 function boot(){
  switch(page){
  case '':return home();
+ case 'teach/review':return reviewRoom();
  case 'teach/clock':return teachingClock();
  case 'teach/duration':return durationPage();
  case 'teach/words':return wordClock();

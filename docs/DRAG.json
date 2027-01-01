@@ -1,0 +1,24 @@
+{
+  "change_id": "NK-20270102-DRAG",
+  "date_hkt": "2027-01-02",
+  "original_commit": "a511feb",
+  "baseline": "Local NK-20270102-THINK on codex/term-one-lessons",
+  "state": "VERIFIED_LOCAL_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "scripts/review.test.mjs",
+    "scripts/build_academy.py",
+    "teach/review/index.html",
+    "assets/review.js",
+    "assets/review-calendar.js",
+    "assets/review.css",
+    "assets/review-thinking.js",
+    "assets/review-lessons.js",
+    "assets/review-drag.js"
+  ],
+  "verification": {
+    "build": "python3 scripts/build_site.py validated 20 web pages, 519 learning cards and 158 RPG assets, links, file sizes and public-source boundary. git diff --check passed.",
+    "node": "node scripts/review.test.mjs checked 80 lessons, 275 examples, 184 word cards, 68 extra maths prompts, dates, card movement and diagram controls. node games/ninja-kitties/tests/engine.test.mjs passed 8521 assertions.",
+    "browser": "Local WebKit checks covered all lessons at 320, 720, 768 and 1180 px with no horizontal page overflow. Simulated pointer drags completed 48 matching, 15 ordering and 13 choice boards at 1024 px. Four open writing activities retained. Desktop WebKit mouse and keyboard checks covered placement, correction, cancellation, swiping, dates, coins and diagrams. Chrome touch emulation checked interactions in landscape and portrait including angular, compass and array changes. Tested assets and lesson entry matched the local build. No physical iPad or live deployment tested."
+  }
+}

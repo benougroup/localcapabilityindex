@@ -1,0 +1,23 @@
+{
+  "change_id": "NK-20270102-THINK",
+  "date_hkt": "2027-01-02",
+  "original_commit": "a511feb",
+  "baseline": "Local NK-20270101-REVIEW lesson files on codex/term-one-lessons",
+  "state": "VERIFIED_LOCAL_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "scripts/review.test.mjs",
+    "scripts/build_academy.py",
+    "teach/review/index.html",
+    "assets/review-lessons.js",
+    "assets/review.js",
+    "assets/review.css",
+    "assets/review-thinking.js",
+    "assets/review-calendar.js"
+  ],
+  "verification": {
+    "build": "python3 scripts/build_site.py validated 20 pages, 519 learning cards, 158 assets, links, file sizes and private source boundaries. git diff --check passed.",
+    "node": "node scripts/review.test.mjs passed 80 discussions, 68 maths follow-ups, 275 worked examples, 184 word cards and date edge cases. node games/ninja-kitties/tests/engine.test.mjs passed 8521 assertions.",
+    "browser": "Local build in WebKit with touch emulation, checked all lessons at 320 and 768 px. Checked both reasons, date selection, retries, calendar walks, coins, rows, keyboard, persistence and local save isolation. Spot checked 390 and 1024 px. No physical devices or live deployment tested."
+  }
+}

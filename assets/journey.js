@@ -113,6 +113,7 @@ function readScene(index){
 // Objective: Show progress along the cave journey.
 // Expected output: An open map, story entry, teaching tools and practice links.
 // Date: 2026-12-26 (Asia/Hong_Kong) | By: Codex | Moved | NK-20261226-CAVE
+// Date: 2027-01-01 (Asia/Hong_Kong) | By: Codex | Changed | NK-20270101-REVIEW
 function home(){
  const stop=stopFor(data.story);
  const count=trail.filter(stageFinished).length;
@@ -129,6 +130,7 @@ function home(){
  ${cast.map((k,i)=>`<button data-act="meet" data-n="${i}" aria-label="Meet ${cap(k)}" class="kitty cat${i}">${picture(k)}</button>`).join('')}</div>
  <div class="trail-actions"><button class="btn primary" data-stop="${trail.indexOf(stop)}">${icon('play',23)} ${data.story?'Continue Story':'Start Story'}</button>
  ${link('Choose Stage','stages/index.html','gold')}</div>
+ <a class="study-link" href="teach/review/index.html">${badge('book')} Term 1 lessons <span>5 subjects</span>${icon('next',18)}</a>
  <div class="subtitle">Tap a stop to explore <span>${count} / ${trail.length} cleared</span></div></div>
  <div class="mapframe"><div class="cavemap"><img src="assets/cave.webp" alt="A winding path leads down to the wizard’s castle." class="caveback">
  ${picture('shadow_centipede','mapbeast centi')+picture('hollow','mapbeast ghost')+picture('shadow_spider','mapbeast spider')+picture('dark_wizard','mapbeast wizard')}${nodes}</div></div>

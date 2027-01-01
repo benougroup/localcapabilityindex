@@ -32,7 +32,7 @@ class PageLinks(HTMLParser):
                 self.links.append(value)
 
 pages = [ROOT / '404.html', ROOT / 'games/ninja-kitties/index.html']
-entries = ['', 'stages', 'questions', 'quizzes', 'play', 'progress', 'grown-ups', 'results', 'learn/time', 'learn/equations', 'learn/english', 'teach/clock', 'teach/duration', 'teach/words', 'learn/humanities', 'learn/science', 'games/trail']
+entries = ['', 'stages', 'questions', 'quizzes', 'play', 'progress', 'grown-ups', 'results', 'learn/time', 'learn/equations', 'learn/english', 'teach/clock', 'teach/duration', 'teach/words', 'teach/review', 'learn/humanities', 'learn/science', 'games/trail']
 pages.extend(ROOT / slug / 'index.html' for slug in entries)
 artwork = [
     'frizzy','cave','shadow_beast','dark_wizard','dark_wizard_rush','wizard_cast','shadow_centipede',

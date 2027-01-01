@@ -820,3 +820,13 @@ body:has(dialog[open]) :is(.sky,.duel,.snakeboard) *{animation-play-state:paused
  .say-face .dial{max-width:min(41vw,62svh)}
  .say-face small{font-size:13px}
 }
+
+/* NK-20270101-REVIEW */
+.study-link{width:100%;max-width:465px;display:flex;align-items:center;gap:9px;padding:6px 12px;margin-top:11px;min-height:52px;border:2px solid #c4dcef;border-radius:17px;box-shadow:0 3px #c4dcef;background:#ecf6ff;color:#1a527b;font:600 clamp(17px,4.9vw,21px) var(--head)}
+.study-link>svg:first-child{width:35px;height:35px}
+.study-link span{margin-left:auto;font:800 15px Nunito,sans-serif}
+@media(max-width:359px){.study-link{gap:6px}.study-link span{font-size:13px}}
+@media(min-width:850px) and (orientation:landscape) and (max-height:800px){
+ .descent .camp{padding:0;top:8px}.descent .lineup{margin:12px 0;width:min(95%,53vh)}
+ .descent .logotype h1{font-size:min(6vw,8vh)}
+}

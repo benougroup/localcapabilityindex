@@ -1,0 +1,17 @@
+{
+  "change_id": "NK-20270102-PATTERNS",
+  "date_hkt": "2027-01-02",
+  "original_commit": "a511feb",
+  "baseline": "Local NK-20270102-DRAG on codex/term-one-lessons",
+  "state": "VERIFIED_LOCAL_NOT_PUBLISHED",
+  "notes": "docs/CAVE.md",
+  "sources": [
+    "multiplication.html",
+    "assets/review.js"
+  ],
+  "verification": {
+    "build": "python3 scripts/build_site.py passed the existing 20-page build and public-source checks. The standalone HTML is independent of the page generator. git diff --check passed.",
+    "node": "node scripts/review.test.mjs passed 80 lessons and 5 checklists. Browser checks covered 49,716 grid colour cases across sizes 2–25, contrast, band boundaries, counts, factor pairs, growing squares and cycles.",
+    "browser": "WebKit checked the Maths link and return, 320–1366 px layouts, pointer and keyboard use, visibility, switching views, playback and comparisons. Chrome with simulated touch checked the standalone offline file, dragging, cancellation, 25 × 25 and rotation. The local page and link script matched the tested copies. No physical iPad or deployment tested."
+  }
+}
